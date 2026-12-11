@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIXEL QUEST</title>
+  <link rel="stylesheet" href="css/style.css">
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --ice: #bcecff;
+  --pink: #f5c5e3;
+  --lavender: #d8cbff;
+  --mint: #c9f4e8;
+  --chrome: #e8edf5;
+  --navy: #394765;
+  --text: #485674;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  color: var(--text);
+  font-family: "Trebuchet MS", monospace;
+
+  background:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(245,197,227,0.85),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(188,236,255,0.9),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(216,203,255,0.8),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #eef4ff,
+      #e5f6f7,
+      #f9eaf5
+    );
+
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* 背景のデジタルグリッド */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(255,255,255,0.25) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,0.25) 1px,
+      transparent 1px
+    );
+
+  background-size: 24px 24px;
+  opacity: 0.5;
+}
+
+.game-container {
+  width: min(90%, 480px);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* タイトル */
+
+h1 {
+  margin-bottom: 8px;
+
+  font-size: clamp(30px, 8vw, 42px);
+  font-weight: 900;
+  letter-spacing: 3px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff 5%,
+      #a9dff4 35%,
+      #b9a5e9 65%,
+      #f2b9d9 100%
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  -webkit-text-stroke: 1px rgba(255,255,255,0.9);
+
+  filter: drop-shadow(2px 3px 0px #a4b8d8)
+          drop-shadow(0px 0px 12px #ffffff);
+}
+
+.subtitle {
+  color: #8095b7;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+/* メイン画面 */
+
+.screen {
+  margin-top: 30px;
+  padding: 40px 20px;
+
+  position: relative;
+  overflow: hidden;
+
+  border: 2px solid rgba(255,255,255,0.95);
+  border-radius: 26px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,0.82),
+      rgba(223,241,255,0.62),
+      rgba(250,226,244,0.72)
+    );
+
+  box-shadow:
+    0 12px 35px rgba(116,143,187,0.18),
+    inset 0 2px 12px rgba(255,255,255,0.95),
+    inset 0 -5px 15px rgba(186,205,241,0.2);
+
+  backdrop-filter: blur(15px);
+}
+
+/* パネル上部の光沢 */
+
+.screen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    white,
+    #bcecff,
+    white,
+    transparent
+  );
+}
+
+/* パネル内テキスト */
+
+.screen p {
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  color: #687b9e;
+}
+
+/* アイコン */
+
+.pixel-icon {
+  display: inline-block;
+  margin: 25px;
+
+  font-size: 64px;
+
+  background: linear-gradient(
+    135deg,
+    #8de3ed,
+    #b9a5ed,
+    #f4afd5
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  filter: drop-shadow(2px 3px 0 white)
+          drop-shadow(0 0 12px #b9eaff);
+
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* ボタン */
+
+button {
+  position: relative;
+  overflow: hidden;
+
+  padding: 15px 30px;
+
+  border: 2px solid white;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    135deg,
+    #d9f7ff,
+    #c5dafa 35%,
+    #e9ccf4 70%,
+    #f9d5e9
+  );
+
+  color: #526383;
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+
+  font-family: inherit;
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 0 #a9b9dc,
+    0 8px 18px rgba(122,148,190,0.2),
+    inset 0 2px 5px white;
+
+  transition: 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+
+  box-shadow:
+    0 8px 0 #a9b9dc,
+    0 12px 22px rgba(122,148,190,0.25),
+    inset 0 2px 5px white;
+}
+
+button:active {
+  transform: translateY(4px);
+
+  box-shadow:
+    0 1px 0 #a9b9dc,
+    inset 0 2px 5px rgba(100,120,160,0.15);
+}
+
+/* フッター */
+
+.footer {
+  margin-top: 30px;
+  color: #91a2bc;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+</style>
+
+</head>
+<body>
+  <main class="game-container">
+    <h1>PIXEL QUEST</h1>
+    <p class="subtitle">DIGITAL WORLD EXPLORATION</p>
+
+    <div class="screen">
+      <p>WELCOME, PLAYER!</p>
+      <div class="pixel-icon">◆</div>
+      <p>YOUR ADVENTURE STARTS HERE.</p>
+      <button id="startButton">START GAME</button>
+    </div>
+
+    <p class="footer">© PIXEL QUEST PROJECT</p>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
