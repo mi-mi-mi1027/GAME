@@ -6,25 +6,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PIXEL QUEST</title>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="style.css">
-
-<style>
-
-
-</style>
-
 </head>
 <body>
   <main class="game-container">
     <h1>PIXEL QUEST</h1>
     <p class="subtitle">DIGITAL WORLD EXPLORATION</p>
 
-    <div class="screen">
+    <!-- TITLE -->
+    <section id="titleScreen" class="screen">
       <p>WELCOME, PLAYER!</p>
       <div class="pixel-icon">◆</div>
       <p>YOUR ADVENTURE STARTS HERE.</p>
       <button id="startButton">START GAME</button>
-    </div>
+    </section>
+
+    <!-- STAGE SELECT -->
+    <section id="stageScreen" class="screen" hidden>
+      <p>SELECT YOUR STAGE</p>
+      <div class="pixel-icon">✧</div>
+      <div class="stage-list">
+        <button id="stage1Button">STAGE 01</button>
+        <button disabled>STAGE 02　LOCKED</button>
+        <button disabled>STAGE 03　LOCKED</button>
+      </div>
+      <button id="backButton" class="sub-button">BACK</button>
+    </section>
+
+    <!-- PUZZLE -->
+    <section id="puzzleScreen" class="screen" hidden>
+      <p>GREEN TOWN / STAGE 01</p>
+      <div class="puzzle-placeholder">
+        <div class="pixel-icon">◇</div>
+        <p>PUZZLE AREA</p>
+        <p>YOUR ADVENTURE BEGINS!</p>
+      </div>
+      <button id="homeButton" class="sub-button">BACK TO STAGES</button>
+    </section>
 
     <p class="footer">© PIXEL QUEST PROJECT</p>
   </main>
