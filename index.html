@@ -282,6 +282,51 @@ button:active {
   letter-spacing: 2px;
 }
 
+.screen {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 30%, #ffffff, transparent 65%),
+    linear-gradient(145deg, #eafaff, #b9eaff);
+  border: 2px solid #ffffff;
+  box-shadow:
+    0 0 18px #8edcff,
+    inset 0 0 20px #ffffff;
+  color: #397cae;
+}
+
+/* 周囲の星 */
+.screen::before {
+  content: "✦  ✧     ✧  ✦";
+  position: absolute;
+  inset: 12px 8px auto;
+  display: flex;
+  justify-content: space-between;
+  color: white;
+  font-size: 22px;
+  text-shadow: 0 0 10px #55cfff;
+  animation: twinkle 2s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.screen::after {
+  content: "✧       ✦       ✧";
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  width: 100%;
+  color: #ffffff;
+  font-size: 18px;
+  text-shadow: 0 0 10px #55cfff;
+  animation: twinkle 2.5s ease-in-out infinite alternate-reverse;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
 </style>
 
 </head>
