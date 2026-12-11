@@ -36,15 +36,40 @@
 
     <!-- PUZZLE SCREEN -->
     <section id="puzzleScreen" class="screen" hidden>
-      <p>GREEN TOWN / STAGE 01</p>
+      <h2 class="game-heading">JEWEL GARDEN</h2>
+<p class="game-description">同じ宝石を合体させて、ティアラを目指そう！</p>
 
-      <div class="puzzle-placeholder">
-        <div class="pixel-icon">◇</div>
-        <p>PUZZLE AREA</p>
-        <p>YOUR ADVENTURE BEGINS!</p>
-      </div>
+<div class="game-status">
+  <div class="status-card">
+    <span class="status-label">SCORE</span>
+    <strong id="mergeScore">0</strong>
+  </div>
+  <div class="status-card">
+    <span class="status-label">BEST</span>
+    <strong id="mergeBest">0</strong>
+  </div>
+</div>
 
-      <button id="homeButton" class="sub-button">BACK TO STAGES</button>
+<div class="merge-board-wrap">
+  <div id="mergeBoard" class="merge-board" aria-label="4×4の合体パズル盤面"></div>
+</div>
+
+<p id="mergeMessage" class="merge-message">
+  盤面を上下左右にスワイプしてね！
+</p>
+
+<div class="merge-controls" aria-label="移動ボタン">
+  <button type="button" class="direction-button" data-direction="up">▲</button>
+  <div class="direction-row">
+    <button type="button" class="direction-button" data-direction="left">◀</button>
+    <button type="button" class="direction-button" data-direction="down">▼</button>
+    <button type="button" class="direction-button" data-direction="right">▶</button>
+  </div>
+</div>
+
+<button type="button" id="restartMergeButton" class="sub-button">RESTART</button>
+<button type="button" id="homeButton" class="sub-button">BACK TO STAGES</button>
+
     </section>
 
     <p class="footer">© PIXEL QUEST PROJECT</p>
