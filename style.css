@@ -346,3 +346,148 @@ button.sub-button {
   font-size: 9px;
   letter-spacing: 2px;
 }
+
+/* PIXEL QUEST - JEWEL GARDEN */
+
+.game-heading {
+  margin: 4px 0 5px;
+  color: #fff;
+  letter-spacing: .12em;
+  text-shadow: 0 2px 5px #688bd4;
+}
+
+.game-description {
+  margin: 0 0 14px;
+  color: #edf5ff;
+  font-size: .85rem;
+}
+
+.game-status {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 12px;
+}
+
+.status-card {
+  min-width: 92px;
+  padding: 7px 16px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 12px;
+  background: rgba(255,255,255,.42);
+  color: #fff;
+  box-shadow: 0 3px 9px rgba(74,103,177,.15);
+}
+
+.status-label {
+  display: block;
+  font-size: .62rem;
+  letter-spacing: .12em;
+}
+
+.status-card strong {
+  font-size: 1.2rem;
+}
+
+.merge-board-wrap {
+  width: min(100%, 430px);
+  margin: 0 auto;
+  padding: 9px;
+  border: 3px solid #759ce8;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #f5a49e, #e7797c);
+  box-shadow: 0 6px 0 #5579c4, 0 10px 22px rgba(54,83,151,.22);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.merge-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.merge-cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  overflow: hidden;
+  border: 2px solid rgba(151,65,65,.45);
+  border-radius: 11px;
+  background: rgba(255,225,218,.55);
+}
+
+.merge-cell img {
+  display: block;
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.merge-cell.empty {
+  background: rgba(255,220,214,.35);
+}
+
+.merge-message {
+  min-height: 1.5em;
+  margin: 15px 0 9px;
+  color: #fff;
+  font-size: .88rem;
+  font-weight: 600;
+  text-shadow: 0 1px 4px #6683c3;
+}
+
+.merge-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin: 8px auto 12px;
+}
+
+.direction-row {
+  display: flex;
+  gap: 5px;
+}
+
+.direction-button {
+  width: 48px;
+  height: 40px;
+  border: 1px solid #fff;
+  border-radius: 12px;
+  color: #5275bd;
+  background: linear-gradient(#fff, #dceaff);
+  box-shadow: 0 3px 0 #8aa8dc;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.direction-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #8aa8dc;
+}
+
+#restartMergeButton,
+#homeButton {
+  margin: 4px 5px;
+}
+
+@media (max-width: 380px) {
+  .merge-board {
+    gap: 5px;
+  }
+
+  .merge-board-wrap {
+    padding: 7px;
+  }
+
+  .merge-cell {
+    border-radius: 8px;
+  }
+}
+
+
