@@ -36,14 +36,23 @@
 
     <!-- PUZZLE SCREEN -->
     <section id="puzzleScreen" class="screen" hidden>
-      <h2 class="game-heading">JEWEL GARDEN</h2>
-<p class="game-description">同じ宝石を合体させて、ティアラを目指そう！</p>
+      
+<h2 class="game-heading">JEWEL GARDEN</h2>
+<p class="game-description">
+  同じ宝石を合体させて、ティアラを目指そう！
+</p>
 
 <div class="game-status">
   <div class="status-card">
     <span class="status-label">SCORE</span>
     <strong id="mergeScore">0</strong>
   </div>
+
+  <div class="status-card">
+    <span class="status-label">TIME</span>
+    <strong id="mergeTime">00:00</strong>
+  </div>
+
   <div class="status-card">
     <span class="status-label">BEST</span>
     <strong id="mergeBest">0</strong>
@@ -51,15 +60,75 @@
 </div>
 
 <div class="merge-board-wrap">
-  <div id="mergeBoard" class="merge-board" aria-label="4×4の合体パズル盤面"></div>
+  <div
+    id="mergeBoard"
+    class="merge-board"
+    aria-label="4×4の合体パズル盤面"
+  ></div>
 </div>
 
 <p id="mergeMessage" class="merge-message">
   盤面を上下左右にスワイプしてね！
 </p>
 
-<button type="button" id="restartMergeButton" class="sub-button">RESTART</button>
-<button type="button" id="homeButton" class="sub-button">BACK TO STAGES</button>
+<button
+  type="button"
+  id="restartMergeButton"
+  class="sub-button"
+>
+  RESTART
+</button>
+
+<button
+  type="button"
+  id="homeButton"
+  class="sub-button"
+>
+  BACK TO STAGES
+</button>
+
+<!-- ゲーム終了ポップアップ -->
+<div id="resultModal" class="result-modal" hidden>
+  <div class="result-panel">
+    <p class="result-eyebrow">PIXEL QUEST</p>
+
+    <h2 id="resultTitle" class="result-title">
+      JEWEL COMPLETE!
+    </h2>
+
+    <p id="resultDescription" class="result-description">
+      ティアラが完成したよ！
+    </p>
+
+    <div class="result-stats">
+      <div class="result-stat">
+        <span>SCORE</span>
+        <strong id="resultScore">0</strong>
+      </div>
+
+      <div class="result-stat">
+        <span>TIME</span>
+        <strong id="resultTime">00:00</strong>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      id="retryButton"
+      class="result-button"
+    >
+      RETRY
+    </button>
+
+    <button
+      type="button"
+      id="titleButton"
+      class="result-button result-button-sub"
+    >
+      BACK TO TITLE
+    </button>
+  </div>
+</div>
 
     </section>
 
