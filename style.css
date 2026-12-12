@@ -347,79 +347,101 @@ button.sub-button {
   letter-spacing: 2px;
 }
 
+
 /* PIXEL QUEST - JEWEL GARDEN */
 
+/* ゲーム見出し */
 .game-heading {
   margin: 4px 0 5px;
-  color: #fff;
+  color: #526b9b;
   letter-spacing: .12em;
-  text-shadow: 0 2px 5px #688bd4;
+  text-shadow: 0 2px 5px rgba(255,255,255,.9);
 }
 
 .game-description {
   margin: 0 0 14px;
-  color: #edf5ff;
+  color: #7186ad;
   font-size: .85rem;
 }
 
+/* スコア・タイム */
 .game-status {
   display: flex;
   justify-content: center;
-  gap: 12px;
-  margin: 0 auto 12px;
+  gap: 8px;
+  margin: 0 auto 14px;
 }
 
-.status-card {
-  min-width: 92px;
-  padding: 7px 16px;
-  border: 1px solid rgba(255,255,255,.8);
+.game-status .status-card {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 5px;
+  border: 1px solid white;
   border-radius: 12px;
-  background: rgba(255,255,255,.42);
-  color: #fff;
+  background: linear-gradient(145deg, #d9f4ff, #dcd9ff);
+  color: #526b9b;
   box-shadow: 0 3px 9px rgba(74,103,177,.15);
 }
 
 .status-label {
   display: block;
+  color: #7186ad;
   font-size: .62rem;
-  letter-spacing: .12em;
+  letter-spacing: .1em;
 }
 
 .status-card strong {
+  color: #526b9b;
   font-size: 1.2rem;
 }
 
+/* 盤面の外枠 */
 .merge-board-wrap {
   width: min(100%, 430px);
   margin: 0 auto;
-  padding: 9px;
-  border: 3px solid #759ce8;
+  padding: 10px;
+  border: 3px solid #a9c8f0;
   border-radius: 20px;
-  background: linear-gradient(145deg, #f5a49e, #e7797c);
-  box-shadow: 0 6px 0 #5579c4, 0 10px 22px rgba(54,83,151,.22);
+  background: linear-gradient(145deg, #c9edff, #d9d2fa);
+  box-shadow:
+    0 6px 0 #a5b9df,
+    0 10px 22px rgba(54,83,151,.15);
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
 
+/* 4列・4行を固定 */
 .merge-board {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
   gap: 7px;
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 1 / 1;
 }
 
+/* マス */
 .merge-cell {
   display: grid;
   place-items: center;
   min-width: 0;
+  min-height: 0;
   overflow: hidden;
-  border: 2px solid rgba(151,65,65,.45);
+  border: 2px solid rgba(255,255,255,.9);
   border-radius: 11px;
-  background: rgba(255,225,218,.55);
+  background: linear-gradient(145deg, #f0fbff, #dceaff);
+  box-shadow: inset 0 2px 5px rgba(255,255,255,.9);
 }
 
+/* 空マス */
+.merge-cell.empty {
+  background: linear-gradient(145deg, #d9eaff, #e8e5fa);
+  border-color: rgba(255,255,255,.65);
+  box-shadow: inset 0 2px 5px rgba(135,160,205,.12);
+}
+
+/* アイテム画像 */
 .merge-cell img {
   display: block;
   width: 88%;
@@ -428,19 +450,16 @@ button.sub-button {
   pointer-events: none;
 }
 
-.merge-cell.empty {
-  background: rgba(255,220,214,.35);
-}
-
+/* メッセージ */
 .merge-message {
   min-height: 1.5em;
   margin: 15px 0 9px;
-  color: #fff;
+  color: #647da9;
   font-size: .88rem;
   font-weight: 600;
-  text-shadow: 0 1px 4px #6683c3;
 }
 
+/* 操作ボタン */
 .merge-controls {
   display: flex;
   flex-direction: column;
@@ -457,23 +476,49 @@ button.sub-button {
 .direction-button {
   width: 48px;
   height: 40px;
-  border: 1px solid #fff;
+  border: 1px solid white;
   border-radius: 12px;
   color: #5275bd;
   background: linear-gradient(#fff, #dceaff);
-  box-shadow: 0 3px 0 #8aa8dc;
+  box-shadow: 0 3px 0 #a5b9df;
   font-size: 1rem;
   font-weight: 800;
 }
 
 .direction-button:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 #8aa8dc;
+  box-shadow: 0 1px 0 #a5b9df;
 }
 
 #restartMergeButton,
 #homeButton {
   margin: 4px 5px;
+}
+
+/* 結果ポップアップ */
+.result-modal[hidden] {
+  display: none !important;
+}
+
+.result-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(65, 82, 125, .45);
+}
+
+.result-modal-content {
+  width: min(100%, 340px);
+  padding: 25px 20px;
+  border: 2px solid white;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #f7fdff, #e6e4ff, #fce9f5);
+  box-shadow: 0 10px 35px rgba(50,70,120,.25);
+  color: #526b9b;
 }
 
 @media (max-width: 380px) {
@@ -489,499 +534,3 @@ button.sub-button {
     border-radius: 8px;
   }
 }
-
-
-/* =========================
-   PIXEL QUEST - JEWEL GARDEN
-========================= */
-
-// 画面切り替え
-
-const titleScreen = document.getElementById("titleScreen");
-const stageScreen = document.getElementById("stageScreen");
-const puzzleScreen = document.getElementById("puzzleScreen");
-
-function showScreen(screen) {
-  [titleScreen, stageScreen, puzzleScreen].forEach(item => {
-    if (item) item.hidden = true;
-  });
-
-  if (screen) screen.hidden = false;
-  window.scrollTo(0, 0);
-}
-
-document.getElementById("startButton")?.addEventListener("click", () => {
-  showScreen(stageScreen);
-});
-
-document.getElementById("stage1Button")?.addEventListener("click", () => {
-  showScreen(puzzleScreen);
-  startMergeGame();
-});
-
-document.getElementById("backButton")?.addEventListener("click", () => {
-  showScreen(titleScreen);
-});
-
-document.getElementById("homeButton")?.addEventListener("click", () => {
-  stopTimer();
-  closeResult();
-  showScreen(stageScreen);
-});
-
-
-// ゲーム設定
-
-const SIZE = 4;
-const MAX_LEVEL = 7;
-
-const itemFiles = [
-  "01_pebble.png",
-  "02_ore.png",
-  "03_crystal_cluster.png",
-  "04_diamond.png",
-  "05_large_gem.png",
-  "06_ring.png",
-  "07_necklace.png",
-  "08_tiara.png"
-];
-
-const itemNames = [
-  "小石",
-  "原石",
-  "水晶",
-  "ダイヤ",
-  "大粒の宝石",
-  "指輪",
-  "ネックレス",
-  "ティアラ"
-];
-
-const boardElement = document.getElementById("mergeBoard");
-const scoreElement = document.getElementById("mergeScore");
-const bestElement = document.getElementById("mergeBest");
-const timeElement = document.getElementById("mergeTime");
-const messageElement = document.getElementById("mergeMessage");
-
-const restartButton = document.getElementById("restartMergeButton");
-
-const resultModal = document.getElementById("resultModal");
-const resultTitle = document.getElementById("resultTitle");
-const resultDescription = document.getElementById("resultDescription");
-const resultScore = document.getElementById("resultScore");
-const resultTime = document.getElementById("resultTime");
-
-const retryButton = document.getElementById("retryButton");
-const titleButton = document.getElementById("titleButton");
-
-let board = [];
-let score = 0;
-let best = Number(localStorage.getItem("pixelQuestJewelBest") || 0);
-
-let finished = false;
-
-let startTime = 0;
-let elapsedTime = 0;
-let timerInterval = null;
-
-
-// 時間表示
-
-function formatTime(seconds) {
-  const minutes = Math.floor(seconds / 60);
-  const remainingSeconds = seconds % 60;
-
-  return (
-    String(minutes).padStart(2, "0") +
-    ":" +
-    String(remainingSeconds).padStart(2, "0")
-  );
-}
-
-function updateTimer() {
-  elapsedTime = Math.floor(
-    (Date.now() - startTime) / 1000
-  );
-
-  timeElement.textContent = formatTime(elapsedTime);
-}
-
-function startTimer() {
-  stopTimer();
-
-  startTime = Date.now();
-  elapsedTime = 0;
-
-  updateTimer();
-
-  timerInterval = setInterval(updateTimer, 1000);
-}
-
-function stopTimer() {
-  if (timerInterval !== null) {
-    clearInterval(timerInterval);
-    timerInterval = null;
-  }
-}
-
-
-// ゲーム開始
-
-function startMergeGame() {
-  closeResult();
-
-  board = Array(SIZE * SIZE).fill(null);
-  score = 0;
-  finished = false;
-
-  addRandomTile();
-  addRandomTile();
-
-  updateStatus();
-  renderBoard();
-
-  messageElement.textContent =
-    "同じアイテムを合体させて、ティアラを目指そう！";
-
-  startTimer();
-}
-
-
-// 空きマスに小石を追加
-
-function addRandomTile() {
-  const empty = [];
-
-  board.forEach((value, index) => {
-    if (value === null) {
-      empty.push(index);
-    }
-  });
-
-  if (empty.length === 0) return;
-
-  const index = empty[
-    Math.floor(Math.random() * empty.length)
-  ];
-
-  board[index] = 0;
-}
-
-
-// スコア表示
-
-function updateStatus() {
-  scoreElement.textContent = score;
-  bestElement.textContent = best;
-}
-
-
-// 盤面描画
-
-function renderBoard() {
-  boardElement.innerHTML = "";
-
-  board.forEach(level => {
-    const cell = document.createElement("div");
-
-    cell.className =
-      "merge-cell" + (level === null ? " empty" : "");
-
-    if (level !== null) {
-      const img = document.createElement("img");
-
-      img.src = "./items/" + itemFiles[level];
-      img.alt = itemNames[level];
-      img.draggable = false;
-
-      img.onerror = () => {
-        img.style.display = "none";
-        cell.textContent = "画像なし";
-        cell.style.fontSize = "11px";
-
-        messageElement.textContent =
-          "画像を読み込めないよ：" + itemFiles[level];
-      };
-
-      cell.appendChild(img);
-      cell.setAttribute("aria-label", itemNames[level]);
-    }
-
-    boardElement.appendChild(cell);
-  });
-}
-
-
-// 移動するマスの順番
-
-function getLines(direction) {
-  const lines = [];
-
-  for (let n = 0; n < SIZE; n++) {
-    const line = [];
-
-    for (let k = 0; k < SIZE; k++) {
-      let row, col;
-
-      if (direction === "left") {
-        row = n;
-        col = k;
-      }
-
-      if (direction === "right") {
-        row = n;
-        col = SIZE - 1 - k;
-      }
-
-      if (direction === "up") {
-        row = k;
-        col = n;
-      }
-
-      if (direction === "down") {
-        row = SIZE - 1 - k;
-        col = n;
-      }
-
-      line.push(row * SIZE + col);
-    }
-
-    lines.push(line);
-  }
-
-  return lines;
-}
-
-
-// ゲーム終了処理
-
-function finishGame(type) {
-  if (finished) return;
-
-  finished = true;
-  stopTimer();
-
-  updateTimer();
-
-  resultScore.textContent = score;
-  resultTime.textContent = formatTime(elapsedTime);
-
-  if (type === "clear") {
-    resultTitle.textContent = "JEWEL COMPLETE!";
-    resultDescription.textContent =
-      "ティアラが完成したよ！おめでとう！";
-  } else {
-    resultTitle.textContent = "GAME OVER";
-    resultDescription.textContent =
-      "盤面がいっぱいになっちゃった！";
-  }
-
-  resultModal.hidden = false;
-}
-
-
-// ポップアップを閉じる
-
-function closeResult() {
-  resultModal.hidden = true;
-}
-
-
-// スワイプ方向へ移動・合体
-
-function move(direction) {
-  if (finished) return;
-
-  const before = board.join(",");
-  const next = board.slice();
-
-  let cleared = false;
-
-  getLines(direction).forEach(line => {
-    const values = line
-      .map(index => board[index])
-      .filter(value => value !== null);
-
-    const merged = [];
-
-    for (let i = 0; i < values.length; i++) {
-      if (
-        values[i] === values[i + 1] &&
-        values[i] < MAX_LEVEL
-      ) {
-        const newLevel = values[i] + 1;
-
-        merged.push(newLevel);
-
-        score += (newLevel + 1) * 10;
-
-        messageElement.textContent =
-          itemNames[newLevel] + "に進化したよ！";
-
-        i++;
-
-        if (newLevel === MAX_LEVEL) {
-          cleared = true;
-        }
-      } else {
-        merged.push(values[i]);
-      }
-    }
-
-    while (merged.length < SIZE) {
-      merged.push(null);
-    }
-
-    line.forEach((index, position) => {
-      next[index] = merged[position];
-    });
-  });
-
-  board = next;
-
-  // 盤面に変化があった場合だけ処理する
-
-  if (board.join(",") !== before) {
-
-    if (score > best) {
-      best = score;
-
-      localStorage.setItem(
-        "pixelQuestJewelBest",
-        String(best)
-      );
-    }
-
-    updateStatus();
-
-    if (!cleared) {
-      addRandomTile();
-    }
-
-    renderBoard();
-
-    if (cleared) {
-      finishGame("clear");
-      return;
-    }
-
-    if (!canMove()) {
-      finishGame("over");
-    }
-  }
-}
-
-
-// 移動可能か確認
-
-function canMove() {
-  if (board.some(value => value === null)) {
-    return true;
-  }
-
-  for (let row = 0; row < SIZE; row++) {
-    for (let col = 0; col < SIZE; col++) {
-      const value = board[row * SIZE + col];
-
-      if (
-        col < SIZE - 1 &&
-        value === board[row * SIZE + col + 1]
-      ) {
-        return true;
-      }
-
-      if (
-        row < SIZE - 1 &&
-        value === board[(row + 1) * SIZE + col]
-      ) {
-        return true;
-      }
-    }
-  }
-
-  return false;
-}
-
-
-// スマホのスワイプ操作
-
-let startX = 0;
-let startY = 0;
-let pointerActive = false;
-
-boardElement.addEventListener("pointerdown", event => {
-  if (finished) return;
-
-  if (event.pointerType === "mouse" && event.button !== 0) {
-    return;
-  }
-
-  startX = event.clientX;
-  startY = event.clientY;
-  pointerActive = true;
-
-  boardElement.setPointerCapture(event.pointerId);
-});
-
-boardElement.addEventListener("pointerup", event => {
-  if (!pointerActive) return;
-
-  pointerActive = false;
-
-  const dx = event.clientX - startX;
-  const dy = event.clientY - startY;
-
-  const threshold = 25;
-
-  if (
-    Math.max(Math.abs(dx), Math.abs(dy)) < threshold
-  ) {
-    return;
-  }
-
-  if (Math.abs(dx) > Math.abs(dy)) {
-    move(dx > 0 ? "right" : "left");
-  } else {
-    move(dy > 0 ? "down" : "up");
-  }
-});
-
-boardElement.addEventListener("pointercancel", () => {
-  pointerActive = false;
-});
-
-
-// リスタート・タイトルに戻る
-
-restartButton?.addEventListener("click", startMergeGame);
-
-retryButton?.addEventListener("click", startMergeGame);
-
-titleButton?.addEventListener("click", () => {
-  stopTimer();
-  closeResult();
-  showScreen(titleScreen);
-});
-
-
-// PCの矢印キー操作にも対応
-
-document.addEventListener("keydown", event => {
-  const keys = {
-    ArrowUp: "up",
-    ArrowDown: "down",
-    ArrowLeft: "left",
-    ArrowRight: "right"
-  };
-
-  if (
-    keys[event.key] &&
-    puzzleScreen &&
-    !puzzleScreen.hidden
-  ) {
-    event.preventDefault();
-    move(keys[event.key]);
-  }
-});
-
-
