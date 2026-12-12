@@ -32,6 +32,11 @@ document.getElementById("backButton")?.addEventListener("click", () => {
 });
 
 document.getElementById("homeButton")?.addEventListener("click", () => {
+  if (clearResultTimeout !== null) {
+    clearTimeout(clearResultTimeout);
+    clearResultTimeout = null;
+  }
+
   stopTimer();
   closeResult();
   showScreen(stageScreen);
