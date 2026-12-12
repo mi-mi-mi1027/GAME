@@ -187,10 +187,11 @@ function updateStatus() {
 
 // 盤面描画
 
-function renderBoard() {
+
+function renderBoard(mergeEffects = []) {
   boardElement.innerHTML = "";
 
-  board.forEach(level => {
+  board.forEach((level, index) => {
     const cell = document.createElement("div");
 
     cell.className =
@@ -216,10 +217,20 @@ function renderBoard() {
       cell.setAttribute("aria-label", itemNames[level]);
     }
 
+    // このマスで合成が起きたらスコアを表示
+    const effect = mergeEffects.find(item => item.index === index);
+
+    if (effect) {
+      const scorePop = document.createElement("span");
+      scorePop.className = "merge-score-pop";
+      scorePop.textContent = "+" + effect.points;
+
+      cell.appendChild(scorePop);
+    }
+
     boardElement.appendChild(cell);
   });
 }
-
 
 // 移動するマスの順番
 
@@ -423,6 +434,7 @@ function move(direction) {
   const next = board.slice();
 
   let cleared = false;
+   const mergeEffects = [];
 
   getLines(direction).forEach(line => {
     const values = line
@@ -437,10 +449,16 @@ function move(direction) {
         values[i] < MAX_LEVEL
       ) {
         const newLevel = values[i] + 1;
+const points = (newLevel + 1) * 10;
 
-        merged.push(newLevel);
+// 合成後のマス位置と獲得スコアを記録
+mergeEffects.push({
+  index: line[merged.length],
+  points: points
+});
 
-        score += (newLevel + 1) * 10;
+merged.push(newLevel);
+score += points;
 
         messageElement.textContent =
           itemNames[newLevel] + "に進化したよ！";
@@ -485,7 +503,7 @@ function move(direction) {
       addRandomTile();
     }
 
-    renderBoard();
+    renderBoard(mergeEffects);
 
     if (cleared) {
       finishGame("clear");
