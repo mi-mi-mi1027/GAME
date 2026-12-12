@@ -290,20 +290,7 @@ function getLines(direction) {
   return lines;
 }
 
-// ゲーム終了処理
-
-function finishGame(type) {
-  if (finished) return;
-
-  finished = true;
-  stopTimer();
-  updateTimer();
-
-  // ティアラ完成ボーナス
-  if (type === "clear") {
-    score += CLEAR_BONUS;
-     
-// クリア時のクラッカー演出
+ // クリア時のクラッカー演出
 function launchConfetti() {
   const oldLayer = resultModal.querySelector(".confetti-layer");
   oldLayer?.remove();
@@ -355,14 +342,25 @@ function launchConfetti() {
 
   resultModal.appendChild(layer);
 
-  // 演出が終わったら片付ける
   setTimeout(() => {
     layer.remove();
   }, 2300);
 }
 
-  }
 
+// ゲーム終了処理
+
+function finishGame(type) {
+  if (finished) return;
+
+  finished = true;
+  stopTimer();
+  updateTimer();
+
+  // ティアラ完成ボーナス
+  if (type === "clear") {
+    score += CLEAR_BONUS;
+     
   // クリアボーナス込みでベストスコアを更新
   if (score > best) {
     best = score;
