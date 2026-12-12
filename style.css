@@ -863,3 +863,74 @@ button.sub-button {
     opacity: 0;
   }
 }
+
+/* クリスタル以上のマージ時にキラキラを表示 */
+.merge-cell.merge-shine {
+  position: relative;
+  overflow: visible;
+}
+
+.merge-cell.merge-shine::before {
+  content: "✦";
+  position: absolute;
+  top: -8px;
+  right: -5px;
+  z-index: 5;
+  color: #fff7a8;
+  font-size: 18px;
+  pointer-events: none;
+  animation: sparklePop 0.8s ease-out forwards;
+  text-shadow:
+    0 0 4px #fff,
+    0 0 8px #8cecff,
+    0 0 12px #b8a5ff;
+}
+
+.merge-cell.merge-shine::after {
+  content: "✧ ･ ✦";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff9c9;
+  font-size: 13px;
+  letter-spacing: 8px;
+  pointer-events: none;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 9px #8cecff,
+    0 0 12px #c5aaff;
+  animation: sparkleBurst 0.9s ease-out forwards;
+}
+
+@keyframes sparklePop {
+  0% {
+    transform: scale(0.2) rotate(0deg);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1.5) rotate(45deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.5) rotate(90deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkleBurst {
+  0% {
+    transform: scale(0.3) rotate(-15deg);
+    opacity: 0;
+  }
+  30% {
+    transform: scale(1.2) rotate(8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.8) rotate(20deg);
+    opacity: 0;
+  }
+}
