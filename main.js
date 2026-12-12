@@ -464,7 +464,8 @@ const points = (newLevel + 1) * 10;
 // 合成後のマス位置と獲得スコアを記録
 mergeEffects.push({
   index: line[merged.length],
-  points: points
+  points: points,
+  level: newLevel
 });
 
 merged.push(newLevel);
