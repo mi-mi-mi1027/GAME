@@ -707,3 +707,86 @@ button.sub-button {
     border-radius: 8px;
   }
 }
+
+
+/* ポップアップの登場アニメーション */
+.result-modal:not([hidden]) .result-panel,
+.result-modal:not([hidden]) .result-modal-content {
+  animation: popupBounce .65s cubic-bezier(.18, 1.4, .4, 1) both;
+  transform-origin: center;
+}
+
+.result-modal:not([hidden]) {
+  animation: backdropFade .3s ease-out both;
+}
+
+@keyframes popupBounce {
+  0% {
+    opacity: 0;
+    transform: scale(.55) translateY(25px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06) translateY(-5px);
+  }
+  82% {
+    transform: scale(.97) translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes backdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* クラッカーのリボン */
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-ribbon {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 9px;
+  height: 22px;
+  border-radius: 3px;
+  opacity: 0;
+  animation: ribbonBurst 1.8s cubic-bezier(.12, .65, .35, 1) forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes ribbonBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(0deg) scale(.4);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform:
+      translate(
+        calc(-50% + var(--drift-x)),
+        calc(-50% + var(--drift-y))
+      )
+      rotate(var(--spin))
+      scale(1);
+  }
+}
+
+/* ポップアップ本体はリボンより前 */
+.result-panel,
+.result-modal-content {
+  z-index: 2;
+}
+
