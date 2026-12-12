@@ -42,6 +42,7 @@ document.getElementById("homeButton")?.addEventListener("click", () => {
 
 const SIZE = 4;
 const MAX_LEVEL = 7;
+const CLEAR_BONUS = 10000;
 
 const itemFiles = [
   "01_pebble.png",
@@ -260,7 +261,6 @@ function getLines(direction) {
   return lines;
 }
 
-
 // ゲーム終了処理
 
 function finishGame(type) {
@@ -268,24 +268,82 @@ function finishGame(type) {
 
   finished = true;
   stopTimer();
-
   updateTimer();
 
-  resultScore.textContent = score;
+  // ティアラ完成ボーナス
+  if (type === "clear") {
+    score += CLEAR_BONUS;
+  }
+
+  // クリアボーナス込みでベストスコアを更新
+  if (score > best) {
+    best = score;
+
+    try {
+      localStorage.setItem(
+        "pixelQuestJewelBest",
+        String(best)
+      );
+    } catch (error) {
+      console.warn("ベストスコアを保存できませんでした。");
+    }
+  }
+
+  updateStatus();
+
+  resultScore.textContent = score.toLocaleString();
   resultTime.textContent = formatTime(elapsedTime);
+
+  resultModal.classList.toggle("is-clear", type === "clear");
 
   if (type === "clear") {
     resultTitle.textContent = "JEWEL COMPLETE!";
     resultDescription.textContent =
       "ティアラが完成したよ！おめでとう！";
+
+    // ティアラの演出を作成
+    const panel =
+      resultModal.querySelector(".result-panel") ||
+      resultModal.querySelector(".result-modal-content");
+
+    if (panel) {
+      panel.querySelector(".clear-visual")?.remove();
+
+      const visual = document.createElement("div");
+      visual.className = "clear-visual";
+
+      const tiara = document.createElement("img");
+      tiara.className = "clear-tiara";
+      tiara.src = "./items/08_tiara.png";
+      tiara.alt = "完成したティアラ";
+
+      visual.appendChild(tiara);
+
+      for (let i = 0; i < 5; i++) {
+        const sparkle = document.createElement("span");
+        sparkle.className = "clear-sparkle";
+        sparkle.textContent = "✦";
+        visual.appendChild(sparkle);
+      }
+
+      panel.insertBefore(visual, resultTitle);
+    }
+
+    resultDescription.textContent =
+      "ティアラが完成！ +10,000 BONUS!";
   } else {
     resultTitle.textContent = "GAME OVER";
     resultDescription.textContent =
       "盤面がいっぱいになっちゃった！";
+
+    resultModal
+      .querySelector(".clear-visual")
+      ?.remove();
   }
 
   resultModal.hidden = false;
 }
+
 
 
 // ポップアップを閉じる
