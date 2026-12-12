@@ -360,6 +360,7 @@ function finishGame(type) {
   // ティアラ完成ボーナス
   if (type === "clear") {
     score += CLEAR_BONUS;
+  }
      
   // クリアボーナス込みでベストスコアを更新
   if (score > best) {
