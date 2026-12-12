@@ -273,6 +273,65 @@ function finishGame(type) {
   // ティアラ完成ボーナス
   if (type === "clear") {
     score += CLEAR_BONUS;
+     
+// クリア時のクラッカー演出
+function launchConfetti() {
+  const oldLayer = resultModal.querySelector(".confetti-layer");
+  oldLayer?.remove();
+
+  const layer = document.createElement("div");
+  layer.className = "confetti-layer";
+
+  const colors = [
+    "#8ed8f5",
+    "#b7a7ff",
+    "#ffadd6",
+    "#ffe28a",
+    "#a5e8d1",
+    "#ffffff"
+  ];
+
+  for (let i = 0; i < 32; i++) {
+    const ribbon = document.createElement("span");
+    ribbon.className = "confetti-ribbon";
+
+    const angle = (Math.PI * 2 * i) / 32;
+    const distance = 100 + Math.random() * 230;
+
+    ribbon.style.background =
+      colors[Math.floor(Math.random() * colors.length)];
+
+    ribbon.style.setProperty(
+      "--drift-x",
+      `${Math.cos(angle) * distance}px`
+    );
+
+    ribbon.style.setProperty(
+      "--drift-y",
+      `${Math.sin(angle) * distance - 50}px`
+    );
+
+    ribbon.style.setProperty(
+      "--spin",
+      `${Math.random() * 900 - 450}deg`
+    );
+
+    ribbon.style.setProperty(
+      "--delay",
+      `${Math.random() * 0.18}s`
+    );
+
+    layer.appendChild(ribbon);
+  }
+
+  resultModal.appendChild(layer);
+
+  // 演出が終わったら片付ける
+  setTimeout(() => {
+    layer.remove();
+  }, 2300);
+}
+
   }
 
   // クリアボーナス込みでベストスコアを更新
@@ -340,7 +399,9 @@ function finishGame(type) {
       .querySelector(".clear-visual")
       ?.remove();
   }
-
+if (type === "clear") {
+  launchConfetti();
+}
   resultModal.hidden = false;
 }
 
