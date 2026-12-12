@@ -657,3 +657,37 @@ document.addEventListener("keydown", event => {
     move(keys[event.key]);
   }
 });
+
+/* クリスタル以上のマージ時の光 */
+.merge-cell.merge-shine::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: -15%;
+  border-radius: 15px;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, .1) 40%,
+    rgba(255, 255, 255, .95) 50%,
+    rgba(180, 235, 255, .65) 56%,
+    transparent 70%
+  );
+  transform: translateX(-120%) rotate(10deg);
+  animation: itemShine .75s ease-out forwards;
+}
+
+@keyframes itemShine {
+  0% {
+    transform: translateX(-120%) rotate(10deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(120%) rotate(10deg);
+    opacity: 0;
+  }
+}
