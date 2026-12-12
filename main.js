@@ -92,6 +92,7 @@ let finished = false;
 let startTime = 0;
 let elapsedTime = 0;
 let timerInterval = null;
+let clearResultTimeout = null;
 
 
 // 時間表示
@@ -138,6 +139,10 @@ function stopTimer() {
 
 function startMergeGame() {
   closeResult();
+   if (clearResultTimeout !== null) {
+  clearTimeout(clearResultTimeout);
+  clearResultTimeout = null;
+}
 
   board = Array(SIZE * SIZE).fill(null);
   score = 0;
@@ -506,9 +511,23 @@ score += points;
     renderBoard(mergeEffects);
 
     if (cleared) {
-      finishGame("clear");
-      return;
-    }
+  // ティアラが完成した時点で操作とタイマーを停止
+  finished = true;
+  stopTimer();
+  updateTimer();
+
+  messageElement.textContent =
+    "ティアラが完成したよ！おめでとう！";
+
+  // 1.2秒間、完成した盤面を見せてからリザルトへ
+  clearResultTimeout = setTimeout(() => {
+    finished = false;
+    clearResultTimeout = null;
+    finishGame("clear");
+  }, 1200);
+
+  return;
+}
 
     if (!canMove()) {
       finishGame("over");
@@ -603,6 +622,11 @@ restartButton?.addEventListener("click", startMergeGame);
 retryButton?.addEventListener("click", startMergeGame);
 
 titleButton?.addEventListener("click", () => {
+  if (clearResultTimeout !== null) {
+    clearTimeout(clearResultTimeout);
+    clearResultTimeout = null;
+  }
+
   stopTimer();
   closeResult();
   showScreen(titleScreen);
