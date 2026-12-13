@@ -926,18 +926,17 @@ button.sub-button {
   }
 }
 
+
 /* アイテムの移動アニメーション */
 .tile-slide {
-  animation: tileSlide .16s cubic-bezier(.2, .8, .3, 1) both;
+  animation: tileSlide .30s cubic-bezier(.22, .61, .36, 1) both;
+  will-change: transform, opacity;
 }
 
 @keyframes tileSlide {
   from {
-    transform: translate(
-      var(--start-x, 0),
-      var(--start-y, 0)
-    ) scale(.96);
-    opacity: .65;
+    transform: translate(var(--start-x, 0), var(--start-y, 0)) scale(.98);
+    opacity: .8;
   }
   to {
     transform: translate(0, 0) scale(1);
