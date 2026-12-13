@@ -925,3 +925,22 @@ button.sub-button {
     opacity: 0;
   }
 }
+
+/* アイテムの移動アニメーション */
+.tile-slide {
+  animation: tileSlide .16s cubic-bezier(.2, .8, .3, 1) both;
+}
+
+@keyframes tileSlide {
+  from {
+    transform: translate(
+      var(--start-x, 0),
+      var(--start-y, 0)
+    ) scale(.96);
+    opacity: .65;
+  }
+  to {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+}
