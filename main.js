@@ -197,7 +197,7 @@ function updateStatus() {
 
 // 盤面描画
 
-function renderBoard(mergeEffects = []) {
+function renderBoard(mergeEffects = [], direction = null) {
   boardElement.innerHTML = "";
 
   board.forEach((level, index) => {
@@ -205,6 +205,22 @@ function renderBoard(mergeEffects = []) {
 
     cell.className =
       "merge-cell" + (level === null ? " empty" : "");
+
+    // スワイプ方向に合わせてアイテムをスライド
+    if (level !== null && direction) {
+      const offsets = {
+        left: [14, 0],
+        right: [-14, 0],
+        up: [0, 14],
+        down: [0, -14]
+      };
+
+      const [x, y] = offsets[direction];
+
+      cell.classList.add("tile-slide");
+      cell.style.setProperty("--start-x", `${x}px`);
+      cell.style.setProperty("--start-y", `${y}px`);
+    }
 
     if (level !== null) {
       const img = document.createElement("img");
@@ -521,7 +537,7 @@ score += points;
       addRandomTile();
     }
 
-    renderBoard(mergeEffects);
+    renderBoard(mergeEffects, direction);
 
     if (cleared) {
   // ティアラが完成した時点で操作とタイマーを停止
