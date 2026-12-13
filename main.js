@@ -207,24 +207,6 @@ function updateStatus() {
 // 盤面描画
 
 function renderBoard(movingDestinations = []) {
-   
-function showMergeEffects(mergeEffects) {
-  mergeEffects.forEach(effect => {
-    const cell = boardElement.children[effect.index];
-    if (!cell) return;
-
-    if (effect.level >= 2) {
-      cell.classList.add("merge-shine");
-    }
-
-    const scorePop = document.createElement("span");
-    scorePop.className = "merge-score-pop";
-    scorePop.textContent = "+" + effect.points;
-
-    cell.appendChild(scorePop);
-  });
-}
-
   boardElement.innerHTML = "";
 
   const movingSet = new Set(movingDestinations);
@@ -254,14 +236,31 @@ function showMergeEffects(mergeEffects) {
       cell.appendChild(img);
       cell.setAttribute("aria-label", itemNames[level]);
 
-      // 移動中は到着先の画像を一時的に隠す
       if (movingSet.has(index)) {
         cell.classList.add("tile-arrival-hidden");
       }
     }
 
-   
     boardElement.appendChild(cell);
+  });
+}
+
+
+// マージ演出を表示
+function showMergeEffects(mergeEffects) {
+  mergeEffects.forEach(effect => {
+    const cell = boardElement.children[effect.index];
+    if (!cell) return;
+
+    if (effect.level >= 2) {
+      cell.classList.add("merge-shine");
+    }
+
+    const scorePop = document.createElement("span");
+    scorePop.className = "merge-score-pop";
+    scorePop.textContent = "+" + effect.points;
+
+    cell.appendChild(scorePop);
   });
 }
 
@@ -689,6 +688,7 @@ function move(direction) {
 renderBoard(movingDestinations);
 
 // 実際の移動アニメーションを開始
+
 animateTileMoves(
   tileMoves,
   sourceSnapshots,
@@ -696,16 +696,18 @@ animateTileMoves(
 ).then(() => {
   if (animationId !== moveAnimationId) return;
 
-  // アイテムが到着してからマージ演出を表示
   showMergeEffects(mergeEffects);
-
-  isAnimating = false;
 
   if (!cleared && !canMove()) {
     finishGame("over");
   }
+}).catch(error => {
+  console.error("移動アニメーションエラー:", error);
+}).finally(() => {
+  if (animationId === moveAnimationId) {
+    isAnimating = false;
+  }
 });
-
 
     if (cleared) {
       finished = true;
