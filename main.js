@@ -206,7 +206,25 @@ function updateStatus() {
 
 // 盤面描画
 
-function renderBoard(mergeEffects = [], movingDestinations = []) {
+function renderBoard(movingDestinations = []) {
+   
+function showMergeEffects(mergeEffects) {
+  mergeEffects.forEach(effect => {
+    const cell = boardElement.children[effect.index];
+    if (!cell) return;
+
+    if (effect.level >= 2) {
+      cell.classList.add("merge-shine");
+    }
+
+    const scorePop = document.createElement("span");
+    scorePop.className = "merge-score-pop";
+    scorePop.textContent = "+" + effect.points;
+
+    cell.appendChild(scorePop);
+  });
+}
+
   boardElement.innerHTML = "";
 
   const movingSet = new Set(movingDestinations);
@@ -242,23 +260,7 @@ function renderBoard(mergeEffects = [], movingDestinations = []) {
       }
     }
 
-    // マージ演出
-    const effect = mergeEffects.find(
-      item => item.index === index
-    );
-
-    if (effect) {
-      if (effect.level >= 2) {
-        cell.classList.add("merge-shine");
-      }
-
-      const scorePop = document.createElement("span");
-      scorePop.className = "merge-score-pop";
-      scorePop.textContent = "+" + effect.points;
-
-      cell.appendChild(scorePop);
-    }
-
+   
     boardElement.appendChild(cell);
   });
 }
@@ -361,13 +363,12 @@ function animateTileMoves(moves, snapshots, animationId) {
     // 新しいゲームが始まっていたら、古い処理は行わない
     if (animationId !== moveAnimationId) return;
 
-    destinations.forEach(index => {
-      const cell = boardElement.children[index];
-      if (!cell) return;
+   destinations.forEach(index => {
+  const cell = boardElement.children[index];
+  if (!cell) return;
 
-      cell.classList.remove("tile-arrival-hidden");
-      cell.classList.add("tile-arrive");
-    });
+  cell.classList.remove("tile-arrival-hidden");
+});
   });
 }
 
@@ -685,22 +686,26 @@ function move(direction) {
     isAnimating = true;
     const animationId = ++moveAnimationId;
 
-    renderBoard(mergeEffects, movingDestinations);
+renderBoard(movingDestinations);
 
-    // 実際の移動アニメーションを開始
-    animateTileMoves(
-      tileMoves,
-      sourceSnapshots,
-      animationId
-    ).then(() => {
-      if (animationId !== moveAnimationId) return;
+// 実際の移動アニメーションを開始
+animateTileMoves(
+  tileMoves,
+  sourceSnapshots,
+  animationId
+).then(() => {
+  if (animationId !== moveAnimationId) return;
 
-      isAnimating = false;
+  // アイテムが到着してからマージ演出を表示
+  showMergeEffects(mergeEffects);
 
-      if (!cleared && !canMove()) {
-        finishGame("over");
-      }
-    });
+  isAnimating = false;
+
+  if (!cleared && !canMove()) {
+    finishGame("over");
+  }
+});
+
 
     if (cleared) {
       finished = true;
