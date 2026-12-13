@@ -705,20 +705,6 @@ function move(direction) {
 
       score += totalBonus;
 
-      if (mergeEffects.length >= 2) {
-        showBonusText(
-          "×" + mergeEffects.length + " MERGE! +" +
-          simultaneousBonus,
-          "simultaneous-bonus"
-        );
-      }
-
-      if (comboCount >= 2) {
-        showBonusText(
-          comboCount + " COMBO! +" + comboBonus,
-          "combo-bonus"
-        );
-      }
     } else {
       comboCount = 0;
     }
@@ -746,6 +732,22 @@ function move(direction) {
     const animationId = ++moveAnimationId;
 
 renderBoard(movingDestinations);
+
+// ボーナス表示
+if (mergeEffects.length >= 2) {
+  showBonusText(
+    "×" + mergeEffects.length + " MERGE! +" +
+    (mergeEffects.length - 1) * 50,
+    "simultaneous-bonus"
+  );
+}
+
+if (comboCount >= 2) {
+  showBonusText(
+    comboCount + " COMBO! +" + comboCount * 100,
+    "combo-bonus"
+  );
+}
 
 // 実際の移動アニメーションを開始
 
@@ -811,7 +813,6 @@ function canMove() {
 
   return false;
 }
-
 
 // スマホのスワイプ操作
 
