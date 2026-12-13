@@ -780,7 +780,8 @@ animateTileMoves(
     isAnimating = false;
   }
 });
-
+  }
+}
 // 移動可能か確認
 
 function canMove() {
