@@ -830,107 +830,98 @@ button.sub-button {
 }
 
 
-/* クリスタル以上のマージ時の光 */
-.merge-cell.merge-shine::after {
-  content: "";
-  position: absolute;
-  z-index: 5;
-  inset: -15%;
-  border-radius: 15px;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 30%,
-    rgba(255, 255, 255, .1) 40%,
-    rgba(255, 255, 255, .95) 50%,
-    rgba(180, 235, 255, .65) 56%,
-    transparent 70%
-  );
-  transform: translateX(-120%) rotate(10deg);
-  animation: itemShine .75s ease-out forwards;
-}
+/* クリスタル以上のマージ：色違い登場風！ */
 
-@keyframes itemShine {
-  0% {
-    transform: translateX(-120%) rotate(10deg);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(120%) rotate(10deg);
-    opacity: 0;
-  }
-}
-
-/* クリスタル以上のマージ時にキラキラを表示 */
 .merge-cell.merge-shine {
   position: relative;
   overflow: visible;
+  z-index: 3;
+  animation: shinyPop .65s cubic-bezier(.2, 1.6, .4, 1);
 }
 
+/* 虹色の光の輪 */
 .merge-cell.merge-shine::before {
-  content: "✦";
+  content: "";
   position: absolute;
-  top: -8px;
-  right: -5px;
-  z-index: 5;
-  color: #fff7a8;
-  font-size: 18px;
+  z-index: 4;
+  inset: -22%;
+  border-radius: 50%;
   pointer-events: none;
-  animation: sparklePop 0.8s ease-out forwards;
-  text-shadow:
-    0 0 4px #fff,
-    0 0 8px #8cecff,
-    0 0 12px #b8a5ff;
+  background:
+    radial-gradient(circle,
+      rgba(255,255,255,.95) 0 8%,
+      rgba(255,244,170,.8) 12%,
+      rgba(255,160,220,.45) 32%,
+      rgba(130,220,255,.35) 52%,
+      transparent 72%);
+  animation: shinyGlow .8s ease-out forwards;
 }
 
+/* 星が弾けるエフェクト */
 .merge-cell.merge-shine::after {
-  content: "✧ ･ ✦";
+  content: "✦  ✧  ✦";
   position: absolute;
-  inset: 0;
-  z-index: 5;
+  z-index: 6;
+  inset: -15%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff9c9;
-  font-size: 13px;
-  letter-spacing: 8px;
+  color: #fff6a8;
+  font-size: 20px;
+  letter-spacing: 5px;
   pointer-events: none;
+  white-space: nowrap;
   text-shadow:
-    0 0 5px #fff,
-    0 0 9px #8cecff,
-    0 0 12px #c5aaff;
-  animation: sparkleBurst 0.9s ease-out forwards;
+    0 0 4px white,
+    0 0 9px #ff9de2,
+    0 0 15px #75dfff;
+  animation: shinyStars .85s ease-out forwards;
 }
 
-@keyframes sparklePop {
+@keyframes shinyPop {
   0% {
-    transform: scale(0.2) rotate(0deg);
+    transform: scale(.65) rotate(-8deg);
+    filter: brightness(1);
+  }
+  35% {
+    transform: scale(1.28) rotate(5deg);
+    filter: brightness(1.5) saturate(1.5);
+  }
+  65% {
+    transform: scale(.95) rotate(-2deg);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes shinyGlow {
+  0% {
+    transform: scale(.2);
     opacity: 0;
   }
   35% {
-    transform: scale(1.5) rotate(45deg);
+    transform: scale(1.2);
     opacity: 1;
   }
   100% {
-    transform: scale(0.5) rotate(90deg);
+    transform: scale(1.8);
     opacity: 0;
   }
 }
 
-@keyframes sparkleBurst {
+@keyframes shinyStars {
   0% {
-    transform: scale(0.3) rotate(-15deg);
+    transform: scale(.3) rotate(-20deg);
     opacity: 0;
   }
   30% {
-    transform: scale(1.2) rotate(8deg);
+    transform: scale(1.2) rotate(10deg);
     opacity: 1;
   }
   100% {
-    transform: scale(1.8) rotate(20deg);
+    transform: scale(1.8) rotate(35deg);
     opacity: 0;
   }
 }
