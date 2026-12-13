@@ -95,6 +95,7 @@ let best = Number(localStorage.getItem("pixelQuestJewelBest") || 0);
 let finished = false;
 let isAnimating = false;
 let moveAnimationId = 0;
+let comboCount = 0;
 
 let startTime = 0;
 let elapsedTime = 0;
@@ -155,6 +156,7 @@ function startMergeGame() {
 score = 0;
 finished = false;
 isAnimating = false;
+comboCount = 0;
 
 // 前の移動アニメーションが残っていたら解除
 moveAnimationId++;
@@ -173,7 +175,6 @@ document.querySelectorAll(".tile-move-overlay").forEach(item => {
 
   startTimer();
 }
-
 
 // 空きマスに小石を追加
 
@@ -195,14 +196,12 @@ function addRandomTile() {
   board[index] = 0;
 }
 
-
 // スコア表示
 
 function updateStatus() {
   scoreElement.textContent = score;
   bestElement.textContent = best;
 }
-
 
 // 盤面描画
 
@@ -245,7 +244,6 @@ function renderBoard(movingDestinations = []) {
   });
 }
 
-
 // マージ演出を表示
 function showMergeEffects(mergeEffects) {
   mergeEffects.forEach(effect => {
@@ -264,6 +262,34 @@ function showMergeEffects(mergeEffects) {
   });
 }
 
+// コンボ・同時マージのボーナス表示
+function showBonusText(text, className) {
+  const bonus = document.createElement("div");
+
+  bonus.className = "merge-bonus-text " + className;
+  bonus.textContent = text;
+
+  boardElement.appendChild(bonus);
+
+  setTimeout(() => {
+    bonus.remove();
+  }, 1300);
+}
+
+// ティアラ完成時の特別演出
+function playTiaraAnimation() {
+  const tiaraIndex = board.indexOf(MAX_LEVEL);
+  if (tiaraIndex === -1) return;
+
+  const cell = boardElement.children[tiaraIndex];
+  if (!cell) return;
+
+  cell.classList.add("tiara-complete");
+
+  return new Promise(resolve => {
+    setTimeout(resolve, 1300);
+  });
+}
 
 // 移動前のアイテムの位置を記録
 function captureTilePositions() {
@@ -284,7 +310,6 @@ function captureTilePositions() {
 
   return snapshots;
 }
-
 
 // アイテムを実際の移動先までアニメーションさせる
 function animateTileMoves(moves, snapshots, animationId) {
@@ -662,7 +687,42 @@ function move(direction) {
 
   // 盤面に変化があった場合だけ処理する
   if (board.join(",") !== before) {
-    if (score > best) {
+     
+      // マージ回数に応じたボーナス
+    if (mergeEffects.length > 0) {
+      comboCount++;
+
+      // 同時マージボーナス
+      const simultaneousBonus =
+        Math.max(0, mergeEffects.length - 1) * 50;
+
+      // 連続マージボーナス
+      const comboBonus =
+        comboCount >= 2 ? comboCount * 100 : 0;
+
+      const totalBonus =
+        simultaneousBonus + comboBonus;
+
+      score += totalBonus;
+
+      if (mergeEffects.length >= 2) {
+        showBonusText(
+          "×" + mergeEffects.length + " MERGE! +" +
+          simultaneousBonus,
+          "simultaneous-bonus"
+        );
+      }
+
+      if (comboCount >= 2) {
+        showBonusText(
+          comboCount + " COMBO! +" + comboBonus,
+          "combo-bonus"
+        );
+      }
+    } else {
+      comboCount = 0;
+    }
+     if (score > best) {
       best = score;
 
       localStorage.setItem(
@@ -693,41 +753,33 @@ animateTileMoves(
   tileMoves,
   sourceSnapshots,
   animationId
-).then(() => {
+).then(async () => {
   if (animationId !== moveAnimationId) return;
 
   showMergeEffects(mergeEffects);
 
-  if (!cleared && !canMove()) {
+  if (cleared) {
+    await playTiaraAnimation();
+
+    if (animationId !== moveAnimationId) return;
+
+    finished = false;
+    finishGame("clear");
+    return;
+  }
+
+  if (!canMove()) {
     finishGame("over");
   }
+
 }).catch(error => {
   console.error("移動アニメーションエラー:", error);
+
 }).finally(() => {
   if (animationId === moveAnimationId) {
     isAnimating = false;
   }
 });
-
-    if (cleared) {
-      finished = true;
-      stopTimer();
-      updateTimer();
-
-      messageElement.textContent =
-        "ティアラが完成したよ！おめでとう！";
-
-      // 1.2秒間、完成した盤面を見せてからリザルトへ
-      clearResultTimeout = setTimeout(() => {
-        finished = false;
-        clearResultTimeout = null;
-        finishGame("clear");
-      }, 1200);
-
-      return;
-    }
-  }
-}
 
 // 移動可能か確認
 
