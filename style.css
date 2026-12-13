@@ -926,20 +926,32 @@ button.sub-button {
   }
 }
 
-
-/* アイテムの移動アニメーション */
-.tile-slide {
-  animation: tileSlide .30s cubic-bezier(.22, .61, .36, 1) both;
-  will-change: transform, opacity;
+/* 移動中の到着先アイテムを一時的に隠す */
+.tile-arrival-hidden > img {
+  opacity: 0;
 }
 
-@keyframes tileSlide {
+/* 移動完了後にアイテムを自然に表示 */
+.tile-arrive > img {
+  animation: tileArrive .2s ease-out both;
+}
+
+@keyframes tileArrive {
   from {
-    transform: translate(var(--start-x, 0), var(--start-y, 0)) scale(.98);
-    opacity: .8;
+    opacity: 0;
+    transform: scale(.92);
   }
+
   to {
-    transform: translate(0, 0) scale(1);
     opacity: 1;
+    transform: scale(1);
   }
+}
+
+/* 移動中のアイテム画像 */
+.tile-move-overlay {
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
 }
