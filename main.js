@@ -93,6 +93,8 @@ let score = 0;
 let best = Number(localStorage.getItem("pixelQuestJewelBest") || 0);
 
 let finished = false;
+let isAnimating = false;
+let moveAnimationId = 0;
 
 let startTime = 0;
 let elapsedTime = 0;
@@ -150,8 +152,15 @@ function startMergeGame() {
 }
 
   board = Array(SIZE * SIZE).fill(null);
-  score = 0;
-  finished = false;
+score = 0;
+finished = false;
+isAnimating = false;
+
+// 前の移動アニメーションが残っていたら解除
+moveAnimationId++;
+document.querySelectorAll(".tile-move-overlay").forEach(item => {
+  item.remove();
+});
 
   addRandomTile();
   addRandomTile();
@@ -197,30 +206,16 @@ function updateStatus() {
 
 // 盤面描画
 
-function renderBoard(mergeEffects = [], direction = null) {
+function renderBoard(mergeEffects = [], movingDestinations = []) {
   boardElement.innerHTML = "";
+
+  const movingSet = new Set(movingDestinations);
 
   board.forEach((level, index) => {
     const cell = document.createElement("div");
 
     cell.className =
       "merge-cell" + (level === null ? " empty" : "");
-
-    // スワイプ方向に合わせてアイテムをスライド
-    if (level !== null && direction) {
-      const offsets = {
-        left: [14, 0],
-        right: [-14, 0],
-        up: [0, 14],
-        down: [0, -14]
-      };
-
-      const [x, y] = offsets[direction];
-
-      cell.classList.add("tile-slide");
-      cell.style.setProperty("--start-x", `${x}px`);
-      cell.style.setProperty("--start-y", `${y}px`);
-    }
 
     if (level !== null) {
       const img = document.createElement("img");
@@ -240,6 +235,11 @@ function renderBoard(mergeEffects = [], direction = null) {
 
       cell.appendChild(img);
       cell.setAttribute("aria-label", itemNames[level]);
+
+      // 移動中は到着先の画像を一時的に隠す
+      if (movingSet.has(index)) {
+        cell.classList.add("tile-arrival-hidden");
+      }
     }
 
     // マージ演出
@@ -248,12 +248,10 @@ function renderBoard(mergeEffects = [], direction = null) {
     );
 
     if (effect) {
-      // クリスタル以上ならキラッと光る
       if (effect.level >= 2) {
         cell.classList.add("merge-shine");
       }
 
-      // スコアを浮かび上がらせる
       const scorePop = document.createElement("span");
       scorePop.className = "merge-score-pop";
       scorePop.textContent = "+" + effect.points;
@@ -265,6 +263,113 @@ function renderBoard(mergeEffects = [], direction = null) {
   });
 }
 
+
+// 移動前のアイテムの位置を記録
+function captureTilePositions() {
+  const snapshots = new Map();
+
+  boardElement.querySelectorAll(".merge-cell").forEach(
+    (cell, index) => {
+      const img = cell.querySelector("img");
+      if (!img) return;
+
+      snapshots.set(index, {
+        src: img.src,
+        alt: img.alt,
+        rect: img.getBoundingClientRect()
+      });
+    }
+  );
+
+  return snapshots;
+}
+
+
+// アイテムを実際の移動先までアニメーションさせる
+function animateTileMoves(moves, snapshots, animationId) {
+  const animations = [];
+  const destinations = new Set(
+    moves.map(move => move.to)
+  );
+
+  moves.forEach(move => {
+    const source = snapshots.get(move.from);
+    const destinationCell =
+      boardElement.children[move.to];
+
+    const destinationImg =
+      destinationCell?.querySelector("img");
+
+    if (!source || !destinationImg) return;
+
+    // 移動前の画像を一時的なアニメーション用画像にする
+    const overlay = document.createElement("img");
+
+    overlay.src = source.src;
+    overlay.alt = source.alt;
+    overlay.draggable = false;
+    overlay.className = "tile-move-overlay";
+
+    const from = source.rect;
+    const to = destinationImg.getBoundingClientRect();
+
+    Object.assign(overlay.style, {
+      position: "fixed",
+      left: `${from.left}px`,
+      top: `${from.top}px`,
+      width: `${from.width}px`,
+      height: `${from.height}px`,
+      objectFit: "contain",
+      pointerEvents: "none",
+      zIndex: "999",
+      margin: "0",
+      transformOrigin: "top left"
+    });
+
+    document.body.appendChild(overlay);
+
+    const dx = to.left - from.left;
+    const dy = to.top - from.top;
+    const scaleX = to.width / from.width;
+    const scaleY = to.height / from.height;
+
+    const animation = overlay.animate(
+      [
+        {
+          transform: "translate(0, 0) scale(1)"
+        },
+        {
+          transform:
+            `translate(${dx}px, ${dy}px) scale(${scaleX}, ${scaleY})`
+        }
+      ],
+      {
+        duration: 340,
+        easing: "cubic-bezier(.22, .61, .36, 1)",
+        fill: "forwards"
+      }
+    );
+
+    animations.push(
+      animation.finished.catch(() => {}).then(() => {
+        overlay.remove();
+      })
+    );
+  });
+
+  return Promise.all(animations).then(() => {
+    // 新しいゲームが始まっていたら、古い処理は行わない
+    if (animationId !== moveAnimationId) return;
+
+    destinations.forEach(index => {
+      const cell = boardElement.children[index];
+      if (!cell) return;
+
+      cell.classList.remove("tile-arrival-hidden");
+      cell.classList.add("tile-arrive");
+    });
+  });
+}
 
 // 移動するマスの順番
 
@@ -461,38 +566,64 @@ function closeResult() {
 // スワイプ方向へ移動・合体
 
 function move(direction) {
-  if (finished) return;
+  if (finished || isAnimating) return;
 
   const before = board.join(",");
   const next = board.slice();
 
+  // 移動前の画像位置を保存
+  const sourceSnapshots = captureTilePositions();
+
   let cleared = false;
-   const mergeEffects = [];
+  const mergeEffects = [];
+  const tileMoves = [];
 
   getLines(direction).forEach(line => {
+    // アイテムのレベルだけでなく、元のマス番号も保持する
     const values = line
-      .map(index => board[index])
-      .filter(value => value !== null);
+      .map(index => ({
+        level: board[index],
+        from: index
+      }))
+      .filter(tile => tile.level !== null);
 
     const merged = [];
 
     for (let i = 0; i < values.length; i++) {
+      const current = values[i];
+      const following = values[i + 1];
+
       if (
-        values[i] === values[i + 1] &&
-        values[i] < MAX_LEVEL
+        following &&
+        current.level === following.level &&
+        current.level < MAX_LEVEL
       ) {
-        const newLevel = values[i] + 1;
-const points = (newLevel + 1) * 10;
+        const newLevel = current.level + 1;
+        const points = (newLevel + 1) * 10;
+        const destination = line[merged.length];
 
-// 合成後のマス位置と獲得スコアを記録
-mergeEffects.push({
-  index: line[merged.length],
-  points: points,
-  level: newLevel
-});
+        // マージ後の位置とスコアを記録
+        mergeEffects.push({
+          index: destination,
+          points: points,
+          level: newLevel
+        });
 
-merged.push(newLevel);
-score += points;
+        // 2つのアイテムが同じ場所へ合流する
+        tileMoves.push({
+          from: current.from,
+          to: destination,
+          merge: true
+        });
+
+        tileMoves.push({
+          from: following.from,
+          to: destination,
+          merge: true
+        });
+
+        merged.push(newLevel);
+        score += points;
 
         messageElement.textContent =
           itemNames[newLevel] + "に進化したよ！";
@@ -503,7 +634,18 @@ score += points;
           cleared = true;
         }
       } else {
-        merged.push(values[i]);
+        const destination = line[merged.length];
+
+        merged.push(current.level);
+
+        // 移動するアイテムだけ記録
+        if (current.from !== destination) {
+          tileMoves.push({
+            from: current.from,
+            to: destination,
+            merge: false
+          });
+        }
       }
     }
 
@@ -519,9 +661,7 @@ score += points;
   board = next;
 
   // 盤面に変化があった場合だけ処理する
-
   if (board.join(",") !== before) {
-
     if (score > best) {
       best = score;
 
@@ -537,33 +677,50 @@ score += points;
       addRandomTile();
     }
 
-    renderBoard(mergeEffects, direction);
+    // 移動先のマスを指定
+    const movingDestinations = [
+      ...new Set(tileMoves.map(move => move.to))
+    ];
+
+    isAnimating = true;
+    const animationId = ++moveAnimationId;
+
+    renderBoard(mergeEffects, movingDestinations);
+
+    // 実際の移動アニメーションを開始
+    animateTileMoves(
+      tileMoves,
+      sourceSnapshots,
+      animationId
+    ).then(() => {
+      if (animationId !== moveAnimationId) return;
+
+      isAnimating = false;
+
+      if (!cleared && !canMove()) {
+        finishGame("over");
+      }
+    });
 
     if (cleared) {
-  // ティアラが完成した時点で操作とタイマーを停止
-  finished = true;
-  stopTimer();
-  updateTimer();
+      finished = true;
+      stopTimer();
+      updateTimer();
 
-  messageElement.textContent =
-    "ティアラが完成したよ！おめでとう！";
+      messageElement.textContent =
+        "ティアラが完成したよ！おめでとう！";
 
-  // 1.2秒間、完成した盤面を見せてからリザルトへ
-  clearResultTimeout = setTimeout(() => {
-    finished = false;
-    clearResultTimeout = null;
-    finishGame("clear");
-  }, 1200);
+      // 1.2秒間、完成した盤面を見せてからリザルトへ
+      clearResultTimeout = setTimeout(() => {
+        finished = false;
+        clearResultTimeout = null;
+        finishGame("clear");
+      }, 1200);
 
-  return;
-}
-
-    if (!canMove()) {
-      finishGame("over");
+      return;
     }
   }
 }
-
 
 // 移動可能か確認
 
