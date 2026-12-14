@@ -186,57 +186,32 @@ h1 {
   animation: none;
 }
 
-#titleScreen .pixel-icon::before,
-#titleScreen .pixel-icon::after {
-  content: "";
-  position: absolute;
-  width: 25px;
-  height: 25px;
-  background: linear-gradient(
-    135deg,
-    #f5f7fc,
-    #82c9e5 50%,
-    #b8b6e8
-  );
-  clip-path: polygon(
-    50% 0%, 59% 34%, 85% 15%, 66% 41%,
-    100% 50%, 66% 59%, 85% 85%, 59% 66%,
-    50% 100%, 41% 66%, 15% 85%, 34% 59%,
-    0% 50%, 34% 41%, 15% 15%, 41% 34%
-  );
-  filter: drop-shadow(0 0 5px #b9e5f7);
-}
-
 #titleScreen .pixel-icon::before {
-  top: 0;
-  left: 42px;
-  box-shadow:
+  content: "✷";
+  position: absolute;
+  top: -8px;
+  left: 39px;
+  font-size: 32px;
+  line-height: 1;
+  color: #b9e5f7;
+  text-shadow:
+    0 0 5px #ffffff,
+    0 0 12px #82c9e5,
     -30px 48px 0 #b8b6e8,
-    30px 48px 0 #82c9e5;
+    -30px 48px 8px #b8b6e8,
+    30px 48px 0 #82c9e5,
+    30px 48px 8px #82c9e5;
   animation: agentStars 3s ease-in-out infinite;
 }
 
-#titleScreen .pixel-icon::after {
-  width: 8px;
-  height: 8px;
-  top: 45px;
-  left: 51px;
-  background: #ffffff;
-  border-radius: 50%;
-  box-shadow: 0 0 10px 4px #b9e5f7;
-  animation: starPulse 2s ease-in-out infinite alternate;
-}
-
 @keyframes agentStars {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-7px) rotate(12deg); }
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(12deg);
+  }
 }
-
-@keyframes starPulse {
-  from { opacity: 0.4; }
-  to { opacity: 1; }
-}
-
 .pixel-icon {
   display: inline-block;
   margin: 25px;
@@ -423,6 +398,22 @@ button.sub-button {
   to { opacity: 1; }
 }
 
+/* タイトル画面の文字を柔らかく発光 */
+#titleScreen .screen-kicker {
+  color: #f5f7fc;
+  text-shadow:
+    0 0 4px #ffffff,
+    0 0 9px #b9e5f7,
+    0 0 16px #82c9e5;
+}
+
+#titleScreen p:not(.screen-kicker) {
+  color: #f5f7fc;
+  text-shadow:
+    0 0 3px #ffffff,
+    0 0 8px #b9e5f7,
+    0 0 14px #82c9e5;
+}
 
 /* フッター */
 
