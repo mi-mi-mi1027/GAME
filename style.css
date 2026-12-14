@@ -175,36 +175,44 @@ h1 {
 
 /* アイコン */
 
-/* タイトル画面中央のアイコンを六芒星に変更 */
+/* タイトル画面中央：八芒星 */
 #titleScreen .pixel-icon {
   font-size: 0;
-  width: 88px;
-  height: 88px;
+  width: 96px;
+  height: 96px;
   margin: 25px auto;
+
   background: linear-gradient(
     135deg,
-    #b9e5f7 0%,
-    #82c9e5 35%,
-    #b8b6e8 70%,
+    #f5f7fc 0%,
+    #b9e5f7 25%,
+    #82c9e5 50%,
+    #b8b6e8 75%,
     #e8bfe0 100%
   );
 
   clip-path: polygon(
     50% 0%,
-    60% 34%,
-    100% 25%,
-    68% 50%,
-    100% 75%,
-    60% 66%,
+    59% 34%,
+    85% 15%,
+    66% 41%,
+    100% 50%,
+    66% 59%,
+    85% 85%,
+    59% 66%,
     50% 100%,
-    40% 66%,
-    0% 75%,
-    32% 50%,
-    0% 25%,
-    40% 34%
+    41% 66%,
+    15% 85%,
+    34% 59%,
+    0% 50%,
+    34% 41%,
+    15% 15%,
+    41% 34%
   );
 
-  filter: drop-shadow(0 0 10px #b9e5f7);
+  filter: drop-shadow(0 0 8px #b9e5f7)
+          drop-shadow(0 0 18px #82c9e5);
+
   animation: float 3s ease-in-out infinite;
 }
 
