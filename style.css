@@ -115,7 +115,24 @@ h1 {
   letter-spacing: 3px;
   font-weight: bold;
 }
+/* タイトルの四角い背景を解除 */
+.site-header h1 {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  filter: none !important;
+  text-shadow:
+    0 0 5px #ffffff,
+    0 0 12px #b9e5f7,
+    0 0 22px #82c9e5 !important;
+}
 
+/* タイトル周辺の装飾帯も解除 */
+.site-header h1::before,
+.site-header h1::after {
+  content: none !important;
+}
 /* メイン画面 */
 
 .screen {
@@ -174,14 +191,16 @@ h1 {
 }
 
 /* アイコン */
-/* メインスターとエージェントスター */
+/* メインスターと3つのエージェントスター */
 #titleScreen .pixel-icon {
   position: relative;
   width: 150px;
   height: 140px;
   margin: 20px auto 30px;
   font-size: 0;
+  color: transparent;
   background: none;
+  box-shadow: none;
   filter: none;
   animation: none;
 }
@@ -195,32 +214,34 @@ h1 {
   transform: translateX(-50%);
   font-size: 62px;
   line-height: 1;
-  color: #f5f7fc;
-  -webkit-text-stroke: 1px #b9e5f7;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
   text-shadow:
-    0 0 5px #ffffff,
-    0 0 14px #b9e5f7,
-    0 0 28px #82c9e5,
-    0 0 42px #b8b6e8;
+    0 0 4px #ffffff,
+    0 0 10px #b9e5f7,
+    0 0 20px #82c9e5,
+    0 0 32px #b8b6e8;
   animation: mainStarGlow 3s ease-in-out infinite;
 }
 
-/* 周囲の3つの八芒星 */
+/* 周囲の八芒星3つ */
 #titleScreen .pixel-icon::after {
   content: "✷";
+  white-space: pre;
   position: absolute;
   top: 0;
   left: 50%;
   font-size: 25px;
   line-height: 1;
   color: #b9e5f7;
+  -webkit-text-fill-color: #b9e5f7;
   text-shadow:
     0 0 5px #ffffff,
-    0 0 12px #82c9e5,
+    0 0 10px #82c9e5,
     -58px 82px 0 #b8b6e8,
-    -58px 82px 8px #b8b6e8,
+    -58px 82px 7px #b8b6e8,
     58px 82px 0 #e8bfe0,
-    58px 82px 8px #e8bfe0;
+    58px 82px 7px #e8bfe0;
   animation: orbitStars 4s ease-in-out infinite;
 }
 
@@ -237,18 +258,10 @@ h1 {
 
 @keyframes orbitStars {
   0%, 100% {
-    transform: translate(-50%, 0) rotate(0deg);
+    transform: translateX(-50%) translateY(0) rotate(0deg);
   }
   50% {
-    transform: translate(-50%, -9px) rotate(15deg);
-  }
-}
-@keyframes agentStars {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-7px) rotate(12deg);
+    transform: translateX(-50%) translateY(-9px) rotate(15deg);
   }
 }
 .pixel-icon {
@@ -1200,4 +1213,46 @@ body::after {
 .screen {
   position: relative;
   z-index: 1;
+}
+
+/* レーダーの中心を右下へ移動 */
+body::before {
+  background-image:
+    linear-gradient(rgba(130, 201, 229, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(130, 201, 229, 0.10) 1px, transparent 1px),
+    radial-gradient(
+      circle at 85% 85%,
+      transparent 0 18%,
+      rgba(130, 201, 229, 0.18) 18.1% 18.3%,
+      transparent 18.5% 35%,
+      rgba(130, 201, 229, 0.14) 35.1% 35.3%,
+      transparent 35.5% 52%,
+      rgba(130, 201, 229, 0.12) 52.1% 52.3%,
+      transparent 52.5%
+    );
+  background-size:
+    32px 32px,
+    32px 32px,
+    100% 100%;
+}
+
+/* 右下のソナー走査光 */
+body::after {
+  top: auto;
+  left: auto;
+  right: -22vmin;
+  bottom: -22vmin;
+  width: 75vmin;
+  height: 75vmin;
+  transform: none;
+  animation: sonarSweepCorner 12s linear infinite;
+}
+
+@keyframes sonarSweepCorner {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
