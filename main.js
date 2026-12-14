@@ -3,16 +3,6 @@
    PIXEL QUEST - JEWEL GARDEN
 ========================= */
 
-// 色違いデータ
-{
-  "normal": [true, true, true, true, false],
-  "green": [false, false, false, true, false],
-  "blue": [false, false, false, true, false],
-  "pink": [false, false, false, false, false],
-  "purple": [false, false, false, false, false],
-  "gold": [false, false, false, false, false]
-}
-
 // 画面切り替え
 
 const titleScreen = document.getElementById("titleScreen");
@@ -720,6 +710,11 @@ function move(direction) {
         current.level < MAX_LEVEL
       ) {
         const newLevel = current.level + 1;
+
+
+         // マージで生まれたアイテムをコレクションに登録
+registerCollectionItem(newLevel, "normal");
+         
         const points = (newLevel + 1) * 10;
         const destination = line[merged.length];
 
