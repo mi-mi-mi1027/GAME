@@ -175,6 +175,39 @@ h1 {
 
 /* アイコン */
 
+/* タイトル画面中央のアイコンを六芒星に変更 */
+#titleScreen .pixel-icon {
+  font-size: 0;
+  width: 88px;
+  height: 88px;
+  margin: 25px auto;
+  background: linear-gradient(
+    135deg,
+    #b9e5f7 0%,
+    #82c9e5 35%,
+    #b8b6e8 70%,
+    #e8bfe0 100%
+  );
+
+  clip-path: polygon(
+    50% 0%,
+    60% 34%,
+    100% 25%,
+    68% 50%,
+    100% 75%,
+    60% 66%,
+    50% 100%,
+    40% 66%,
+    0% 75%,
+    32% 50%,
+    0% 25%,
+    40% 34%
+  );
+
+  filter: drop-shadow(0 0 10px #b9e5f7);
+  animation: float 3s ease-in-out infinite;
+}
+
 .pixel-icon {
   display: inline-block;
   margin: 25px;
