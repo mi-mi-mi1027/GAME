@@ -1,133 +1,253 @@
 
-/* =================================
-   PIXEL QUEST - VISUAL FIXES
-================================= */
+/* =========================================
+   PIXEL QUEST - STAR DECORATION RENEWAL
+   タイトル画面・ステージ選択画面専用
+========================================= */
 
-/* タイトル：四角い帯をなくして文字だけ発光 */
-h1 {
+/* ---------- メインタイトル ---------- */
+
+.game-container h1 {
+  position: relative;
+  display: inline-block;
+  margin: 10px 0 8px;
+  padding: 8px 42px;
+  color: #f8fdff !important;
   background: none !important;
+  background-image: none !important;
+  -webkit-text-fill-color: #f8fdff !important;
   -webkit-background-clip: initial !important;
   background-clip: initial !important;
-  color: #f5f7fc !important;
-  -webkit-text-fill-color: #f5f7fc !important;
-  -webkit-text-stroke: 1px rgba(255,255,255,0.9);
+  border: none !important;
   box-shadow: none !important;
   filter: none !important;
   text-shadow:
     0 0 5px #ffffff,
-    0 0 12px #b9e5f7,
-    0 0 22px #82c9e5 !important;
+    0 0 12px #a9e5f8,
+    0 0 24px #83cce9 !important;
 }
 
-/* タイトルの疑似装飾も解除 */
-h1::before,
-h1::after {
-  content: none !important;
+/* タイトル左右の星飾り */
+.game-container h1::before,
+.game-container h1::after {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  font-size: 24px;
+  line-height: 1;
+  text-shadow:
+    0 0 5px #ffffff,
+    0 0 12px #83cce9,
+    0 0 20px #c6b8ed;
+  animation: titleStarTwinkle 2.4s ease-in-out infinite alternate;
+  pointer-events: none;
 }
 
-/* アイコン共通：元の四角い背景・影を完全解除 */
+.game-container h1::before {
+  content: "✦ ✧";
+  left: -25px;
+}
+
+.game-container h1::after {
+  content: "✧ ✦";
+  right: -25px;
+  animation-delay: 1.2s;
+}
+
+@keyframes titleStarTwinkle {
+  from {
+    opacity: .55;
+    transform: translateY(-50%) scale(.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.12);
+  }
+}
+
+/* ---------- 共通アイコンのリセット ---------- */
+
 .pixel-icon {
-  position: relative;
-  display: block;
-  width: 150px;
-  height: 140px;
-  margin: 20px auto 30px;
+  position: relative !important;
+  display: block !important;
+  width: 170px !important;
+  height: 145px !important;
+  margin: 18px auto 25px !important;
+  padding: 0 !important;
   font-size: 0 !important;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
   background: none !important;
+  background-image: none !important;
+  border: none !important;
+  border-radius: 0 !important;
   box-shadow: none !important;
   filter: none !important;
   text-shadow: none !important;
   animation: none !important;
 }
 
-/* タイトル画面：中央の大きな星 */
+/* ---------- タイトル画面の中央の星 ---------- */
+
 #titleScreen .pixel-icon::before {
   content: "★";
   position: absolute;
-  top: 34px;
+  top: 35px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 62px;
+  font-size: 68px;
   line-height: 1;
   color: #ffffff;
   -webkit-text-fill-color: #ffffff;
   text-shadow:
-    0 0 4px #ffffff,
-    0 0 10px #b9e5f7,
-    0 0 20px #82c9e5,
-    0 0 32px #b8b6e8;
-  animation: mainStarGlow 3s ease-in-out infinite;
+    0 0 5px #ffffff,
+    0 0 12px #a9e5f8,
+    0 0 24px #83cce9,
+    0 0 38px #c6b8ed;
+  animation: mainStarPulse 3s ease-in-out infinite;
 }
 
-/* タイトル画面：周囲の八芒星3つ */
+/* 周囲に散らばる小さな星 */
 #titleScreen .pixel-icon::after {
-  content: "✷";
+  content: "✧     ✦     ✧";
   position: absolute;
-  top: 0;
+  top: 10px;
   left: 50%;
-  font-size: 25px;
-  line-height: 1;
-  color: #b9e5f7;
-  -webkit-text-fill-color: #b9e5f7;
+  width: 190px;
+  transform: translateX(-50%);
+  white-space: pre;
+  text-align: center;
+  font-size: 27px;
+  letter-spacing: 10px;
+  line-height: 100px;
+  color: #d5f4ff;
+  -webkit-text-fill-color: #d5f4ff;
+  text-shadow:
+    0 0 6px #ffffff,
+    0 0 14px #83cce9,
+    0 0 20px #c6b8ed;
+  animation: smallStarFloat 4s ease-in-out infinite;
+}
+
+@keyframes mainStarPulse {
+  0%, 100% {
+    opacity: .85;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.35);
+  }
+}
+
+@keyframes smallStarFloat {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-8px);
+  }
+}
+
+/* ---------- ステージ選択タイトル ---------- */
+
+.stage-heading {
+  position: relative;
+  display: inline-block;
+  margin: 0 auto 10px;
+  padding: 8px 25px;
+  color: #4c85a8 !important;
+  font-size: 15px !important;
+  font-weight: 900;
+  letter-spacing: 3px;
   text-shadow:
     0 0 5px #ffffff,
-    0 0 10px #82c9e5,
-    -58px 82px 0 #b8b6e8,
-    -58px 82px 7px #b8b6e8,
-    58px 82px 0 #e8bfe0,
-    58px 82px 7px #e8bfe0;
-  animation: orbitStars 4s ease-in-out infinite;
+    0 0 12px #a9e5f8;
 }
 
-/* ステージ選択：中央に八芒星ひとつ */
+.stage-heading::before,
+.stage-heading::after {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #a6dff2;
+  font-size: 17px;
+  text-shadow: 0 0 8px #ffffff;
+}
+
+.stage-heading::before {
+  content: "✦";
+  left: 0;
+}
+
+.stage-heading::after {
+  content: "✦";
+  right: 0;
+}
+
+/* ---------- ステージ選択の中央アイコン ---------- */
+
 #stageScreen .pixel-icon::before {
   content: "✷";
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 66px;
+  font-size: 72px;
   line-height: 1;
-  color: #b9e5f7;
-  -webkit-text-fill-color: #b9e5f7;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
   text-shadow:
     0 0 5px #ffffff,
-    0 0 12px #82c9e5,
-    0 0 24px #b8b6e8;
-  animation: stageStarFloat 3s ease-in-out infinite;
+    0 0 12px #a9e5f8,
+    0 0 24px #83cce9,
+    0 0 38px #c6b8ed;
+  animation: stageStarPulse 3s ease-in-out infinite;
 }
 
 #stageScreen .pixel-icon::after {
-  content: none;
+  content: "✧       ✦";
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  white-space: pre;
+  font-size: 24px;
+  letter-spacing: 8px;
+  color: #c5eafa;
+  -webkit-text-fill-color: #c5eafa;
+  text-shadow:
+    0 0 6px #ffffff,
+    0 0 12px #a9dff2;
+  animation: stageSmallStars 3.5s ease-in-out infinite;
 }
 
-@keyframes mainStarGlow {
+@keyframes stageStarPulse {
   0%, 100% {
-    opacity: 0.85;
-    filter: brightness(1);
+    transform: translate(-50%, -50%) scale(.95);
+    opacity: .85;
   }
   50% {
+    transform: translate(-50%, -50%) scale(1.08);
     opacity: 1;
-    filter: brightness(1.3);
   }
 }
 
-@keyframes orbitStars {
+@keyframes stageSmallStars {
   0%, 100% {
-    transform: translateX(-50%) translateY(0) rotate(0deg);
+    transform: translateX(-50%) translateY(0);
+    opacity: .65;
   }
   50% {
-    transform: translateX(-50%) translateY(-9px) rotate(15deg);
+    transform: translateX(-50%) translateY(-7px);
+    opacity: 1;
   }
 }
 
-@keyframes stageStarFloat {
-  0%, 100% {
-    transform: translate(-50%, -50%);
-  }
-  50% {
-    transform: translate(-50%, calc(-50% - 7px));
-  }
+/* 星の装飾が画面からはみ出さないようにする */
+#titleScreen .pixel-icon,
+#stageScreen .pixel-icon {
+  overflow: visible !important;
 }
