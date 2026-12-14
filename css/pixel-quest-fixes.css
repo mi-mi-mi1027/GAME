@@ -95,47 +95,6 @@
   animation: mainStarPulse 3s ease-in-out infinite;
 }
 
-/* 周囲に散らばる小さな星 */
-#titleScreen .pixel-icon::after {
-  content: "✧     ✦     ✧";
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  width: 190px;
-  transform: translateX(-50%);
-  white-space: pre;
-  text-align: center;
-  font-size: 27px;
-  letter-spacing: 10px;
-  line-height: 100px;
-  color: #d5f4ff;
-  -webkit-text-fill-color: #d5f4ff;
-  text-shadow:
-    0 0 6px #ffffff,
-    0 0 14px #83cce9,
-    0 0 20px #c6b8ed;
-  animation: smallStarFloat 4s ease-in-out infinite;
-}
-
-@keyframes mainStarPulse {
-  0%, 100% {
-    opacity: .85;
-    filter: brightness(1);
-  }
-  50% {
-    opacity: 1;
-    filter: brightness(1.35);
-  }
-}
-
-@keyframes smallStarFloat {
-  0%, 100% {
-    transform: translateX(-50%) translateY(0);
-  }
-  50% {
-    transform: translateX(-50%) translateY(-8px);
-  }
-}
 
 /* ---------- ステージ選択タイトル ---------- */
 
