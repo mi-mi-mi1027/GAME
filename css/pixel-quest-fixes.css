@@ -67,7 +67,13 @@
 }
 
 /* ---------- 共通アイコンのリセット ---------- */
-
+/* タイトル画面の星だけリセット */
+#titleScreen .pixel-icon {
+  background: none;
+  box-shadow: none;
+  filter: none;
+  animation: none;
+}
 .pixel-icon {
   position: relative !important;
   display: block !important;
