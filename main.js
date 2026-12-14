@@ -3,6 +3,16 @@
    PIXEL QUEST - JEWEL GARDEN
 ========================= */
 
+// 色違いデータ
+{
+  "normal": [true, true, true, true, false],
+  "green": [false, false, false, true, false],
+  "blue": [false, false, false, true, false],
+  "pink": [false, false, false, false, false],
+  "purple": [false, false, false, false, false],
+  "gold": [false, false, false, false, false]
+}
+
 // 画面切り替え
 
 const titleScreen = document.getElementById("titleScreen");
@@ -96,6 +106,92 @@ let finished = false;
 let isAnimating = false;
 let moveAnimationId = 0;
 let comboCount = 0;
+
+// コレクション保存用データ
+const COLLECTION_KEY = "pixelQuestJewelCollection";
+
+const COLLECTION_COLORS = [
+  "normal",
+  "green",
+  "blue",
+  "pink",
+  "purple",
+  "gold"
+];
+
+// レベル0〜7の8段階を保存
+function createEmptyCollection() {
+  const collection = {};
+
+  COLLECTION_COLORS.forEach(color => {
+    collection[color] = Array(8).fill(false);
+  });
+
+  return collection;
+}
+
+// 保存済みデータを読み込む
+function loadCollection() {
+  try {
+    const saved = localStorage.getItem(COLLECTION_KEY);
+
+    if (!saved) {
+      return createEmptyCollection();
+    }
+
+    const parsed = JSON.parse(saved);
+    const collection = createEmptyCollection();
+
+    COLLECTION_COLORS.forEach(color => {
+      if (Array.isArray(parsed[color])) {
+        collection[color] = Array(8).fill(false);
+
+        parsed[color].slice(0, 8).forEach((value, index) => {
+          collection[color][index] = value === true;
+        });
+      }
+    });
+
+    return collection;
+
+  } catch (error) {
+    console.error("コレクション読み込みエラー:", error);
+    return createEmptyCollection();
+  }
+}
+
+// 現在のコレクション
+let collectionData = loadCollection();
+
+// コレクションを保存する
+function saveCollection() {
+  try {
+    localStorage.setItem(
+      COLLECTION_KEY,
+      JSON.stringify(collectionData)
+    );
+  } catch (error) {
+    console.error("コレクション保存エラー:", error);
+  }
+}
+
+// アイテムをコレクションに登録する
+function registerCollectionItem(level, color = "normal") {
+  if (!COLLECTION_COLORS.includes(color)) return;
+  if (level < 0 || level > 7) return;
+
+  if (!collectionData[color][level]) {
+    collectionData[color][level] = true;
+    saveCollection();
+
+    console.log(
+      "コレクション登録:",
+      color,
+      level
+    );
+  }
+}
+
 
 let startTime = 0;
 let elapsedTime = 0;
