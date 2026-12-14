@@ -131,7 +131,13 @@
   content: "✦";
   right: 0;
 }
-
+/* ステージ選択画面のアイコン本体 */
+#stageScreen .pixel-icon {
+  background: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  -webkit-text-fill-color: initial;
+}
 /* ---------- ステージ選択の中央アイコン ---------- */
 
 #stageScreen .pixel-icon::before {
