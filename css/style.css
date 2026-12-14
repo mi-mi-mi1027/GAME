@@ -382,7 +382,7 @@ button:active {
 
 /* ステージ選択 */
 /* ステージ選択画面の見出し */
-#stageScreen .screen-kicker {
+#stageScreen .stage-heading {
   text-align: center;
   width: 100%;
 }
