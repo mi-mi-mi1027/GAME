@@ -22,14 +22,6 @@ body {
 
 /* タイトル：四角い影をなくして、淡い水面のきらめきだけ残す */
 h1 {
-  background: linear-gradient(
-    180deg,
-    #fff 4%,
-    #a9def2 34%,
-    #83c5e2 62%,
-    #b8b6e8 86%,
-    #e8bfe0 100%
-  );
   filter: drop-shadow(0 0 5px rgba(255,255,255,.95))
           drop-shadow(0 0 14px rgba(130,201,229,.55));
 }
