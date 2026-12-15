@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIXEL QUEST - DEEP SEA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pixel-quest-ocean-light-theme-v2.css">
+    <link rel="stylesheet" href="../css/pixel-quest-fixes.css">
+    <link rel="stylesheet" href="../css/agent.css">
+    <link rel="stylesheet" href="../css/games/deep-sea.css">
+</head>
+
+<body>
+
+  <main class="deep-sea-container">
+
+    <!-- ヘッダー -->
+    <header class="deep-sea-header">
+      <h1>DEEP SEA EXPLORATION</h1>
+      <button id="returnButton">RETURN</button>
+    </header>
+
+    <!-- ステータス -->
+   <section class="dive-status">
+
+  <!-- STRATUM TIMER -->
+<div class="status-card stratum-card">
+
+  <div class="stratum-info">
+    <div class="stratum-label">
+      <span class="stratum-icon">◉</span>
+      <span>STRATUM</span>
+    </div>
+
+    <p id="timer">05:00</p>
+
+    <span class="stratum-sub">DIVE TIMER / ACTIVE</span>
+  </div>
+
+  <img
+    src="../images/agents/stratum.png"
+    alt="Stratum"
+    class="stratum-character">
+
+</div>
+
+  <!-- DEPTH METER -->
+  <div class="status-card depth-card">
+    <div class="status-label">
+      <span class="status-icon">◉</span>
+      <span>DEPTH</span>
+    </div>
+
+    <p id="depth">120 <small>m</small></p>
+
+    <div class="depth-meter">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <span class="status-sub">PRESSURE LEVEL</span>
+  </div>
+
+  <!-- TREASURE COUNTER -->
+  <div class="status-card treasure-card">
+    <div class="status-label">
+      <span class="status-icon">✧</span>
+      <span>TREASURES</span>
+    </div>
+
+    <p>
+      <span class="treasure-icon">◆</span>
+      <span id="treasureCount">0</span>
+    </p>
+
+    <span class="status-sub">ITEMS RECOVERED</span>
+  </div>
+
+</section>
+
+    <!-- 探索エリア -->
+    <section id="explorationArea">
+
+      <div id="explorationField">
+        <!-- 海底の背景・お宝・探索機を配置 -->
+      </div>
+
+      <!-- トリエステの案内 -->
+     <section class="agent-guide">
+      <img
+        src="../../images/agents/trieste.png"
+        alt="Trieste"
+      >
+
+      <div class="agent-speech" id="agentSpeech">
+        潜水準備が整いました。探索を開始しましょう！
+      </div>
+     </section>
+
+    </section>
+
+    <!-- 操作 -->
+    <footer class="deep-sea-controls">
+      <button id="startDiveButton">START DIVE</button>
+      <button id="returnDiveButton">RETURN TO BASE</button>
+    </footer>
+
+  </main>
+
+  <script src="deep-sea.js" defer></script>
+
+</body>
+</html>

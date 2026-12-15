@@ -1001,3 +1001,7 @@ document.querySelectorAll(".menu-link").forEach(button => {
     message.hidden = false;
   });
 });
+
+document.getElementById("deepSeaButton")?.addEventListener("click", () => {
+    window.location.href = "games/index.html";
+});

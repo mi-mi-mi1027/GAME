@@ -1,0 +1,442 @@
+
+/* ========================================
+   DEEP SEA EXPLORATION
+======================================== */
+
+.deep-sea-container {
+  width: min(100% - 24px, 900px);
+  margin: 20px auto;
+  color: #e5f7ff;
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+}
+
+.deep-sea-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.deep-sea-header h1 {
+  font-size: clamp(16px, 3vw, 24px);
+}
+
+.dive-status {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+  margin: 20px 0;
+  padding: 15px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.12);
+  text-align: center;
+}
+
+.dive-status span {
+  font-size: 11px;
+  opacity: .75;
+}
+
+.dive-status p {
+  margin: 6px 0 0;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+#explorationField {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 260px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(
+    180deg,
+    #164b73,
+    #082b50 55%,
+    #031b36
+  );
+  border: 1px solid rgba(160,220,255,.5);
+}
+
+#explorationArea {
+  position: relative;
+}
+
+.agent-guide {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 10;
+
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+
+  width: min(360px, 85%);
+  margin: 0;
+  pointer-events: none;
+}
+
+.agent-guide img {
+  width: 85px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.agent-speech {
+  padding: 10px 14px;
+  border: 1px solid rgba(130, 205, 225, .6);
+  border-radius: 12px;
+  background: rgba(8, 28, 44, .9);
+  color: #d9f6ff;
+  font-size: 12px;
+  line-height: 1.6;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .25);
+  margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+  .agent-guide img {
+    width: 65px;
+  }
+
+  .agent-speech {
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+}
+
+.deep-sea-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .dive-status {
+    padding: 10px 5px;
+  }
+
+  .dive-status p {
+    font-size: 16px;
+  }
+
+  .agent-guide img {
+    width: 72px;
+  }
+}
+
+/* STRATUM TIMER */
+
+.stratum-card {
+  min-width: 130px;
+  padding: 12px 18px;
+  border: 1px solid rgba(117, 201, 217, .45);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #142936, #0b1923);
+  box-shadow:
+    inset 0 0 15px rgba(90, 180, 210, .08),
+    0 4px 12px rgba(0, 0, 0, .2);
+  text-align: center;
+}
+
+.stratum-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #91bdca;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.stratum-icon {
+  color: #75c9d9;
+  font-size: 17px;
+  text-shadow: 0 0 8px rgba(117, 201, 217, .7);
+}
+
+.stratum-card #timer {
+  margin: 7px 0 3px;
+  color: #b7f4ff;
+  font-family: monospace;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(117, 201, 217, .45);
+}
+
+.stratum-sub {
+  color: #668997;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+/* ========================================
+   DIVE STATUS PANEL
+======================================== */
+
+.dive-status {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+  padding: 0;
+  background: none;
+  text-align: center;
+}
+
+.status-card {
+  min-width: 0;
+  padding: 12px 10px;
+  border: 1px solid rgba(117, 201, 217, .35);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #142936, #0b1923);
+  box-shadow:
+    inset 0 0 15px rgba(90, 180, 210, .06),
+    0 4px 12px rgba(0, 0, 0, .2);
+}
+
+/* 共通ラベル */
+
+.status-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #91bdca;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.status-icon {
+  color: #75c9d9;
+  font-size: 16px;
+  text-shadow: 0 0 8px rgba(117, 201, 217, .6);
+}
+
+.status-sub {
+  display: block;
+  margin-top: 8px;
+  color: #668997;
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+
+/* DEPTH */
+
+.depth-card #depth {
+  margin: 7px 0;
+  color: #b7f4ff;
+  font-family: monospace;
+  font-size: 27px;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(117, 201, 217, .35);
+}
+
+.depth-card #depth small {
+  font-size: 13px;
+  color: #91bdca;
+}
+
+.depth-meter {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  max-width: 130px;
+  margin: 0 auto;
+}
+
+.depth-meter span {
+  flex: 1;
+  height: 6px;
+  border-radius: 2px;
+  background: #294653;
+  box-shadow: inset 0 0 3px rgba(0, 0, 0, .3);
+}
+
+.depth-meter span:nth-child(-n+6) {
+  background: #75c9d9;
+  box-shadow: 0 0 5px rgba(117, 201, 217, .3);
+}
+
+/* TREASURES */
+
+.treasure-card > p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 7px 0;
+  color: #b7f4ff;
+  font-family: monospace;
+  font-size: 27px;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(117, 201, 217, .35);
+}
+
+.treasure-icon {
+  color: #e8d18b;
+  font-size: 20px;
+  text-shadow: 0 0 8px rgba(232, 209, 139, .4);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .dive-status {
+    gap: 6px;
+  }
+
+  .status-card {
+    padding: 10px 5px;
+  }
+
+  .status-label {
+    font-size: 9px;
+    letter-spacing: .8px;
+    gap: 3px;
+  }
+
+  .status-sub {
+    font-size: 7px;
+    letter-spacing: .5px;
+  }
+
+  .depth-card #depth,
+  .treasure-card > p {
+    font-size: 21px;
+  }
+
+  .stratum-card #timer {
+    font-size: 23px;
+  }
+}
+
+/* STRATUM CHARACTER */
+
+.stratum-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  padding: 10px 12px;
+  min-width: 0;
+}
+
+.stratum-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.stratum-label {
+  justify-content: flex-start;
+}
+
+.stratum-card #timer {
+  text-align: left;
+}
+
+.stratum-sub {
+  display: block;
+  white-space: nowrap;
+  font-size: 7px;
+}
+
+.stratum-character {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 5px rgba(117, 201, 217, .35));
+}
+
+@media (max-width: 600px) {
+  .stratum-card {
+    gap: 3px;
+    padding: 9px 6px;
+  }
+
+  .stratum-character {
+    width: 42px;
+    height: 42px;
+  }
+
+  .stratum-card #timer {
+    font-size: 21px;
+  }
+
+  .stratum-sub {
+    font-size: 6px;
+    letter-spacing: 0;
+  }
+}
+
+/* PIXEL FONT - STATUS PANEL */
+
+.stratum-label,
+.status-label,
+.stratum-sub,
+.status-sub {
+  font-family: "Press Start 2P", monospace;
+}
+
+/* 数字もドットフォントに */
+
+.stratum-card #timer,
+.depth-card #depth,
+.treasure-card > p {
+  font-family: "Press Start 2P", monospace;
+}
+
+/* ドットフォントは幅を取るのでサイズ調整 */
+
+.stratum-label,
+.status-label {
+  font-size: 9px;
+}
+
+.stratum-card #timer {
+  font-size: 21px;
+  letter-spacing: 0;
+}
+
+.depth-card #depth,
+.treasure-card > p {
+  font-size: 19px;
+}
+
+.stratum-sub,
+.status-sub {
+  font-size: 6px;
+  letter-spacing: 0;
+}
+
+@media (max-width: 600px) {
+  .stratum-label,
+  .status-label {
+    font-size: 7px;
+  }
+
+  .stratum-card #timer {
+    font-size: 15px;
+  }
+
+  .depth-card #depth,
+  .treasure-card > p {
+    font-size: 14px;
+  }
+
+  .stratum-sub,
+  .status-sub {
+    font-size: 5px;
+  }
+}
