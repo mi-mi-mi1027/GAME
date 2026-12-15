@@ -990,3 +990,14 @@ document.addEventListener("keydown", event => {
     move(keys[event.key]);
   }
 });
+
+// ---------- タイトル画面の追加メニュー ----------
+
+document.querySelectorAll(".menu-link").forEach(button => {
+  button.addEventListener("click", () => {
+    const message = document.getElementById("comingSoonMessage");
+
+    message.textContent = "COMING SOON...";
+    message.hidden = false;
+  });
+});
