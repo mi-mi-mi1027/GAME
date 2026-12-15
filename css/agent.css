@@ -1,0 +1,89 @@
+
+/* ========================================
+   AGENT SYSTEM
+   共通エージェント表示
+======================================== */
+
+/* 吹き出し */
+.agent-speech {
+  position: relative;
+  display: block;
+
+  width: fit-content;
+  max-width: 85%;
+  box-sizing: border-box;
+
+  margin: 0 auto 14px;
+  padding: 12px 18px;
+
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(160, 213, 239, 0.9);
+  border-radius: 18px;
+
+  color: #527c9b;
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: center;
+
+  box-shadow:
+    0 3px 12px rgba(130, 198, 231, 0.2);
+
+  animation: agentSpeechAppear 0.35s ease-out;
+}
+
+/* 吹き出しのしっぽ */
+.agent-speech::after {
+  content: "";
+
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+
+  width: 12px;
+  height: 12px;
+
+  background: rgba(255, 255, 255, 0.92);
+
+  border-right: 1px solid rgba(160, 213, 239, 0.9);
+  border-bottom: 1px solid rgba(160, 213, 239, 0.9);
+
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* 吹き出しの登場アニメーション */
+@keyframes agentSpeechAppear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* エージェント画像 */
+.agent-character {
+  display: block;
+
+  width: 120px;
+  height: auto;
+
+  object-fit: contain;
+
+  margin: 0 auto 20px;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 600px) {
+  .agent-speech {
+    max-width: 90%;
+    font-size: 11px;
+    padding: 10px 15px;
+  }
+
+  .agent-character {
+    width: 105px;
+  }
+}

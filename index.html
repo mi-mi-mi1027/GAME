@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pixel-quest-ocean-light-theme-v2.css">
   <link rel="stylesheet" href="css/pixel-quest-fixes.css">
+  <link rel="stylesheet" href="css/agent.css">
+  <script src="js/agent.js" defer></script>
 </head>
 <body>
   <main class="game-container">
@@ -52,10 +54,15 @@
     <section id="stageScreen" class="screen" hidden>
      <h2 class="stage-heading">SELECT YOUR STAGE</h2>
       <div class="pixel-icon">✧</div>
+      <!--  吹き出し  -->
+       <div id="agentSpeech" class="agent-speech">
+          こんにちは、ユーザーさま。
+        </div>
+      <!--  エージェント画像-->
       <img
-        src="images/agents/trieste_anglerfish_logo.png"
+        src="images/agents/trieste.png"
         alt="Trieste"
-        class="agent-logo"
+        class="agent-character"
       >
 
       <div class="stage-list">

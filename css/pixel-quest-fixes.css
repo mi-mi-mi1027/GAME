@@ -264,3 +264,11 @@
   object-fit: contain;
   margin: 0 auto 20px;
 }
+
+#stageScreen .agent-character {
+  display: block;
+  width: 120px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto 20px;
+}
