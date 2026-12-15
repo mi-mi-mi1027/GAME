@@ -1,180 +1,53 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PIXEL QUEST</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/pixel-quest-ocean-light-theme-v2.css">
-  <link rel="stylesheet" href="css/pixel-quest-fixes.css">
-  <link rel="stylesheet" href="css/agent.css">
-  <script src="js/agent.js" defer></script>
+  <title>PIXEL QUEST - ROV TAP TEST</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <main class="game-container">
-    <h1>PIXEL QUEST</h1>
-    <p class="subtitle">DIGITAL WORLD EXPLORATION</p>
+  <main class="test-container">
+    <header>
+      <div>
+        <p class="eyebrow">PIXEL QUEST / PROTOTYPE 01</p>
+        <h1>ROV MOVEMENT TEST</h1>
+      </div>
+      <button id="resetButton" type="button">RESET</button>
+    </header>
 
-    <!-- TITLE SCREEN -->
-    <section id="titleScreen" class="screen">
-      <p>WELCOME, PLAYER!</p>
-      <div class="pixel-icon">◆</div>
-      <img
-        src="images/agents/trieste_anglerfish_logo.png"
-       alt="Trieste"
-     class="agent-logo"
-      >
-      <p>YOUR ADVENTURE STARTS HERE.</p>
-      <button id="startButton">START GAME</button>
-      
-      <div class="title-menu-links">
-  <button type="button" class="menu-link" data-page="agent">
-    <span>✦</span>
-    AGENT ROOM
-  </button>
-
-  <button type="button" class="menu-link" data-page="daily">
-    <span>✧</span>
-    DAILY EXPLORATION
-  </button>
-
-  <button type="button" class="menu-link" data-page="collection">
-    <span>✧</span>
-    COLLECTION
-  </button>
-</div>
-
-<p id="comingSoonMessage" class="coming-soon-message" hidden>
-  COMING SOON...
-</p>
+    <section class="status">
+      <span>REMOTE OPERATED VEHICLE</span>
+      <span id="statusText" aria-live="polite">タップした場所へ移動します</span>
     </section>
 
-    <!-- STAGE SELECT SCREEN -->
-    <section id="stageScreen" class="screen" hidden>
-     <h2 class="stage-heading">SELECT YOUR STAGE</h2>
-      <div class="pixel-icon">✧</div>
-      <!--  吹き出し  -->
-       <div id="agentSpeech" class="agent-speech">
-          こんにちは、ユーザーさま。
+    <section id="ocean" class="ocean" aria-label="探索エリア。タップした場所へ探査機が移動します">
+      <div class="water-glow"></div>
+      <div class="seafloor"></div>
+
+      <div class="target-marker" id="targetMarker" aria-hidden="true"></div>
+
+      <div class="rov" id="rov" aria-label="無人探査機">
+        <div class="tether"></div>
+        <div class="tether-tip"></div>
+        <div class="rov-frame">
+          <div class="lamp lamp-left"></div>
+          <div class="camera"><span></span></div>
+          <div class="lamp lamp-right"></div>
+          <div class="arm arm-left"></div>
+          <div class="arm arm-right"></div>
+          <div class="thruster thruster-left"></div>
+          <div class="thruster thruster-right"></div>
         </div>
-      <!--  エージェント画像-->
-      <img
-        src="images/agents/trieste.png"
-        alt="Trieste"
-        class="agent-character"
-      >
-
-      <div class="stage-list">
-        <button id="stage1Button">JEWEL GARDEN</button>
-        <button id="deepSeaButton">DEEP SEA</button>
-        <button disabled>STAGE 03 LOCKED</button>
       </div>
 
-      <button id="backButton" class="sub-button">BACK</button>
+      <div class="hint">ここをタップして探査機を操作</div>
     </section>
 
-    <!-- PUZZLE SCREEN -->
-    <section id="puzzleScreen" class="screen" hidden>
-      
-<h2 class="game-heading">JEWEL GARDEN</h2>
-<p class="game-description">
-  同じ宝石を合体させて、ティアラを目指そう！
-</p>
-
-<div class="game-status">
-  <div class="status-card">
-    <span class="status-label">SCORE</span>
-    <strong id="mergeScore">0</strong>
-  </div>
-
-  <div class="status-card">
-    <span class="status-label">TIME</span>
-    <strong id="mergeTime">00:00</strong>
-  </div>
-
-  <div class="status-card">
-    <span class="status-label">BEST</span>
-    <strong id="mergeBest">0</strong>
-  </div>
-</div>
-
-<div class="merge-board-wrap">
-  <div
-    id="mergeBoard"
-    class="merge-board"
-    aria-label="4×4の合体パズル盤面"
-  ></div>
-</div>
-
-<p id="mergeMessage" class="merge-message">
-  盤面を上下左右にスワイプしてね！
-</p>
-
-<button
-  type="button"
-  id="restartMergeButton"
-  class="sub-button"
->
-  RESTART
-</button>
-
-<button
-  type="button"
-  id="homeButton"
-  class="sub-button"
->
-  BACK TO STAGES
-</button>
-
-<!-- ゲーム終了ポップアップ -->
-<div id="resultModal" class="result-modal" hidden>
-  <div class="result-panel">
-    <p class="result-eyebrow">PIXEL QUEST</p>
-
-    <h2 id="resultTitle" class="result-title">
-      JEWEL COMPLETE!
-    </h2>
-
-    <p id="resultDescription" class="result-description">
-      ティアラが完成したよ！
-    </p>
-
-    <div class="result-stats">
-      <div class="result-stat">
-        <span>SCORE</span>
-        <strong id="resultScore">0</strong>
-      </div>
-
-      <div class="result-stat">
-        <span>TIME</span>
-        <strong id="resultTime">00:00</strong>
-      </div>
-    </div>
-
-    <button
-      type="button"
-      id="retryButton"
-      class="result-button"
-    >
-      RETRY
-    </button>
-
-    <button
-      type="button"
-      id="titleButton"
-      class="result-button result-button-sub"
-    >
-      BACK TO TITLE
-    </button>
-  </div>
-</div>
-
-    </section>
-
-    <p class="footer">© PIXEL QUEST PROJECT</p>
+    <footer>
+      <p>※ 探査機は画面外に出ず、連続タップでは最後の地点を目指します。</p>
+    </footer>
   </main>
-
-  <script src="main.js"></script>
 </body>
 </html>
