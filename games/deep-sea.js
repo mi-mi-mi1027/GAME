@@ -18,6 +18,24 @@ const ASSET_PATH = "../items/deep-sea-assets/";
 const START_DEPTH = 120;
 const DESCENT_SPEED = 2; // 1秒あたりの下降メートル数
 
+const TREASURE_COUNT = 8;
+const COLLECT_DISTANCE = 55;
+
+const treasureFiles = [
+  "01_blue_crystal.png",
+  "02_amethyst_cluster.png",
+  "03_deep_sea_core.png",
+  "04_ancient_coin.png",
+  "05_seabed_gear.png",
+  "06_abyssal_relic.png",
+  "07_sakura_shell.png",
+  "08_blue_pearl.png",
+  "09_conch_shell.png",
+  "10_glowing_jellyfish.png",
+  "11_star_fragment_starfish.png",
+  "12_moonlight_scale.png"
+];
+
 let isDiving = false;
 let remainingTime = DIVE_TIME;
 let timerInterval = null;
@@ -28,6 +46,11 @@ let darkness = null;
 
 let currentDepth = START_DEPTH;
 let particleLayer = null;
+
+let collectedCount = 0;
+let treasureLayer = null;
+let treasures = [];
+let lightPosition = { x: 0, y: 0 };
 
 // ========================================
 // INITIALIZE
