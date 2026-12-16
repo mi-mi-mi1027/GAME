@@ -15,6 +15,8 @@ const agentSpeech = document.getElementById("agentSpeech");
 
 const DIVE_TIME = 5 * 60;
 const ASSET_PATH = "../items/deep-sea-assets/";
+const START_DEPTH = 120;
+const DESCENT_SPEED = 2; // 1秒あたりの下降メートル数
 
 let isDiving = false;
 let remainingTime = DIVE_TIME;
@@ -24,6 +26,7 @@ let rov = null;
 let currentLayer = null;
 let darkness = null;
 
+let currentDepth = START_DEPTH;
 let particleLayer = null;
 
 // ========================================
@@ -157,6 +160,13 @@ function startDive() {
   isDiving = true;
   remainingTime = DIVE_TIME;
 
+  currentDepth = START_DEPTH;
+
+const depthDisplay = document.getElementById("depth");
+if (depthDisplay) {
+  depthDisplay.innerHTML = `${currentDepth} <small>m</small>`;
+}
+
   clearInterval(timerInterval);
 
   field.classList.add("is-diving");
@@ -167,7 +177,14 @@ function startDive() {
 
   timerInterval = setInterval(() => {
     remainingTime--;
+    currentDepth += DESCENT_SPEED;
+
     updateTimerDisplay();
+
+    const depthDisplay = document.getElementById("depth");
+    if (depthDisplay) {
+    depthDisplay.innerHTML = `${currentDepth} <small>m</small>`;
+    }
 
     if (remainingTime <= 0) {
       endDive("潜水時間が終了しました。母船へ帰還します！");
