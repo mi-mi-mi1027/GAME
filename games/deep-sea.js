@@ -24,6 +24,8 @@ let rov = null;
 let currentLayer = null;
 let darkness = null;
 
+let particleLayer = null;
+
 // ========================================
 // INITIALIZE
 // ========================================
@@ -35,6 +37,13 @@ function initializeGame() {
   currentLayer = document.createElement("div");
   currentLayer.className = "deep-sea-current";
   field.appendChild(currentLayer);
+
+  // 浮遊粒子レイヤー
+  particleLayer = document.createElement("div");
+  particleLayer.className = "marine-snow";
+  field.appendChild(particleLayer);
+
+createMarineSnow();
 
   // 暗闇とサーチライト
   darkness = document.createElement("div");
@@ -66,6 +75,30 @@ function initializeGame() {
 
   updateTimerDisplay();
   setSpeech("潜水準備が整いました。周囲を照らして探索しましょう！");
+}
+
+// ========================================
+// MARINE SNOW
+// ========================================
+
+function createMarineSnow() {
+  particleLayer.innerHTML = "";
+
+  for (let i = 0; i < 35; i++) {
+    const particle = document.createElement("span");
+    particle.className = "marine-particle";
+
+    particle.style.left = `${Math.random() * 100}%`;
+    particle.style.top = `${Math.random() * 100}%`;
+    particle.style.animationDuration = `${5 + Math.random() * 12}s`;
+    particle.style.animationDelay = `${-Math.random() * 12}s`;
+    particle.style.setProperty(
+      "--drift",
+      `${-30 + Math.random() * 60}px`
+    );
+
+    particleLayer.appendChild(particle);
+  }
 }
 
 // ========================================
