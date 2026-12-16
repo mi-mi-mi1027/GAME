@@ -756,3 +756,264 @@
     max-height: 680px;
   }
 }
+
+/* ========================================
+   DEEP SEA - SONAR INTRO
+======================================== */
+
+.sonar-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  overflow: hidden;
+  background: rgba(1, 8, 20, 0.97);
+  color: #67e9e9;
+  font-family: "Press Start 2P", monospace;
+  pointer-events: none;
+}
+
+.sonar-intro.sonar-active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: sonarFadeIn 0.35s ease-out both;
+}
+
+@keyframes sonarFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* グリッド */
+.sonar-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-image:
+    linear-gradient(rgba(40, 220, 220, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(40, 220, 220, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.sonar-active .sonar-grid {
+  animation: gridAppear 0.5s 0.2s forwards;
+}
+
+@keyframes gridAppear {
+  to { opacity: 1; }
+}
+
+/* 中央コンテンツ */
+.sonar-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 20px;
+  text-align: center;
+}
+
+.sonar-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #55dede;
+}
+
+/* ソナー画面 */
+.sonar-screen {
+  position: relative;
+  width: min(230px, 60vw);
+  aspect-ratio: 1;
+  border: 1px solid rgba(65, 230, 220, 0.7);
+  border-radius: 50%;
+  overflow: hidden;
+  background: rgba(0, 40, 55, 0.55);
+  box-shadow:
+    0 0 18px rgba(30, 220, 220, 0.2),
+    inset 0 0 25px rgba(30, 220, 220, 0.12);
+}
+
+/* 同心円 */
+.sonar-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(70, 220, 220, 0.35);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.sonar-circle-1 {
+  width: 33%;
+  height: 33%;
+}
+
+.sonar-circle-2 {
+  width: 66%;
+  height: 66%;
+}
+
+.sonar-circle-3 {
+  width: 94%;
+  height: 94%;
+}
+
+/* 中心線 */
+.sonar-crosshair {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 49.7%, rgba(70, 220, 220, .3) 50%, transparent 50.3%),
+    linear-gradient(0deg, transparent 49.7%, rgba(70, 220, 220, .3) 50%, transparent 50.3%);
+}
+
+/* 走査線 */
+.sonar-sweep {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50%;
+  height: 2px;
+  transform-origin: left center;
+  background: #7dffff;
+  box-shadow: 0 0 12px #48ffff;
+  opacity: 0;
+}
+
+.sonar-active .sonar-sweep {
+  opacity: 1;
+  animation: sonarSweep 1.6s linear 0.3s 2;
+}
+
+@keyframes sonarSweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ソナー反応 */
+.sonar-blip {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a4ffff;
+  box-shadow: 0 0 10px #43ffff;
+  opacity: 0;
+}
+
+.sonar-blip-1 {
+  top: 25%;
+  left: 65%;
+}
+
+.sonar-blip-2 {
+  top: 65%;
+  left: 30%;
+}
+
+.sonar-blip-3 {
+  top: 42%;
+  left: 78%;
+}
+
+.sonar-active .sonar-blip {
+  animation: sonarBlip 1s ease-in-out 1s infinite alternate;
+}
+
+@keyframes sonarBlip {
+  from {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* ステータス表示 */
+.sonar-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-size: 9px;
+}
+
+.sonar-progress {
+  display: block;
+  width: 170px;
+  height: 4px;
+  background: rgba(70, 220, 220, 0.2);
+  overflow: hidden;
+}
+
+.sonar-progress::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #6fffff;
+}
+
+.sonar-active .sonar-progress::after {
+  animation: sonarProgress 2.2s linear forwards;
+}
+
+@keyframes sonarProgress {
+  to { width: 100%; }
+}
+
+/* 完了メッセージ */
+.sonar-complete,
+.sonar-start {
+  position: absolute;
+  opacity: 0;
+  font-size: 11px;
+  color: #a1ffff;
+  text-shadow: 0 0 10px #3bffff;
+}
+
+.sonar-complete {
+  bottom: 10%;
+}
+
+.sonar-start {
+  bottom: 5%;
+  color: #ffffff;
+}
+
+.sonar-active .sonar-complete {
+  animation: sonarMessage 0.4s 2.15s forwards;
+}
+
+.sonar-active .sonar-start {
+  animation: sonarMessage 0.4s 2.45s forwards;
+}
+
+@keyframes sonarMessage {
+  to { opacity: 1; }
+}
+
+/* スマホ */
+@media (max-width: 600px) {
+  .sonar-content {
+    gap: 18px;
+  }
+
+  .sonar-screen {
+    width: min(220px, 62vw);
+  }
+
+  .sonar-label {
+    font-size: 9px;
+  }
+
+  .sonar-status {
+    font-size: 8px;
+  }
+}
