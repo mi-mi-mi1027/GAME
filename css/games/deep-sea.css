@@ -1017,3 +1017,58 @@
     font-size: 8px;
   }
 }
+
+/* ========================================
+   DEEP SEA - TREASURE COLLECTION
+======================================== */
+
+.treasure-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.deep-sea-treasure {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 7px rgba(80, 210, 255, 0.55));
+  animation: treasureFloat 3s ease-in-out infinite;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.deep-sea-treasure:hover {
+  filter: drop-shadow(0 0 12px rgba(120, 240, 255, 0.9));
+}
+
+.deep-sea-treasure.collected {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.7);
+  pointer-events: none;
+}
+
+@keyframes treasureFloat {
+  0%, 100% {
+    margin-top: 0;
+  }
+
+  50% {
+    margin-top: -7px;
+  }
+}
+
+@media (max-width: 600px) {
+  .deep-sea-treasure {
+    width: 40px;
+    height: 40px;
+  }
+}
