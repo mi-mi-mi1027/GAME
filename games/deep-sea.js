@@ -13,7 +13,7 @@ const headerReturnButton = document.getElementById("returnButton");
 const timerDisplay = document.getElementById("timer");
 const agentSpeech = document.getElementById("agentSpeech");
 
-const DIVE_TIME = 5 * 60;
+const DIVE_TIME = 3 * 60;
 const ASSET_PATH = "../items/deep-sea-assets/";
 const START_DEPTH = 120;
 const DESCENT_SPEED = 2; // 1秒あたりの下降メートル数
@@ -227,7 +227,7 @@ function startDive() {
   if (isDiving) return;
 
   isDiving = true;
-  remainingTime = DIVE_TIME;
+  remainingTime = BASE_DIVE_TIME;
   currentDepth = START_DEPTH;
 
   updateTreasureDisplay();
