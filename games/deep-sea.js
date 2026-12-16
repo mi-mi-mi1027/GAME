@@ -69,6 +69,11 @@ function initializeGame() {
   particleLayer.className = "marine-snow";
   field.appendChild(particleLayer);
 
+  // お宝配置用レイヤー
+　treasureLayer = document.createElement("div");
+　treasureLayer.className = "treasure-layer";
+　field.appendChild(treasureLayer);
+
 createMarineSnow();
 
   // 暗闇とサーチライト
@@ -195,14 +200,23 @@ field.addEventListener("pointermove", event => {
   moveSearchlight(x, y);
 });
 
-// タップした場所にもライトを向ける
 field.addEventListener("pointerdown", event => {
   const rect = field.getBoundingClientRect();
 
   const x = event.clientX - rect.left;
   const y = event.clientY - rect.top;
 
+  lightPosition.x = x;
+  lightPosition.y = y;
+
   moveSearchlight(x, y);
+
+  // タップした対象がお宝なら回収
+  const treasure = event.target.closest(".deep-sea-treasure");
+
+  if (treasure && isDiving) {
+    collectTreasure(treasure);
+  }
 });
 
 // ========================================
@@ -215,6 +229,8 @@ function startDive() {
   isDiving = true;
   remainingTime = DIVE_TIME;
   currentDepth = START_DEPTH;
+
+  updateTreasureDisplay();
 
   clearInterval(timerInterval);
 
@@ -245,6 +261,7 @@ function startDive() {
     }
 
     field.classList.add("is-diving");
+    spawnTreasures();
 
     setSpeech("ソナースキャン完了。潜航を開始します！");
 
@@ -323,3 +340,74 @@ window.addEventListener("resize", () => {
 });
 
 initializeGame();
+
+// ========================================
+// TREASURE SYSTEM
+// ========================================
+
+function spawnTreasures() {
+  if (!treasureLayer) return;
+
+  treasureLayer.innerHTML = "";
+  treasures = [];
+
+  const width = field.clientWidth;
+  const height = field.clientHeight;
+
+  for (let i = 0; i < TREASURE_COUNT; i++) {
+    const filename =
+      treasureFiles[Math.floor(Math.random() * treasureFiles.length)];
+
+    const treasure = document.createElement("img");
+
+    treasure.src = ASSET_PATH + "treasures/" + filename;
+    treasure.alt = "Deep sea treasure";
+    treasure.className = "deep-sea-treasure";
+
+    // 画面端やROVのすぐ近くを避けて配置
+    const margin = 45;
+    const x = margin + Math.random() * Math.max(1, width - margin * 2);
+    const y = margin + Math.random() * Math.max(1, height - margin * 2);
+
+    treasure.style.left = `${x}px`;
+    treasure.style.top = `${y}px`;
+
+    treasure.dataset.x = x;
+    treasure.dataset.y = y;
+
+    treasureLayer.appendChild(treasure);
+    treasures.push(treasure);
+  }
+}
+
+function collectTreasure(treasure) {
+  if (!treasure || treasure.classList.contains("collected")) return;
+
+  treasure.classList.add("collected");
+
+  collectedCount++;
+  updateTreasureDisplay();
+
+  setSpeech("お宝を回収しました！引き続き周囲を探索しましょう。");
+
+  treasure.addEventListener("transitionend", () => {
+    treasure.remove();
+  }, { once: true });
+
+  // 念のため、アニメーションが終わらなくても削除
+  setTimeout(() => treasure.remove(), 500);
+
+  treasures = treasures.filter(item => item !== treasure);
+
+  if (treasures.length === 0) {
+    setSpeech("このエリアのお宝をすべて回収しました！");
+  }
+}
+
+function updateTreasureDisplay() {
+  const display = document.getElementById("treasureCount");
+
+  if (display) {
+    display.textContent = collectedCount;
+  }
+}
