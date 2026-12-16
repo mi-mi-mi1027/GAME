@@ -743,3 +743,16 @@
     opacity: 0.1;
   }
 }
+
+/* ========================================
+   MOBILE - VERTICAL EXPLORATION FIELD
+======================================== */
+
+@media (max-width: 600px) {
+  #explorationField {
+    aspect-ratio: auto;
+    height: 68svh;
+    min-height: 420px;
+    max-height: 680px;
+  }
+}
