@@ -1,0 +1,201 @@
+"use strict";
+
+// ========================================
+// PIXEL QUEST - DEEP SEA EXPLORATION
+// Slow Descent & Searchlight
+// ========================================
+
+const field = document.getElementById("explorationField");
+const startButton = document.getElementById("startDiveButton");
+const returnButton = document.getElementById("returnDiveButton");
+const headerReturnButton = document.getElementById("returnButton");
+
+const timerDisplay = document.getElementById("timer");
+const agentSpeech = document.getElementById("agentSpeech");
+
+const DIVE_TIME = 5 * 60;
+const ASSET_PATH = "../items/deep-sea-assets/";
+
+let isDiving = false;
+let remainingTime = DIVE_TIME;
+let timerInterval = null;
+
+let rov = null;
+let currentLayer = null;
+let darkness = null;
+
+// ========================================
+// INITIALIZE
+// ========================================
+
+function initializeGame() {
+  field.innerHTML = "";
+
+  // 海中の背景レイヤー
+  currentLayer = document.createElement("div");
+  currentLayer.className = "deep-sea-current";
+  field.appendChild(currentLayer);
+
+  // 暗闇とサーチライト
+  darkness = document.createElement("div");
+  darkness.className = "deep-sea-darkness";
+  field.appendChild(darkness);
+
+  // 景色のレイヤー
+    const scenery = document.createElement("div");
+    scenery.className = "deep-sea-scenery";
+    field.appendChild(scenery);
+
+    // 命綱
+    const tether = document.createElement("div");
+    tether.className = "rov-tether";
+    field.appendChild(tether);
+
+    // 探索機
+    rov = document.createElement("img");
+    rov.src = ASSET_PATH + "vehicles/rov_standard.png";
+    rov.alt = "ROV";
+    rov.className = "rov-player";
+    field.appendChild(rov);
+
+  // ライトの初期位置
+  moveSearchlight(
+    field.clientWidth / 2,
+    field.clientHeight / 2
+  );
+
+  updateTimerDisplay();
+  setSpeech("潜水準備が整いました。周囲を照らして探索しましょう！");
+}
+
+// ========================================
+// SEARCHLIGHT
+// ========================================
+
+function moveSearchlight(x, y) {
+  if (!darkness) return;
+
+  const lightRadius = Math.max(
+    100,
+    Math.min(field.clientWidth, field.clientHeight) * 0.32
+  );
+
+  darkness.style.background = `
+    radial-gradient(
+      circle ${lightRadius}px at ${x}px ${y}px,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.08) 45%,
+      rgba(0, 0, 0, 0.48) 72%,
+      rgba(0, 2, 14, 0.94) 100%
+    )
+  `;
+
+  darkness.style.setProperty("--light-x", `${x}px`);
+  darkness.style.setProperty("--light-y", `${y}px`);
+}
+
+// マウス・指の動きにライトを追従させる
+field.addEventListener("pointermove", event => {
+  const rect = field.getBoundingClientRect();
+
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  moveSearchlight(x, y);
+});
+
+// タップした場所にもライトを向ける
+field.addEventListener("pointerdown", event => {
+  const rect = field.getBoundingClientRect();
+
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  moveSearchlight(x, y);
+});
+
+// ========================================
+// DIVE CONTROL
+// ========================================
+
+function startDive() {
+  if (isDiving) return;
+
+  isDiving = true;
+  remainingTime = DIVE_TIME;
+
+  clearInterval(timerInterval);
+
+  field.classList.add("is-diving");
+
+  updateTimerDisplay();
+
+  setSpeech("潜航を開始します。周囲の状況に注意してください。");
+
+  timerInterval = setInterval(() => {
+    remainingTime--;
+    updateTimerDisplay();
+
+    if (remainingTime <= 0) {
+      endDive("潜水時間が終了しました。母船へ帰還します！");
+    }
+  }, 1000);
+}
+
+function endDive(message) {
+  if (!isDiving) return;
+
+  isDiving = false;
+
+  clearInterval(timerInterval);
+  timerInterval = null;
+
+  field.classList.remove("is-diving");
+
+  setSpeech(message);
+}
+
+// ========================================
+// DISPLAY
+// ========================================
+
+function updateTimerDisplay() {
+  const minutes = Math.floor(remainingTime / 60);
+  const seconds = remainingTime % 60;
+
+  timerDisplay.textContent =
+    `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+function setSpeech(message) {
+  if (agentSpeech) {
+    agentSpeech.textContent = message;
+  }
+}
+
+// ========================================
+// BUTTONS
+// ========================================
+
+startButton.addEventListener("click", startDive);
+
+returnButton.addEventListener("click", () => {
+  endDive("母船への帰還を開始します。");
+});
+
+headerReturnButton.addEventListener("click", () => {
+  endDive("母船への帰還を開始します。");
+});
+
+// ========================================
+// RESIZE
+// ========================================
+
+window.addEventListener("resize", () => {
+  moveSearchlight(
+    field.clientWidth / 2,
+    field.clientHeight / 2
+  );
+});
+
+initializeGame();
