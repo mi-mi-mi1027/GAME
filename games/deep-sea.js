@@ -76,6 +76,38 @@ createMarineSnow();
     field.clientHeight / 2
   );
 
+  // ソナー演出用レイヤー
+const sonarIntro = document.createElement("div");
+sonarIntro.className = "sonar-intro";
+sonarIntro.innerHTML = `
+  <div class="sonar-grid"></div>
+
+  <div class="sonar-content">
+    <div class="sonar-label">DEEP SEA SCANNER</div>
+
+    <div class="sonar-screen">
+      <div class="sonar-circle sonar-circle-1"></div>
+      <div class="sonar-circle sonar-circle-2"></div>
+      <div class="sonar-circle sonar-circle-3"></div>
+
+      <div class="sonar-crosshair"></div>
+      <div class="sonar-sweep"></div>
+      <div class="sonar-blip sonar-blip-1"></div>
+      <div class="sonar-blip sonar-blip-2"></div>
+      <div class="sonar-blip sonar-blip-3"></div>
+    </div>
+
+    <div class="sonar-status">
+      <span class="sonar-status-text">INITIALIZING SONAR...</span>
+      <span class="sonar-progress"></span>
+    </div>
+
+    <div class="sonar-complete">SONAR SCAN COMPLETE</div>
+    <div class="sonar-start">DIVING START</div>
+  </div>
+`;
+
+field.appendChild(sonarIntro);
   updateTimerDisplay();
   setSpeech("潜水準備が整いました。周囲を照らして探索しましょう！");
 }
@@ -159,37 +191,56 @@ function startDive() {
 
   isDiving = true;
   remainingTime = DIVE_TIME;
-
   currentDepth = START_DEPTH;
-
-const depthDisplay = document.getElementById("depth");
-if (depthDisplay) {
-  depthDisplay.innerHTML = `${currentDepth} <small>m</small>`;
-}
 
   clearInterval(timerInterval);
 
-  field.classList.add("is-diving");
+  const depthDisplay = document.getElementById("depth");
+  if (depthDisplay) {
+    depthDisplay.innerHTML = `${currentDepth} <small>m</small>`;
+  }
 
   updateTimerDisplay();
 
-  setSpeech("潜航を開始します。周囲の状況に注意してください。");
+  const sonarIntro = field.querySelector(".sonar-intro");
 
-  timerInterval = setInterval(() => {
-    remainingTime--;
-    currentDepth += DESCENT_SPEED;
+  // ソナー演出開始
+  if (sonarIntro) {
+    sonarIntro.classList.remove("sonar-active");
+    void sonarIntro.offsetWidth;
+    sonarIntro.classList.add("sonar-active");
+  }
 
-    updateTimerDisplay();
+  setSpeech("ソナーを起動しています。周囲の状況を確認します……");
 
-    const depthDisplay = document.getElementById("depth");
-    if (depthDisplay) {
-    depthDisplay.innerHTML = `${currentDepth} <small>m</small>`;
+  // 演出終了後に潜航開始
+  setTimeout(() => {
+    if (!isDiving) return;
+
+    if (sonarIntro) {
+      sonarIntro.classList.remove("sonar-active");
     }
 
-    if (remainingTime <= 0) {
-      endDive("潜水時間が終了しました。母船へ帰還します！");
-    }
-  }, 1000);
+    field.classList.add("is-diving");
+
+    setSpeech("ソナースキャン完了。潜航を開始します！");
+
+    timerInterval = setInterval(() => {
+      remainingTime--;
+      currentDepth += DESCENT_SPEED;
+
+      updateTimerDisplay();
+
+      if (depthDisplay) {
+        depthDisplay.innerHTML = `${currentDepth} <small>m</small>`;
+      }
+
+      if (remainingTime <= 0) {
+        endDive("潜水時間が終了しました。母船へ帰還します！");
+      }
+    }, 1000);
+
+  }, 2800);
 }
 
 function endDive(message) {
