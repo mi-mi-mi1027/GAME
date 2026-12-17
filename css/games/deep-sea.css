@@ -1300,9 +1300,33 @@
   font-size: 7px;
 }
 
-.report-return-button {
-  display: block;
+.report-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.report-navigation button {
   width: 100%;
+  margin-top: 0;
+  padding: 15px 18px;
+  border: 1px solid #67e9e9;
+  background: #102c3b;
+  color: #b7f4ff;
+  font-family: inherit;
+  font-size: 9px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.report-navigation button:hover {
+  background: #1b5364;
+  box-shadow: 0 0 15px rgba(80, 240, 255, .4);
+}
+
+.report-return-button {
+  opacity: .75;
 }
 
 @media (max-width: 600px) {
