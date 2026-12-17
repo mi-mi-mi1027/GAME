@@ -752,7 +752,7 @@
   #explorationField {
     aspect-ratio: auto;
     height: 68svh;
-    min-height: 420px;
+    min-height: 380px;
     max-height: 680px;
   }
 }
