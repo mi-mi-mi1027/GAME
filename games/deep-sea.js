@@ -405,6 +405,10 @@ function collectTreasure(treasure) {
 
   collectedCount++;
   updateTreasureDisplay();
+  recoveredItems.push({
+  src: treasure.src,
+  name: treasure.alt
+　});
 
   setSpeech("お宝を回収しました！引き続き周囲を探索しましょう。");
 
