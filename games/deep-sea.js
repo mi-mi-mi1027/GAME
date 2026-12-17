@@ -35,6 +35,23 @@ const treasureFiles = [
   "12_moonlight_scale.png"
 ];
 
+const CREATURE_SPAWN_INTERVAL = 22000;
+const CREATURE_OBSERVE_TIME = 1500;
+
+const creatureFiles = [
+  "01_glowfish_school.png",
+  "02_abyssal_eel.png",
+  "03_giant_glow_whale.png",
+  "04_lantern_anglerfish.png",
+  "05_veil_jellyfish.png",
+  "06_armored_crab.png",
+  "07_twilight_squid.png",
+  "08_spined_angler.png"
+];
+
+let creatureSpawnInterval = null;
+let creatureObservationInterval = null;
+
 let isDiving = false;
 let remainingTime = DIVE_TIME;
 let timerInterval = null;
@@ -50,6 +67,12 @@ let collectedCount = 0;
 let treasureLayer = null;
 let treasures = [];
 let lightPosition = { x: 0, y: 0 };
+let treasureSpawnInterval = null;
+
+let creatureLayer = null;
+let creatures = [];
+let discoveredCreatures = [];
+let diveDiscoveredCreatures = [];
 
 // MISSION REPORT
 let missionCompleteOverlay = null;
@@ -75,9 +98,14 @@ function initializeGame() {
   field.appendChild(particleLayer);
 
   // お宝配置用レイヤー
-　treasureLayer = document.createElement("div");
-　treasureLayer.className = "treasure-layer";
-　field.appendChild(treasureLayer);
+  treasureLayer = document.createElement("div");
+  treasureLayer.className = "treasure-layer";
+  field.appendChild(treasureLayer);
+
+  // 深海生物配置用レイヤー
+  creatureLayer = document.createElement("div");
+  creatureLayer.className = "creature-layer";
+  field.appendChild(creatureLayer);
 
 createMarineSnow();
 
@@ -176,6 +204,8 @@ function createMarineSnow() {
 
 function moveSearchlight(x, y) {
   if (!darkness) return;
+  lightPosition.x = x;
+  lightPosition.y = y;
 
   const lightRadius = Math.max(
     100,
@@ -236,9 +266,10 @@ function startDive() {
   remainingTime = DIVE_TIME;
   currentDepth = START_DEPTH;
   diveStartTime = Date.now();
-　collectedCount = 0;
-　recoveredItems = [];
-　updateTreasureDisplay();
+  collectedCount = 0;
+  recoveredItems = [];
+  updateTreasureDisplay();
+  diveDiscoveredCreatures = [];
 
   updateTreasureDisplay();
 
@@ -252,8 +283,8 @@ function startDive() {
   updateTimerDisplay();
 
   const sonarIntro = field.querySelector(".sonar-intro");
-　// ソナー演出中はボタンを一時停止
-　startButton.disabled = true;
+  // ソナー演出中はボタンを一時停止
+  startButton.disabled = true;
   // ソナー演出開始
   if (sonarIntro) {
     sonarIntro.classList.remove("sonar-active");
@@ -273,9 +304,10 @@ function startDive() {
 
     field.classList.add("is-diving");
     spawnTreasures();
+    spawnCreatures();
     
     startButton.textContent = "RETURN TO BASE";
-　　　startButton.disabled = false;
+    startButton.disabled = false;
 
     setSpeech("ソナースキャン完了。潜航を開始します！");
 
@@ -304,10 +336,17 @@ function endDive(message) {
 
   clearInterval(timerInterval);
   timerInterval = null;
+  clearInterval(treasureSpawnInterval);
+  treasureSpawnInterval = null;
+  clearInterval(creatureSpawnInterval);
+  creatureSpawnInterval = null;
+
+  clearInterval(creatureObservationInterval);
+  creatureObservationInterval = null;
 
   field.classList.remove("is-diving");
   startButton.textContent = "START DIVE";
-　startButton.disabled = false;
+  startButton.disabled = false;
 
   setSpeech(message);
 
@@ -476,6 +515,198 @@ function updateTreasureDisplay() {
   }
 }
 
+// ========================================
+// CREATURE SPAWN
+// ========================================
+
+function spawnCreatures() {
+  if (!creatureLayer) return;
+
+  clearInterval(creatureSpawnInterval);
+  clearInterval(creatureObservationInterval);
+
+  creatureLayer.innerHTML = "";
+  creatures = [];
+
+  // 最初の生物
+  createCreature();
+
+  // 22秒ごとに新しい生物が出現
+  creatureSpawnInterval = setInterval(() => {
+    if (!isDiving) return;
+
+    createCreature();
+  }, CREATURE_SPAWN_INTERVAL);
+
+  // ライトによる観察判定
+  creatureObservationInterval = setInterval(() => {
+    if (!isDiving) return;
+
+    updateCreatureObservations();
+  }, 100);
+}
+
+
+// ========================================
+// CREATE CREATURE
+// ========================================
+
+function createCreature() {
+  if (!creatureLayer || !isDiving) return;
+
+  const width = field.clientWidth;
+  const height = field.clientHeight;
+
+  const filename =
+    creatureFiles[
+      Math.floor(Math.random() * creatureFiles.length)
+    ];
+
+  const creature = document.createElement("img");
+
+  creature.src = ASSET_PATH + "creatures/" + filename;
+  creature.alt = filename.replace(/^\d+_/, "").replace(".png", "");
+  creature.className = "deep-sea-creature";
+
+  // 右側から左側へ移動
+  const startX = width + 120;
+  const endX = -120;
+
+  // 少し斜めに泳ぐように上下の位置を変える
+  const startY = 60 + Math.random() * Math.max(1, height - 120);
+  const endY = Math.max(
+    30,
+    Math.min(height - 30, startY + (Math.random() * 180 - 90))
+  );
+
+  creature.style.left = `${startX}px`;
+  creature.style.top = `${startY}px`;
+
+  creature.style.setProperty("--creature-start-x", `${startX}px`);
+  creature.style.setProperty("--creature-end-x", `${endX}px`);
+  creature.style.setProperty("--creature-start-y", `${startY}px`);
+  creature.style.setProperty("--creature-end-y", `${endY}px`);
+
+  creature.dataset.filename = filename;
+  creature.dataset.observationStart = "";
+
+  const duration = 16000 + Math.random() * 8000;
+  creature.style.animationDuration = `${duration}ms`;
+
+  creature.addEventListener("animationend", event => {
+    if (event.animationName !== "creatureSwim") return;
+
+    creature.remove();
+    creatures = creatures.filter(item => item !== creature);
+  });
+
+  creatureLayer.appendChild(creature);
+  creatures.push(creature);
+}
+
+// ========================================
+// CREATURE OBSERVATION
+// ========================================
+
+function updateCreatureObservations() {
+  const lightRadius = Math.max(
+    100,
+    Math.min(field.clientWidth, field.clientHeight) * 0.32
+  );
+
+  const now = Date.now();
+
+  creatures.forEach(creature => {
+    if (!creature.isConnected) return;
+    if (creature.classList.contains("discovered")) return;
+
+    const creatureRect = creature.getBoundingClientRect();
+    const fieldRect = field.getBoundingClientRect();
+
+    const creatureX =
+      creatureRect.left - fieldRect.left + creatureRect.width / 2;
+
+    const creatureY =
+      creatureRect.top - fieldRect.top + creatureRect.height / 2;
+
+    const dx = creatureX - lightPosition.x;
+    const dy = creatureY - lightPosition.y;
+
+    const distance = Math.sqrt(dx * dx + dy * dy);
+
+    // ライトの範囲内にいるか
+    const isIlluminated = distance < lightRadius * 0.7;
+
+    if (isIlluminated) {
+      creature.classList.add("in-light");
+
+      // 観察開始
+      if (!creature.dataset.observationStart) {
+        creature.dataset.observationStart = now;
+      }
+
+      const observationTime =
+        now - Number(creature.dataset.observationStart);
+
+      // 1.5秒照らし続けたら発見
+      if (observationTime >= CREATURE_OBSERVE_TIME) {
+        discoverCreature(creature);
+      }
+
+    } else {
+      creature.classList.remove("in-light");
+      creature.dataset.observationStart = "";
+    }
+  });
+}
+
+
+// ========================================
+// DISCOVER CREATURE
+// ========================================
+
+function discoverCreature(creature) {
+  if (!creature || creature.classList.contains("discovered")) return;
+
+  creature.classList.add("discovered");
+
+  const filename = creature.dataset.filename;
+
+  // 今回のダイブで観察した生物を記録（重複なし）
+  if (!diveDiscoveredCreatures.includes(filename)) {
+  diveDiscoveredCreatures.push(filename);
+  }
+
+  const isFirstDiscovery =
+    !discoveredCreatures.includes(filename);
+
+  if (isFirstDiscovery) {
+    discoveredCreatures.push(filename);
+
+    localStorage.setItem(
+      "deepSeaDiscoveredCreatures",
+      JSON.stringify(discoveredCreatures)
+    );
+
+    setSpeech("新種の深海生物を確認！観察記録に登録しました！");
+  } else {
+    setSpeech("以前確認した生物です。観察を続けましょう。");
+  }
+
+}
+
+// ========================================
+// CREATURES
+// ========================================
+
+// 過去に発見した生物を読み込む
+try {
+  discoveredCreatures = JSON.parse(
+    localStorage.getItem("deepSeaDiscoveredCreatures") || "[]"
+  );
+} catch (error) {
+  discoveredCreatures = [];
+}
 
 // ========================================
 // MISSION COMPLETE & REPORT
@@ -536,6 +767,29 @@ function showMissionReport() {
       `).join("")
     : `<p class="report-empty">NO ITEMS RECOVERED</p>`;
 
+  const creatureNames = {
+    "01_glowfish_school.png": "GLOWFISH SCHOOL",
+    "02_abyssal_eel.png": "ABYSSAL EEL",
+    "03_giant_glow_whale.png": "GIANT GLOW WHALE",
+    "04_lantern_anglerfish.png": "LANTERN ANGLERFISH",
+    "05_veil_jellyfish.png": "VEIL JELLYFISH",
+    "06_armored_crab.png": "ARMORED CRAB",
+    "07_twilight_squid.png": "TWILIGHT SQUID",
+    "08_spined_angler.png": "SPINED ANGLER"
+  };
+
+const creatureHTML = diveDiscoveredCreatures.length
+  ? diveDiscoveredCreatures.map(filename => `
+      <div class="report-item">
+        <img
+          src="${ASSET_PATH}creatures/${filename}"
+          alt="${creatureNames[filename] || filename}"
+        >
+        <span>${creatureNames[filename] || filename}</span>
+      </div>
+    `).join("")
+  : `<p class="report-empty">NO SPECIMENS RECORDED</p>`;
+
   missionReportOverlay.innerHTML = `
     <div class="mission-report-panel">
 
@@ -571,9 +825,12 @@ function showMissionReport() {
       </section>
 
       <section class="report-section">
-        <h3>BIOLOGICAL OBSERVATIONS</h3>
+       <h3>BIOLOGICAL OBSERVATIONS</h3>
+       <div class="report-items">
+         ${creatureHTML}
+        </div>
         <p class="report-empty">
-          NO SPECIMENS RECORDED
+         THIS DIVE: ${diveDiscoveredCreatures.length} SPECIES
         </p>
       </section>
 
