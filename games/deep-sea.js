@@ -371,9 +371,12 @@ function endDive(message) {
   treasureSpawnInterval = null;
   clearInterval(creatureSpawnInterval);
   creatureSpawnInterval = null;
-
-  clearInterval(creatureObservationInterval);
+　clearInterval(creatureObservationInterval);
   creatureObservationInterval = null;
+  clearInterval(anomalySpawnInterval);
+anomalySpawnInterval = null;
+clearInterval(anomalyObservationInterval);
+anomalyObservationInterval = null;
 
   field.classList.remove("is-diving");
   startButton.textContent = "START DIVE";
@@ -737,6 +740,153 @@ try {
   );
 } catch (error) {
   discoveredCreatures = [];
+}
+
+// ========================================
+// ANOMALY SPAWN
+// ========================================
+
+function spawnAnomalies() {
+  if (!anomalyLayer) return;
+
+  clearInterval(anomalySpawnInterval);
+  clearInterval(anomalyObservationInterval);
+
+  anomalyLayer.innerHTML = "";
+  anomalies = [];
+  diveInvestigatedAnomalies = [];
+
+  // 最初の異常現象
+  createAnomaly();
+
+  // 26秒ごとに出現
+  anomalySpawnInterval = setInterval(() => {
+    if (!isDiving) return;
+    createAnomaly();
+  }, ANOMALY_SPAWN_INTERVAL);
+
+  // ライトによる調査判定
+  anomalyObservationInterval = setInterval(() => {
+    if (!isDiving) return;
+    updateAnomalyObservations();
+  }, 100);
+}
+
+
+// ========================================
+// CREATE ANOMALY
+// ========================================
+
+function createAnomaly() {
+  if (!anomalyLayer || !isDiving) return;
+
+  const width = field.clientWidth;
+  const height = field.clientHeight;
+
+  const filename =
+    anomalyFiles[Math.floor(Math.random() * anomalyFiles.length)];
+
+  const anomaly = document.createElement("img");
+
+  anomaly.src = ASSET_PATH + "anomaly/" + filename;
+  anomaly.alt = filename.replace(/^\d+_/, "").replace(".png", "");
+  anomaly.className = "deep-sea-anomaly";
+
+  const x = 50 + Math.random() * Math.max(1, width - 100);
+  const y = 50 + Math.random() * Math.max(1, height - 100);
+
+  anomaly.style.left = `${x}px`;
+  anomaly.style.top = `${y}px`;
+
+  anomaly.dataset.filename = filename;
+  anomaly.dataset.observationStart = "";
+
+  anomaly.addEventListener("animationend", event => {
+    if (event.animationName !== "anomalyGlitchOut") return;
+
+    anomaly.remove();
+    anomalies = anomalies.filter(item => item !== anomaly);
+  });
+
+  anomalyLayer.appendChild(anomaly);
+  anomalies.push(anomaly);
+}
+
+
+// ========================================
+// ANOMALY OBSERVATION
+// ========================================
+
+function updateAnomalyObservations() {
+  const lightRadius = Math.max(
+    100,
+    Math.min(field.clientWidth, field.clientHeight) * 0.32
+  );
+
+  const now = Date.now();
+
+  anomalies.forEach(anomaly => {
+    if (!anomaly.isConnected) return;
+    if (anomaly.classList.contains("investigated")) return;
+
+    const rect = anomaly.getBoundingClientRect();
+    const fieldRect = field.getBoundingClientRect();
+
+    const x = rect.left - fieldRect.left + rect.width / 2;
+    const y = rect.top - fieldRect.top + rect.height / 2;
+
+    const dx = x - lightPosition.x;
+    const dy = y - lightPosition.y;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+
+    const isIlluminated = distance < lightRadius * 0.7;
+
+    if (isIlluminated) {
+      anomaly.classList.add("in-light");
+
+      if (!anomaly.dataset.observationStart) {
+        anomaly.dataset.observationStart = now;
+      }
+
+      const observationTime =
+        now - Number(anomaly.dataset.observationStart);
+
+      if (observationTime >= ANOMALY_OBSERVE_TIME) {
+        investigateAnomaly(anomaly);
+      }
+
+    } else {
+      anomaly.classList.remove("in-light");
+      anomaly.dataset.observationStart = "";
+    }
+  });
+}
+
+
+// ========================================
+// INVESTIGATE ANOMALY
+// ========================================
+
+function investigateAnomaly(anomaly) {
+  if (!anomaly || anomaly.classList.contains("investigated")) return;
+
+  anomaly.classList.add("investigated");
+
+  const filename = anomaly.dataset.filename;
+
+  if (!diveInvestigatedAnomalies.includes(filename)) {
+    diveInvestigatedAnomalies.push(filename);
+  }
+
+  setSpeech("……異常な反応を検出。調査データを記録しました。");
+
+  // ノイズとともに消失
+  anomaly.classList.add("glitch-out");
+
+  setTimeout(() => {
+    anomaly.remove();
+    anomalies = anomalies.filter(item => item !== anomaly);
+  }, 700);
 }
 
 // ========================================
