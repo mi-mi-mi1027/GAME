@@ -227,7 +227,7 @@ function startDive() {
   if (isDiving) return;
 
   isDiving = true;
-  remainingTime = BASE_DIVE_TIME;
+  remainingTime = DIVE_TIME;
   currentDepth = START_DEPTH;
 
   updateTreasureDisplay();
