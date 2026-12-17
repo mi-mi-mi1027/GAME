@@ -74,6 +74,13 @@ let creatures = [];
 let discoveredCreatures = [];
 let diveDiscoveredCreatures = [];
 
+// ANOMALY SYSTEM
+let anomalyLayer = null;
+let anomalies = [];
+let diveInvestigatedAnomalies = [];
+let anomalySpawnInterval = null;
+let anomalyObservationInterval = null;
+
 // MISSION REPORT
 let missionCompleteOverlay = null;
 let missionReportOverlay = null;
@@ -106,6 +113,11 @@ function initializeGame() {
   creatureLayer = document.createElement("div");
   creatureLayer.className = "creature-layer";
   field.appendChild(creatureLayer);
+
+  // 異常現象配置用レイヤー
+anomalyLayer = document.createElement("div");
+anomalyLayer.className = "anomaly-layer";
+field.appendChild(anomalyLayer);
 
 createMarineSnow();
 
