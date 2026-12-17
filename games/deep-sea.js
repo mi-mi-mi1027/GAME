@@ -19,6 +19,7 @@ const DESCENT_SPEED = 2; // 1秒あたりの下降メートル数
 
 const TREASURE_COUNT = 8;
 const COLLECT_DISTANCE = 55;
+const TREASURE_SPAWN_INTERVAL = 6000;
 
 const treasureFiles = [
   "01_blue_crystal.png",
