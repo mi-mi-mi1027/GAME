@@ -349,8 +349,6 @@ function setSpeech(message) {
 // BUTTONS
 // ========================================
 
-startButton.addEventListener("click", startDive);
-
 startButton.addEventListener("click", () => {
   if (isDiving) {
     endDive("母船への帰還を開始します。");
