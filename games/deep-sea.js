@@ -547,9 +547,14 @@ function showMissionReport() {
         <span>END OF REPORT</span>
       </footer>
 
-      <button class="report-return-button">
-        RETURN TO GAME SELECT
-      </button>
+      <div class="report-navigation">
+  <button class="report-retry-button">
+    REPEAT DIVE
+  </button>
+  <button class="report-return-button">
+    RETURN TO TITLE
+  </button>
+</div>
 
     </div>
   `;
@@ -557,9 +562,17 @@ function showMissionReport() {
   missionCompleteOverlay.classList.remove("is-visible");
   missionReportOverlay.classList.add("is-visible");
 
-  missionReportOverlay
-    .querySelector(".report-return-button")
-    .addEventListener("click", () => {
-      window.location.href = "../index.html";
-    });
+  // もう一度探索する
+missionReportOverlay
+  .querySelector(".report-retry-button")
+  .addEventListener("click", () => {
+    window.location.reload();
+  });
+
+// トップページへ戻る
+missionReportOverlay
+  .querySelector(".report-return-button")
+  .addEventListener("click", () => {
+    window.location.href = "../index.html";
+  });
 }
