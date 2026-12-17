@@ -98,6 +98,7 @@ let anomalies = [];
 let diveInvestigatedAnomalies = [];
 let anomalySpawnInterval = null;
 let anomalyObservationInterval = null;
+let anomalySpawnTimeouts = [];
 
 // MISSION REPORT
 let missionCompleteOverlay = null;
@@ -746,32 +747,48 @@ try {
 // ANOMALY SPAWN
 // ========================================
 
+
 function spawnAnomalies() {
   if (!anomalyLayer) return;
 
-  clearInterval(anomalySpawnInterval);
-  clearInterval(anomalyObservationInterval);
+  // 前回の予約をクリア
+  anomalySpawnTimeouts.forEach(timeout => clearTimeout(timeout));
+  anomalySpawnTimeouts = [];
 
+  clearInterval(anomalyObservationInterval);
   anomalyLayer.innerHTML = "";
   anomalies = [];
   diveInvestigatedAnomalies = [];
 
-  // 最初の異常現象
-  createAnomaly();
+  // 1プレイにつき2〜3個
+  const spawnCount = 2 + Math.floor(Math.random() * 2);
 
-  // 26秒ごとに出現
-  anomalySpawnInterval = setInterval(() => {
-    if (!isDiving) return;
-    createAnomaly();
-  }, ANOMALY_SPAWN_INTERVAL);
+  // 出現時刻をランダムに決める
+  const spawnTimes = [];
 
-  // ライトによる調査判定
+  for (let i = 0; i < spawnCount; i++) {
+    spawnTimes.push(
+      12000 + Math.random() * (DIVE_TIME * 1000 - 30000)
+    );
+  }
+
+  spawnTimes.sort((a, b) => a - b);
+
+  spawnTimes.forEach(time => {
+    const timeout = setTimeout(() => {
+      if (!isDiving) return;
+      createAnomaly();
+    }, time);
+
+    anomalySpawnTimeouts.push(timeout);
+  });
+
+  // 調査判定
   anomalyObservationInterval = setInterval(() => {
     if (!isDiving) return;
     updateAnomalyObservations();
   }, 100);
 }
-
 
 // ========================================
 // CREATE ANOMALY
