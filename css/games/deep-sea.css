@@ -97,6 +97,12 @@
   line-height: 1.6;
   box-shadow: 0 3px 12px rgba(0, 0, 0, .25);
   margin-bottom: 12px;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.agent-speech.is-hidden {
+  opacity: 0;
+  transform: translateY(5px);
 }
 
 @media (max-width: 600px) {
@@ -751,9 +757,14 @@
 @media (max-width: 600px) {
   #explorationField {
     aspect-ratio: auto;
-    height: 68svh;
-    min-height: 380px;
-    max-height: 620px;
+    height: 62svh;
+    min-height: 350px;
+    max-height: 560px;
+  }
+
+  .deep-sea-controls {
+    margin-top: 12px;
+    padding-bottom: calc(30px + env(safe-area-inset-bottom));
   }
 }
 
@@ -1349,4 +1360,11 @@
   .mission-complete-panel {
     padding: 30px 10px;
   }
+}
+
+/* DIVE BUTTON */
+
+.deep-sea-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
