@@ -17,7 +17,6 @@ const ASSET_PATH = "../items/deep-sea-assets/";
 const START_DEPTH = 120;
 const DESCENT_SPEED = 2; // 1秒あたりの下降メートル数
 
-const TREASURE_COUNT = 8;
 const COLLECT_DISTANCE = 55;
 const TREASURE_SPAWN_INTERVAL = 6000;
 
@@ -389,33 +388,59 @@ function spawnTreasures() {
   treasureLayer.innerHTML = "";
   treasures = [];
 
+  // 前回の出現タイマーを停止
+  clearInterval(treasureSpawnInterval);
+
+  // 最初の1個を出現
+  createTreasure();
+
+  // 6秒ごとに追加
+  treasureSpawnInterval = setInterval(() => {
+    if (!isDiving) return;
+
+    createTreasure();
+  }, TREASURE_SPAWN_INTERVAL);
+}
+
+function createTreasure() {
+  if (!treasureLayer || !isDiving) return;
+
   const width = field.clientWidth;
   const height = field.clientHeight;
 
-  for (let i = 0; i < TREASURE_COUNT; i++) {
-    const filename =
-      treasureFiles[Math.floor(Math.random() * treasureFiles.length)];
+  const filename =
+    treasureFiles[Math.floor(Math.random() * treasureFiles.length)];
 
-    const treasure = document.createElement("img");
+  const treasure = document.createElement("img");
 
-    treasure.src = ASSET_PATH + "treasures/" + filename;
-    treasure.alt = "Deep sea treasure";
-    treasure.className = "deep-sea-treasure";
+  treasure.src = ASSET_PATH + "treasures/" + filename;
+  treasure.alt = "Deep sea treasure";
+  treasure.className = "deep-sea-treasure";
 
-    // 画面端やROVのすぐ近くを避けて配置
-    const margin = 45;
-    const x = margin + Math.random() * Math.max(1, width - margin * 2);
-    const y = margin + Math.random() * Math.max(1, height - margin * 2);
+  // 左右の端を避けてランダム配置
+  const margin = 45;
+  const x = margin + Math.random() * Math.max(1, width - margin * 2);
 
-    treasure.style.left = `${x}px`;
-    treasure.style.top = `${y}px`;
+  // 画面下端から少し下で出現
+  const startY = height + 30;
 
-    treasure.dataset.x = x;
-    treasure.dataset.y = y;
+  treasure.style.left = `${x}px`;
+  treasure.style.top = `${startY}px`;
+  treasure.style.setProperty("--start-y", `${startY}px`);
 
-    treasureLayer.appendChild(treasure);
-    treasures.push(treasure);
-  }
+  treasure.dataset.x = x;
+  treasure.dataset.y = startY;
+
+  // 画面外に出たら削除
+  treasure.addEventListener("animationend", event => {
+    if (event.animationName !== "treasureRise") return;
+
+    treasure.remove();
+    treasures = treasures.filter(item => item !== treasure);
+  });
+
+  treasureLayer.appendChild(treasure);
+  treasures.push(treasure);
 }
 
 function collectTreasure(treasure) {
@@ -441,9 +466,6 @@ function collectTreasure(treasure) {
 
   treasures = treasures.filter(item => item !== treasure);
 
-  if (treasures.length === 0) {
-    setSpeech("このエリアのお宝をすべて回収しました！");
-  }
 }
 
 function updateTreasureDisplay() {
