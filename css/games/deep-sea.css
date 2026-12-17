@@ -1158,6 +1158,76 @@
 }
 
 /* ========================================
+   DEEP SEA - ANOMALY
+======================================== */
+
+.deep-sea-anomaly {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  opacity: 0.2;
+  filter: brightness(0.45) saturate(0.6);
+  pointer-events: none;
+  transition: opacity 0.25s ease, filter 0.25s ease;
+  image-rendering: pixelated;
+}
+
+.deep-sea-anomaly.in-light {
+  opacity: 1;
+  filter:
+    brightness(1.25)
+    saturate(1.2)
+    drop-shadow(0 0 12px rgba(120, 220, 255, 0.8));
+}
+
+/* 調査完了時のノイズ消失 */
+.deep-sea-anomaly.glitch-out {
+  animation: anomalyGlitchOut 0.7s steps(6, end) forwards;
+}
+
+@keyframes anomalyGlitchOut {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+    filter: brightness(2) contrast(2);
+    clip-path: inset(0);
+  }
+
+  20% {
+    transform: translate(-54%, -50%) skewX(12deg);
+    clip-path: inset(15% 0 65% 0);
+  }
+
+  40% {
+    transform: translate(-46%, -50%) skewX(-12deg);
+    clip-path: inset(55% 0 15% 0);
+  }
+
+  60% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%);
+    clip-path: inset(30% 0 40% 0);
+    filter: brightness(3) hue-rotate(90deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7);
+    clip-path: inset(50% 50% 50% 50%);
+    filter: brightness(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .deep-sea-anomaly {
+    width: 90px;
+    height: 90px;
+  }
+}
+
+/* ========================================
    MISSION COMPLETE
 ======================================== */
 
