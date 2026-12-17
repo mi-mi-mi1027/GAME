@@ -1148,6 +1148,15 @@
     drop-shadow(0 0 18px rgba(120, 230, 255, 1));
 }
 
+/* 異常現象レイヤー */
+.anomaly-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 /* ========================================
    MISSION COMPLETE
 ======================================== */
