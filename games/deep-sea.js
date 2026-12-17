@@ -325,7 +325,11 @@ returnButton.addEventListener("click", () => {
 });
 
 headerReturnButton.addEventListener("click", () => {
-  endDive("母船への帰還を開始します。");
+  clearInterval(timerInterval);
+  timerInterval = null;
+  isDiving = false;
+
+  window.location.href = "../index.html";
 });
 
 // ========================================
