@@ -538,8 +538,8 @@ function showMissionReport() {
       <section class="report-section operator-note">
         <h3>OPERATOR'S NOTE / TRIESTE</h3>
         <p id="reportTriesteComment">
-          「今回の調査結果を母船に送信しました。お疲れさまでした！」
-        </p>
+  今回の調査結果を母船に送信しました。お疲れさまでした！
+</p>
       </section>
 
       <footer class="report-footer">
