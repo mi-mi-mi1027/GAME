@@ -52,6 +52,12 @@ let treasureLayer = null;
 let treasures = [];
 let lightPosition = { x: 0, y: 0 };
 
+// MISSION REPORT
+let missionCompleteOverlay = null;
+let missionReportOverlay = null;
+let diveStartTime = null;
+let recoveredItems = [];
+
 // ========================================
 // INITIALIZE
 // ========================================
@@ -138,6 +144,7 @@ sonarIntro.innerHTML = `
 field.appendChild(sonarIntro);
   updateTimerDisplay();
   setSpeech("潜水準備が整いました。周囲を照らして探索しましょう！");
+  createMissionScreens();
 }
 
 // ========================================
@@ -229,6 +236,10 @@ function startDive() {
   isDiving = true;
   remainingTime = DIVE_TIME;
   currentDepth = START_DEPTH;
+  diveStartTime = Date.now();
+　collectedCount = 0;
+　recoveredItems = [];
+　updateTreasureDisplay();
 
   updateTreasureDisplay();
 
@@ -294,6 +305,9 @@ function endDive(message) {
   field.classList.remove("is-diving");
 
   setSpeech(message);
+
+  // MISSION COMPLETE演出
+  showMissionComplete();
 }
 
 // ========================================
@@ -414,4 +428,134 @@ function updateTreasureDisplay() {
   if (display) {
     display.textContent = collectedCount;
   }
+}
+
+
+// ========================================
+// MISSION COMPLETE & REPORT
+// ========================================
+
+function createMissionScreens() {
+  // MISSION COMPLETE POPUP
+  missionCompleteOverlay = document.createElement("div");
+  missionCompleteOverlay.className = "mission-complete-overlay";
+
+  missionCompleteOverlay.innerHTML = `
+    <div class="mission-complete-panel">
+      <div class="mission-complete-line"></div>
+      <p class="mission-complete-label">DEEP SEA DIVISION</p>
+      <h2>MISSION<br>COMPLETE!!</h2>
+      <p class="mission-complete-sub">DIVE DATA RECEIVED</p>
+      <button class="mission-report-button">
+        VIEW MISSION REPORT
+      </button>
+    </div>
+  `;
+
+  document.body.appendChild(missionCompleteOverlay);
+
+  // MISSION REPORT
+  missionReportOverlay = document.createElement("div");
+  missionReportOverlay.className = "mission-report-overlay";
+
+  document.body.appendChild(missionReportOverlay);
+
+  missionCompleteOverlay
+    .querySelector(".mission-report-button")
+    .addEventListener("click", showMissionReport);
+}
+
+function showMissionComplete() {
+  if (!missionCompleteOverlay) return;
+
+  missionCompleteOverlay.classList.add("is-visible");
+}
+
+function showMissionReport() {
+  if (!missionReportOverlay) return;
+
+  const diveDuration = DIVE_TIME - remainingTime;
+  const minutes = Math.floor(diveDuration / 60);
+  const seconds = diveDuration % 60;
+
+  const durationText =
+    `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+  const itemHTML = recoveredItems.length
+    ? recoveredItems.map(item => `
+        <div class="report-item">
+          <img src="${item.src}" alt="${item.name}">
+          <span>${item.name}</span>
+        </div>
+      `).join("")
+    : `<p class="report-empty">NO ITEMS RECOVERED</p>`;
+
+  missionReportOverlay.innerHTML = `
+    <div class="mission-report-panel">
+
+      <header class="report-header">
+        <p>PIXEL QUEST / DEEP SEA DIVISION</p>
+        <h2>MISSION REPORT</h2>
+        <span class="report-status">● MISSION COMPLETED</span>
+      </header>
+
+      <section class="report-section">
+        <h3>MISSION DATA</h3>
+        <div class="report-data-grid">
+          <div>
+            <span>DIVE DURATION</span>
+            <strong>${durationText}</strong>
+          </div>
+          <div>
+            <span>MAXIMUM DEPTH</span>
+            <strong>${currentDepth} m</strong>
+          </div>
+          <div>
+            <span>RECOVERED ITEMS</span>
+            <strong>${collectedCount}</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="report-section">
+        <h3>RECOVERED ITEMS</h3>
+        <div class="report-items">
+          ${itemHTML}
+        </div>
+      </section>
+
+      <section class="report-section">
+        <h3>BIOLOGICAL OBSERVATIONS</h3>
+        <p class="report-empty">
+          NO SPECIMENS RECORDED
+        </p>
+      </section>
+
+      <section class="report-section operator-note">
+        <h3>OPERATOR'S NOTE / TRIESTE</h3>
+        <p id="reportTriesteComment">
+          「今回の調査結果を母船に送信しました。お疲れさまでした！」
+        </p>
+      </section>
+
+      <footer class="report-footer">
+        <span>REPORT STATUS: ARCHIVED</span>
+        <span>END OF REPORT</span>
+      </footer>
+
+      <button class="report-return-button">
+        RETURN TO GAME SELECT
+      </button>
+
+    </div>
+  `;
+
+  missionCompleteOverlay.classList.remove("is-visible");
+  missionReportOverlay.classList.add("is-visible");
+
+  missionReportOverlay
+    .querySelector(".report-return-button")
+    .addEventListener("click", () => {
+      window.location.href = "../index.html";
+    });
 }
