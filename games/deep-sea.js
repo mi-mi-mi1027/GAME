@@ -49,6 +49,24 @@ const creatureFiles = [
   "08_spined_angler.png"
 ];
 
+const ANOMALY_SPAWN_INTERVAL = 26000;
+const ANOMALY_OBSERVE_TIME = 1500;
+
+const anomalyFiles = [
+  "00_abandoned_explorer_suit.png",
+  "01_mysterious_relic.png",
+  "02_ancient_device.png",
+  "03_anomaly_capsule.png",
+  "04_unknown_bones.png",
+  "05_shipwreck.png",
+  "06_broken_drone.png",
+  "07_unknown_structure.png",
+  "08_old_warning_sign.png",
+  "09_giant_shadow.png",
+  "10_anomaly_glow.png",
+  "11_spiral_phenomenon.png"
+];
+
 let creatureSpawnInterval = null;
 let creatureObservationInterval = null;
 
@@ -317,6 +335,7 @@ function startDive() {
     field.classList.add("is-diving");
     spawnTreasures();
     spawnCreatures();
+    spawnAnomalies();
     
     startButton.textContent = "RETURN TO BASE";
     startButton.disabled = false;
