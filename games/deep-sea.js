@@ -7,7 +7,6 @@
 
 const field = document.getElementById("explorationField");
 const startButton = document.getElementById("startDiveButton");
-const returnButton = document.getElementById("returnDiveButton");
 const headerReturnButton = document.getElementById("returnButton");
 
 const timerDisplay = document.getElementById("timer");
@@ -253,7 +252,8 @@ function startDive() {
   updateTimerDisplay();
 
   const sonarIntro = field.querySelector(".sonar-intro");
-
+　// ソナー演出中はボタンを一時停止
+　startButton.disabled = true;
   // ソナー演出開始
   if (sonarIntro) {
     sonarIntro.classList.remove("sonar-active");
@@ -273,6 +273,9 @@ function startDive() {
 
     field.classList.add("is-diving");
     spawnTreasures();
+    
+    startButton.textContent = "RETURN TO BASE";
+　　　startButton.disabled = false;
 
     setSpeech("ソナースキャン完了。潜航を開始します！");
 
@@ -303,6 +306,8 @@ function endDive(message) {
   timerInterval = null;
 
   field.classList.remove("is-diving");
+  startButton.textContent = "START DIVE";
+　startButton.disabled = false;
 
   setSpeech(message);
 
@@ -322,10 +327,22 @@ function updateTimerDisplay() {
     `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
+let speechTimeout = null;
+
 function setSpeech(message) {
-  if (agentSpeech) {
-    agentSpeech.textContent = message;
-  }
+  if (!agentSpeech) return;
+
+  // 前の消去タイマーを解除
+  clearTimeout(speechTimeout);
+
+  // セリフを表示
+  agentSpeech.textContent = message;
+  agentSpeech.classList.remove("is-hidden");
+
+  // 3秒後にフェードアウト
+  speechTimeout = setTimeout(() => {
+    agentSpeech.classList.add("is-hidden");
+  }, 3000);
 }
 
 // ========================================
@@ -334,8 +351,12 @@ function setSpeech(message) {
 
 startButton.addEventListener("click", startDive);
 
-returnButton.addEventListener("click", () => {
-  endDive("母船への帰還を開始します。");
+startButton.addEventListener("click", () => {
+  if (isDiving) {
+    endDive("母船への帰還を開始します。");
+  } else {
+    startDive();
+  }
 });
 
 headerReturnButton.addEventListener("click", () => {
