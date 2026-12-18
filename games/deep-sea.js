@@ -100,6 +100,33 @@ let anomalySpawnInterval = null;
 let anomalyObservationInterval = null;
 let anomalySpawnTimeouts = [];
 
+// 異常物の累計観測データ
+const ANOMALY_COLLECTION_KEY = "deepSeaAnomalyCollection";
+
+function loadAnomalyCollection() {
+  try {
+    const saved = localStorage.getItem(ANOMALY_COLLECTION_KEY);
+    return saved ? JSON.parse(saved) : {};
+  } catch (error) {
+    console.error("異常物コレクション読み込みエラー:", error);
+    return {};
+  }
+}
+
+let anomalyCollection = loadAnomalyCollection();
+
+// 異常物の観測回数を保存
+function saveAnomalyCollection() {
+  try {
+    localStorage.setItem(
+      ANOMALY_COLLECTION_KEY,
+      JSON.stringify(anomalyCollection)
+    );
+  } catch (error) {
+    console.error("異常物コレクション保存エラー:", error);
+  }
+}
+
 // MISSION REPORT
 let missionCompleteOverlay = null;
 let missionReportOverlay = null;
@@ -906,6 +933,47 @@ function updateAnomalyObservations() {
 // ========================================
 // INVESTIGATE ANOMALY
 // ========================================
+// 異常物ごとの観測回数別コメント
+const anomalyObservationComments = {
+  "00_abandoned_explorer_suit.png": {
+    1: "誰かの探査服がありました。……持ち主はどこへ行ったのでしょう？",
+    2: "また探査服ですね。持ち主の記録は残っていないのでしょうか？",
+    3: "妙ですね。この探査服、まだ新しいものに見えます。",
+    5: "……この海域で、何人の探査員が行方不明になったのでしょう。"
+  },
+  "01_mysterious_relic.png": {
+    1: "興味深い遺物ですね。どのような文明が残したのでしょう？",
+    2: "再び同じ遺物ですね。前回の記録と照合してみましょう。",
+    3: "……少し気になることがあります。この遺物、以前と同じ場所にありましたか？",
+    5: "何度見ても不思議ですね。ボクたちが知らない歴史が眠っているのかもしれません。"
+  },
+  "02_ancient_device.png": {
+    1: "古代の装置でしょうか？内部構造が気になります。",
+    2: "再び確認できました。まだ作動する可能性はあるのでしょうか？",
+    3: "……微弱な反応を検出しました。前回も記録されていましたか？",
+    5: "この装置について、ボクたちは何も理解できていないのかもしれません。"
+  }
+};
+
+// 観測回数に応じたコメントを取得
+function getAnomalyObservationComment(filename) {
+  const count = anomalyCollection[filename] || 1;
+  const comments = anomalyObservationComments[filename];
+
+  if (!comments) {
+    return "……異常な反応を検出。調査データに記録しました。";
+  }
+
+  const thresholds = Object.keys(comments)
+    .map(Number)
+    .sort((a, b) => a - b);
+
+  const threshold = thresholds
+    .filter(value => value <= count)
+    .pop();
+
+  return comments[threshold] || "……異常な反応を検出。調査データに記録しました。";
+}
 
 function investigateAnomaly(anomaly) {
   if (!anomaly || anomaly.classList.contains("investigated")) return;
@@ -914,11 +982,28 @@ function investigateAnomaly(anomaly) {
 
   const filename = anomaly.dataset.filename;
 
-  if (!diveInvestigatedAnomalies.includes(filename)) {
+  // 同じダイブ中に同じ異常物を複数回カウントしない
+  const alreadyInvestigated =
+    diveInvestigatedAnomalies.includes(filename);
+
+  if (!alreadyInvestigated) {
     diveInvestigatedAnomalies.push(filename);
+
+    // 累計観測回数を加算
+    anomalyCollection[filename] =
+      (anomalyCollection[filename] || 0) + 1;
+
+    saveAnomalyCollection();
+
+    console.log(
+      "異常物の累計観測:",
+      filename,
+      anomalyCollection[filename]
+    );
   }
 
-  setSpeech("……異常な反応を検出。調査データを記録しました。");
+  // 観測回数に応じたコメント
+  setSpeech(getAnomalyObservationComment(filename));
 
   // ノイズとともに消失
   anomaly.classList.add("glitch-out");
