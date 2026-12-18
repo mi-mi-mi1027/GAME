@@ -379,6 +379,9 @@ function endDive(message) {
 anomalySpawnInterval = null;
 clearInterval(anomalyObservationInterval);
 anomalyObservationInterval = null;
+  anomalySpawnTimeouts.forEach(timeout => clearTimeout(timeout));
+anomalySpawnTimeouts = [];
+  
 
   field.classList.remove("is-diving");
   startButton.textContent = "START DIVE";
