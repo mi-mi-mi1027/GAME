@@ -531,7 +531,26 @@ function collectTreasure(treasure) {
   recoveredItems.push({
   src: treasure.src,
   name: treasure.alt
-　});
+  });
+  const filename = treasure.src.split("/").pop();
+
+let treasureCollection = {};
+
+try {
+  treasureCollection = JSON.parse(
+    localStorage.getItem("deepSeaTreasureCollection")
+  ) || {};
+} catch (error) {
+  console.error("宝物コレクション読み込みエラー:", error);
+}
+
+treasureCollection[filename] = (treasureCollection[filename] || 0) + 1;
+
+localStorage.setItem(
+  "deepSeaTreasureCollection",
+  JSON.stringify(treasureCollection)
+);
+console.log("宝物保存確認:", treasureCollection);
 
   setSpeech("お宝を回収しました！引き続き周囲を探索しましょう。");
 

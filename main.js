@@ -1044,10 +1044,64 @@ function showCollectionSelect() {
 // DEEP SEA TREASURE COLLECTION
 // ========================================
 
+const treasureArchiveFiles = [
+  "01_blue_crystal.png",
+  "02_amethyst_cluster.png",
+  "03_deep_sea_core.png",
+  "04_ancient_coin.png",
+  "05_seabed_gear.png",
+  "06_abyssal_relic.png",
+  "07_sakura_shell.png",
+  "08_blue_pearl.png",
+  "09_conch_shell.png",
+  "10_glowing_jellyfish.png",
+  "11_star_fragment_starfish.png",
+  "12_moonlight_scale.png"
+];
+
+function renderTreasureArchive() {
+  const archive = document.getElementById("treasureArchive");
+  if (!archive) return;
+
+  let collection = {};
+
+  try {
+    collection = JSON.parse(
+      localStorage.getItem("deepSeaTreasureCollection")
+    ) || {};
+  } catch (error) {
+    console.error("宝物コレクション読み込みエラー:", error);
+  }
+  console.log(
+  "図鑑側の保存データ:",
+  localStorage.getItem("deepSeaTreasureCollection")
+);
+
+  archive.innerHTML = treasureArchiveFiles.map(filename => {
+    const count = collection[filename] || 0;
+    const imagePath = `items/deep-sea-assets/treasures/${filename}`;
+
+    console.log("宝物コレクション保存データ:", collection);
+    console.log("図鑑で確認中:", filename, "回収数:", count);
+
+    return `
+      <div class="collection-item ${count > 0 ? "collected" : "locked"}">
+        <img src="${imagePath}" alt="${filename}">
+        <p>${count > 0 ? filename.replace(".png", "") : "??????"}</p>
+        <span>${count > 0 ? `× ${count}` : "NOT DISCOVERED"}</span>
+      </div>
+    `;
+  }).join("");
+}
+
 // ゲーム別コレクションを開く
 document.querySelectorAll(".collection-select-card").forEach(button => {
   button.addEventListener("click", () => {
     const archive = button.dataset.archive;
+    if (archive === "deepsea") {
+  renderTreasureArchive();
+}
+
     collectionSelect.hidden = true;
     tiaraCollection.hidden = archive !== "tiara";
     deepSeaCollection.hidden = archive !== "deepsea";
