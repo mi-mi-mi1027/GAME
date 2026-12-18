@@ -989,22 +989,53 @@ const creatureHTML = diveDiscoveredCreatures.length
     `).join("")
   : `<p class="report-empty">NO SPECIMENS RECORDED</p>`;
 
-  const anomalyHTML = diveInvestigatedAnomalies.length
-  ? diveInvestigatedAnomalies.map(filename => {
-      const name = filename
-        .replace(/^\d+_/, "")
-        .replace(".png", "")
-        .replace(/_/g, " ")
-        .toUpperCase();
+  
+const anomalyComments = {
+  "00_abandoned_explorer_suit.png":
+    "誰かの探査服がありました。……持ち主はどこへ行ったのでしょう？",
 
-      return `
-        <div class="report-item">
-          <img src="${ASSET_PATH}anomaly/${filename}" alt="${name}">
-          <span>${name}</span>
-        </div>
-      `;
-    }).join("")
-  : `<p class="report-empty">NO ANOMALIES INVESTIGATED</p>`;
+  "01_mysterious_relic.png":
+    "不思議な遺物ですね。何に使われていたのでしょうか？",
+
+  "02_ancient_device.png":
+    "古い装置のようです。……待ってください、まだ反応があります。",
+
+  "03_anomaly_capsule.png":
+    "カプセルのようなものを確認しました。内部に何か入っているようですが……。",
+
+  "04_unknown_bones.png":
+    "骨のようなものが見つかりました。生物の種類は特定できません。",
+
+  "05_shipwreck.png":
+    "船の残骸を確認しました。かなり古いもののようですね。",
+
+  "06_broken_drone.png":
+    "破損した無人探査機です。……こちらの機体と似ていますね。",
+
+  "07_unknown_structure.png":
+    "遺跡のようです。ワクワクしますね。……こんな場所に建造物があるなんて。",
+
+  "08_old_warning_sign.png":
+    "古い警告標識を発見しました。文字が読み取れません。",
+
+  "09_giant_shadow.png":
+    "今、何かが通り過ぎませんでしたか？ ……ソナーには何も映っていませんね。",
+
+  "10_anomaly_glow.png":
+    "海底に奇妙な発光現象を確認しました。自然現象でしょうか？",
+
+  "11_spiral_phenomenon.png":
+    "渦状の現象を確認しました。……海流の動きとは少し違うようです。"
+};
+
+const anomalyCommentHTML = diveInvestigatedAnomalies.length
+  ? diveInvestigatedAnomalies.map(filename => `
+      <div class="anomaly-log-entry">
+        <span class="anomaly-log-marker">▶</span>
+        <p>${anomalyComments[filename] || "記録の解読ができませんでした。引き続き調査しましょう。"}</p>
+      </div>
+    `).join("")
+  : `<p class="report-empty">NO ANOMALIES DETECTED</p>`;
 
   missionReportOverlay.innerHTML = `
     <div class="mission-report-panel">
