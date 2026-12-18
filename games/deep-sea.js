@@ -400,14 +400,14 @@ function endDive(message) {
   treasureSpawnInterval = null;
   clearInterval(creatureSpawnInterval);
   creatureSpawnInterval = null;
-　clearInterval(creatureObservationInterval);
+  clearInterval(creatureObservationInterval);
   creatureObservationInterval = null;
   clearInterval(anomalySpawnInterval);
-anomalySpawnInterval = null;
-clearInterval(anomalyObservationInterval);
-anomalyObservationInterval = null;
+  anomalySpawnInterval = null;
+  clearInterval(anomalyObservationInterval);
+  anomalyObservationInterval = null;
   anomalySpawnTimeouts.forEach(timeout => clearTimeout(timeout));
-anomalySpawnTimeouts = [];
+  anomalySpawnTimeouts = [];
   
 
   field.classList.remove("is-diving");
