@@ -56,30 +56,70 @@
 
     <!-- COLLECTION SCREEN -->
 <section id="collectionScreen" class="screen" hidden>
+
   <div class="collection-header">
     <button id="collectionBackButton">← BACK</button>
     <h2>COLLECTION</h2>
     <p>YOUR DISCOVERY ARCHIVE</p>
   </div>
 
-  <div class="collection-tabs">
-    <button class="collection-tab active" data-tab="tiara">
-      TIARA
-    </button>
-    <button class="collection-tab" data-tab="deepsea">
-      DEEP SEA
-    </button>
+  <!-- ゲーム選択画面 -->
+  <div id="collectionSelect">
+
+    <div class="collection-select-grid">
+
+      <button class="collection-select-card" data-archive="tiara">
+        <span class="collection-select-icon">✧</span>
+        <strong>TIARA</strong>
+        <span>JEWEL GARDEN</span>
+      </button>
+
+      <button class="collection-select-card" data-archive="deepsea">
+        <span class="collection-select-icon">✦</span>
+        <strong>DEEP SEA</strong>
+        <span>EXPLORATION</span>
+      </button>
+
+    </div>
   </div>
 
-  <div id="tiaraCollection" class="collection-content">
-    <!-- ティアラコレクションを表示 -->
+  <!-- TIARA コレクション -->
+  <div id="tiaraCollection" class="collection-page" hidden>
+
+    <button class="collection-return-button">
+      ← BACK TO ARCHIVES
+    </button>
+
+    <h3>JEWEL GARDEN COLLECTION</h3>
+    <p>Your collected jewels and tiaras</p>
+
+    <div id="tiaraArchive" class="collection-grid"></div>
+
   </div>
 
-  <div id="deepSeaCollection" class="collection-content" hidden>
-    <!-- 深海コレクションを表示 -->
+  <!-- DEEP SEA コレクション -->
+  <div id="deepSeaCollection" class="collection-page" hidden>
+
+    <button class="collection-return-button">
+      ← BACK TO ARCHIVES
+    </button>
+
+    <h3>DEEP SEA COLLECTION</h3>
+    <p>Your exploration records</p>
+
+
+    <!-- 深海生物 -->
+    <section class="archive-section">
+      <h3>02 / BIOLOGICAL ARCHIVE</h3>
+      <p>Discovered lifeforms</p>
+      <div id="creatureArchive" class="collection-grid"></div>
+    </section>
+
+
   </div>
+
 </section>
-
+   
     <!-- STAGE SELECT SCREEN -->
     <section id="stageScreen" class="screen" hidden>
      <h2 class="stage-heading">SELECT YOUR STAGE</h2>

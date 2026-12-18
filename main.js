@@ -8,9 +8,15 @@
 const titleScreen = document.getElementById("titleScreen");
 const stageScreen = document.getElementById("stageScreen");
 const puzzleScreen = document.getElementById("puzzleScreen");
+const collectionScreen = document.getElementById("collectionScreen");
 
 function showScreen(screen) {
-  [titleScreen, stageScreen, puzzleScreen].forEach(item => {
+  [
+    titleScreen,
+    stageScreen,
+    puzzleScreen,
+    collectionScreen
+  ].forEach(item => {
     if (item) item.hidden = true;
   });
 
@@ -995,13 +1001,62 @@ document.addEventListener("keydown", event => {
 
 document.querySelectorAll(".menu-link").forEach(button => {
   button.addEventListener("click", () => {
+    const page = button.dataset.page;
     const message = document.getElementById("comingSoonMessage");
+
+    if (page === "collection") {
+      message.hidden = true;
+      showScreen(collectionScreen);
+      return;
+    }
 
     message.textContent = "COMING SOON...";
     message.hidden = false;
   });
 });
 
+// COLLECTIONからタイトルに戻る
+document.getElementById("collectionBackButton")?.addEventListener("click", () => {
+  showCollectionSelect();
+  showScreen(titleScreen);
+});
+
 document.getElementById("deepSeaButton")?.addEventListener("click", () => {
-    window.location.href = "games/index.html";
+  window.location.href = "games/index.html";
+});
+
+// ---------- COLLECTION ARCHIVE SWITCH ----------
+
+const collectionSelect = document.getElementById("collectionSelect");
+const tiaraCollection = document.getElementById("tiaraCollection");
+const deepSeaCollection = document.getElementById("deepSeaCollection");
+
+// 最初の2択画面を表示
+function showCollectionSelect() {
+  collectionSelect.hidden = false;
+  tiaraCollection.hidden = true;
+  deepSeaCollection.hidden = true;
+
+  window.scrollTo(0, 0);
+}
+
+// ========================================
+// DEEP SEA TREASURE COLLECTION
+// ========================================
+
+// ゲーム別コレクションを開く
+document.querySelectorAll(".collection-select-card").forEach(button => {
+  button.addEventListener("click", () => {
+    const archive = button.dataset.archive;
+    collectionSelect.hidden = true;
+    tiaraCollection.hidden = archive !== "tiara";
+    deepSeaCollection.hidden = archive !== "deepsea";
+
+    window.scrollTo(0, 0);
+  });
+});
+
+// コレクションから2択画面に戻る
+document.querySelectorAll(".collection-return-button").forEach(button => {
+  button.addEventListener("click", showCollectionSelect);
 });
