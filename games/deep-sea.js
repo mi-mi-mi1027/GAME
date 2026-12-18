@@ -301,6 +301,7 @@ function startDive() {
   recoveredItems = [];
   updateTreasureDisplay();
   diveDiscoveredCreatures = [];
+  diveInvestigatedAnomalies = [];
 
   updateTreasureDisplay();
 
@@ -988,6 +989,23 @@ const creatureHTML = diveDiscoveredCreatures.length
     `).join("")
   : `<p class="report-empty">NO SPECIMENS RECORDED</p>`;
 
+  const anomalyHTML = diveInvestigatedAnomalies.length
+  ? diveInvestigatedAnomalies.map(filename => {
+      const name = filename
+        .replace(/^\d+_/, "")
+        .replace(".png", "")
+        .replace(/_/g, " ")
+        .toUpperCase();
+
+      return `
+        <div class="report-item">
+          <img src="${ASSET_PATH}anomaly/${filename}" alt="${name}">
+          <span>${name}</span>
+        </div>
+      `;
+    }).join("")
+  : `<p class="report-empty">NO ANOMALIES INVESTIGATED</p>`;
+
   missionReportOverlay.innerHTML = `
     <div class="mission-report-panel">
 
@@ -1031,6 +1049,18 @@ const creatureHTML = diveDiscoveredCreatures.length
          THIS DIVE: ${diveDiscoveredCreatures.length} SPECIES
         </p>
       </section>
+
+      <section class="report-section">
+  <h3>ANOMALY INVESTIGATIONS</h3>
+
+  <div class="report-items">
+    ${anomalyHTML}
+  </div>
+
+  <p class="report-empty">
+    THIS DIVE: ${diveInvestigatedAnomalies.length} RECORDS
+  </p>
+</section>
 
       <section class="report-section operator-note">
         <h3>OPERATOR'S NOTE / TRIESTE</h3>
