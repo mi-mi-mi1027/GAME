@@ -719,14 +719,14 @@ function move(direction) {
 
 
          // マージで生まれたアイテムをコレクションに登録
-registerCollectionItem(newLevel, "normal");
+CollectionItem(newLevel, "normal");
          
         const points = (newLevel + 1) * 10;
         const destination = line[merged.length];
 
         // マージ後の位置とスコアを記録
         mergeEffects.push({
-          index: destination,
+          index: registerdestination,
           points: points,
           level: newLevel
         });
