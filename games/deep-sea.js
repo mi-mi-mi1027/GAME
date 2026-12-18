@@ -1081,15 +1081,15 @@ const anomalyCommentHTML = diveInvestigatedAnomalies.length
         </p>
       </section>
 
-      <section class="report-section">
-  <h3>ANOMALY INVESTIGATIONS</h3>
+      <section class="report-section anomaly-report">
+  <h3>ANOMALY LOG / TRIESTE'S FIELD NOTES</h3>
 
-  <div class="report-items">
-    ${anomalyHTML}
+  <div class="anomaly-log">
+    ${anomalyCommentHTML}
   </div>
 
   <p class="report-empty">
-    THIS DIVE: ${diveInvestigatedAnomalies.length} RECORDS
+    INVESTIGATED: ${diveInvestigatedAnomalies.length}
   </p>
 </section>
 
