@@ -132,6 +132,59 @@
   opacity: 0.35;
 }
 
+/* BIOLOGICAL ARCHIVE */
+#creatureArchive {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 16px;
+}
+
+#creatureArchive .collection-item {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  padding: 12px 8px;
+  border: 1px solid rgba(120, 190, 255, 0.45);
+  border-radius: 12px;
+  background: rgba(15, 40, 75, 0.75);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-align: center;
+  overflow: hidden;
+}
+
+#creatureArchive .collection-item img {
+  width: 72%;
+  height: 58%;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+#creatureArchive .collection-item p {
+  width: 100%;
+  min-height: 2.4em;
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+#creatureArchive .treasure-count {
+  font-size: 10px;
+}
+
+@media (max-width: 480px) {
+  #creatureArchive {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
 /* スマートフォン */
 @media (max-width: 480px) {
   #treasureArchive {

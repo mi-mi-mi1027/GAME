@@ -1107,6 +1107,17 @@ const treasureItems = [
   }
 ];
 
+const creatureItems = [
+  { filename: "01_glowfish_school.png" },
+  { filename: "02_abyssal_eel.png" },
+  { filename: "03_giant_glow_whale.png" },
+  { filename: "04_lantern_anglerfish.png" },
+  { filename: "05_veil_jellyfish.png" },
+  { filename: "06_armored_crab.png" },
+  { filename: "07_twilight_squid.png" },
+  { filename: "08_spined_angler.png" }
+];
+
 function renderTreasureArchive() {
   const archive = document.getElementById("treasureArchive");
   if (!archive) return;
@@ -1150,7 +1161,44 @@ function renderTreasureArchive() {
   }).join("");
 }
 
-// ゲーム別コレクションを開く
+function renderCreatureArchive() {
+  const archive = document.getElementById("creatureArchive");
+  if (!archive) return;
+
+  let discovered = [];
+
+  try {
+    discovered = JSON.parse(
+      localStorage.getItem("deepSeaDiscoveredCreatures")
+    ) || [];
+  } catch (error) {
+    console.error("生物図鑑読み込みエラー:", error);
+  }
+
+  archive.innerHTML = creatureItems.map(item => {
+    const isDiscovered = discovered.includes(item.filename);
+    const imagePath = `items/deep-sea-assets/creatures/${item.filename}`;
+
+    const name = item.filename
+      .replace(/^\d+_/, "")
+      .replace(".png", "")
+      .replace(/_/g, " ")
+      .toUpperCase();
+
+    return `
+      <div class="collection-item ${isDiscovered ? "collected" : "locked"}">
+        <img src="${imagePath}" alt="${isDiscovered ? name : "UNKNOWN"}">
+
+        <p>${isDiscovered ? name : "??????"}</p>
+
+        <span class="treasure-count">
+          ${isDiscovered ? "DISCOVERED" : "NOT DISCOVERED"}
+        </span>
+      </div>
+    `;
+  }).join("");
+}
+
 document.querySelectorAll(".collection-select-card").forEach(button => {
   button.addEventListener("click", () => {
     const archive = button.dataset.archive;
