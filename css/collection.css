@@ -47,10 +47,11 @@
 
 .collection-item .treasure-rarity {
   display: block;
-  font-size: 9px;
-  line-height: 1.2;
+  font-size: 11px;
+  line-height: 1;
   font-weight: bold;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.08em;
+  min-height: 12px;
 }
 
 .treasure-rarity.common {
