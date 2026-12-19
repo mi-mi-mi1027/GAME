@@ -54,6 +54,27 @@
   overflow-wrap: anywhere;
 }
 
+/* 宝物図鑑：レアリティ表示 */
+.treasure-rarity {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+}
+
+.treasure-rarity.common {
+  color: #A0A0A0;
+}
+
+.treasure-rarity.rare {
+  color: #42A5E8;
+}
+
+.treasure-rarity.legendary {
+  color: #C58AFF;
+}
+
 /* レアリティの星 */
 #treasureArchive .treasure-rarity {
   position: absolute;

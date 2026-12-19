@@ -59,51 +59,44 @@
 <section id="collectionScreen" class="screen" hidden>
 
   <div class="collection-header">
-    <button id="collectionBackButton">← BACK</button>
+    <button id="collectionBackButton">← TITLE BACK</button>
     <h2>COLLECTION</h2>
     <p>YOUR DISCOVERY ARCHIVE</p>
   </div>
 
-  <!-- ゲーム選択画面 -->
-  <div id="collectionSelect">
+    <!-- COLLECTION SELECT -->
+  <div id="collectionSelect" class="collection-select">
 
-    <div class="collection-select-grid">
+    <button class="collection-select-card" data-archive="tiara">
+      <img src="images/agents/tiara_icon.png" alt="TIARA">
+      <span>TIARA</span>
+      <small>JEWEL GARDEN</small>
+    </button>
 
-      <button class="collection-select-card" data-archive="tiara">
-        <span class="collection-select-icon">✧</span>
-        <strong>TIARA</strong>
-        <span>JEWEL GARDEN</span>
-      </button>
+    <button class="collection-select-card" data-archive="deepsea">
+      <img src="images/agents/treasure_chest_icon.png" alt="DEEP SEA">
+      <span>DEEP SEA</span>
+      <small>EXPLORATION ARCHIVE</small>
+    </button>
 
-      <button class="collection-select-card" data-archive="deepsea">
-        <span class="collection-select-icon">✦</span>
-        <strong>DEEP SEA</strong>
-        <span>EXPLORATION</span>
-      </button>
-
-    </div>
   </div>
 
   <!-- TIARA コレクション -->
   <div id="tiaraCollection" class="collection-page" hidden>
-
-    <button class="collection-return-button">
-      ← BACK TO ARCHIVES
-    </button>
 
     <h3>JEWEL GARDEN COLLECTION</h3>
     <p>Your collected jewels and tiaras</p>
 
     <div id="tiaraArchive" class="collection-grid"></div>
 
+    <button class="collection-return-button">
+      ← BACK TO ARCHIVES
+    </button>
+
   </div>
 
   <!-- DEEP SEA コレクション -->
   <div id="deepSeaCollection" class="collection-page" hidden>
-
-    <button class="collection-return-button">
-      ← BACK TO ARCHIVES
-    </button>
 
     <h3>DEEP SEA COLLECTION</h3>
     <p>Your exploration records</p>
@@ -128,6 +121,10 @@
       <p>Investigated phenomena</p>
       <div id="anomalyArchive" class="collection-grid"></div>
     </section>
+
+  <button class="collection-return-button">
+      ← BACK TO ARCHIVES
+    </button>
 
   </div>
 
