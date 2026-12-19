@@ -1118,6 +1118,42 @@ const creatureItems = [
   { filename: "08_spined_angler.png" }
 ];
 
+const anomalyItems = [
+  { filename: "00_abandoned_explorer_suit.png" },
+  { filename: "01_mysterious_relic.png" },
+  { filename: "02_ancient_device.png" },
+  { filename: "03_anomaly_capsule.png" },
+  { filename: "04_unknown_bones.png" },
+  { filename: "05_shipwreck.png" },
+  { filename: "06_broken_drone.png" },
+  { filename: "07_unknown_structure.png" },
+  { filename: "08_old_warning_sign.png" },
+  { filename: "09_giant_shadow.png" },
+  { filename: "10_anomaly_glow.png" },
+  { filename: "11_spiral_phenomenon.png" }
+];
+
+const anomalyArchiveComments = {
+  "00_abandoned_explorer_suit.png": {
+    1: "誰かの探査服がありました。……持ち主はどこへ行ったのでしょう？",
+    2: "また探査服ですね。持ち主の記録は残っていないのでしょうか？",
+    3: "妙ですね。この探査服、まだ新しいものに見えます。",
+    5: "……この海域で、何人の探査員が行方不明になったのでしょう。"
+  },
+  "01_mysterious_relic.png": {
+    1: "興味深い遺物ですね。どのような文明が残したのでしょう？",
+    2: "再び同じ遺物ですね。前回の記録と照合してみましょう。",
+    3: "……少し気になることがあります。この遺物、以前と同じ場所にありましたか？",
+    5: "何度見ても不思議ですね。ボクたちが知らない歴史が眠っているのかもしれません。"
+  },
+  "02_ancient_device.png": {
+    1: "古代の装置でしょうか？内部構造が気になります。",
+    2: "再び確認できました。まだ作動する可能性はあるのでしょうか？",
+    3: "……微弱な反応を検出しました。前回も記録されていましたか？",
+    5: "この装置について、ボクたちは何も理解できていないのかもしれません。"
+  }
+};
+
 function renderTreasureArchive() {
   const archive = document.getElementById("treasureArchive");
   if (!archive) return;
@@ -1199,6 +1235,150 @@ function renderCreatureArchive() {
   }).join("");
 }
 
+function renderAnomalyArchive() {
+  const archive = document.getElementById("anomalyArchive");
+  if (!archive) return;
+
+  let collection = {};
+
+  try {
+    collection = JSON.parse(
+      localStorage.getItem("deepSeaAnomalyCollection")
+    ) || {};
+  } catch (error) {
+    console.error("異常物図鑑読み込みエラー:", error);
+  }
+
+  archive.innerHTML = anomalyItems.map(item => {
+    const count = collection[item.filename] || 0;
+    const isDiscovered = count > 0;
+
+    const imagePath =
+      `items/deep-sea-assets/anomaly/${item.filename}`;
+
+    const name = item.filename
+      .replace(/^\d+_/, "")
+      .replace(".png", "")
+      .replace(/_/g, " ")
+      .toUpperCase();
+
+    return `
+      <button
+        class="collection-item ${isDiscovered ? "collected" : "locked"} anomaly-card"
+        data-filename="${item.filename}"
+        ${isDiscovered ? "" : "disabled"}
+      >
+        <img src="${imagePath}" alt="${isDiscovered ? name : "UNKNOWN"}">
+
+        <p>${isDiscovered ? name : "??????"}</p>
+
+        <span class="treasure-count">
+          ${isDiscovered ? `INVESTIGATED × ${count}` : "UNKNOWN"}
+        </span>
+      </button>
+    `;
+  }).join("");
+}
+/* 異常現象の詳細画面を表示 */
+document.getElementById("anomalyArchive")?.addEventListener("click", event => {
+  const card = event.target.closest(".anomaly-card");
+
+  if (!card || card.disabled) return;
+
+  renderAnomalyDetail(card.dataset.filename);
+});
+/* 異常現象の詳細画面から戻る */
+document.getElementById("anomalyDetailBack")?.addEventListener("click", () => {
+  document.getElementById("anomalyDetail").hidden = true;
+  document.getElementById("anomalyArchive").hidden = false;
+
+  window.scrollTo(0, 0);
+});
+
+function renderAnomalyDetail(filename) {
+  let collection = {};
+
+  try {
+    collection = JSON.parse(
+      localStorage.getItem("deepSeaAnomalyCollection")
+    ) || {};
+  } catch (error) {
+    console.error("異常物図鑑読み込みエラー:", error);
+  }
+
+  const count = collection[filename] || 0;
+  const item = anomalyItems.find(item => item.filename === filename);
+
+  if (!item || count === 0) return;
+
+  const name = filename
+    .replace(/^\d+_/, "")
+    .replace(".png", "")
+    .replace(/_/g, " ")
+    .toUpperCase();
+
+  const comments = anomalyArchiveComments[filename];
+
+  let records = "";
+
+  if (comments) {
+    const thresholds = Object.keys(comments)
+      .map(Number)
+      .sort((a, b) => a - b);
+
+    records = thresholds
+      .filter(threshold => threshold <= count)
+      .map(threshold => `
+        <div class="anomaly-record">
+          <small>RECORD / ${threshold}</small>
+          <p>${comments[threshold]}</p>
+        </div>
+      `)
+      .join("");
+  } else {
+    records = `
+      <div class="anomaly-record">
+        <p>異常現象として解析中です。</p>
+      </div>
+    `;
+  }
+
+  const overlay = document.getElementById("anomalyReportOverlay");
+
+  overlay.innerHTML = `
+    <div class="anomaly-report-panel">
+
+      <header>
+        <p>PIXEL QUEST / DEEP SEA DIVISION</p>
+        <h2>ANOMALY REPORT</h2>
+      </header>
+
+      <section>
+        <h3>${name}</h3>
+        <p>INVESTIGATION COUNT : ${count}</p>
+      </section>
+
+      <section class="anomaly-log">
+        <h4>TRIESTE'S OBSERVATION LOG</h4>
+        ${records}
+      </section>
+
+      <button class="report-return-button" id="closeAnomalyReport">
+        CLOSE REPORT
+      </button>
+
+    </div>
+  `;
+
+  overlay.classList.add("is-visible");
+
+  document.getElementById("closeAnomalyReport")
+    .addEventListener("click", () => {
+      overlay.classList.remove("is-visible");
+    });
+}
+
+// コレクション画面に移動する
 document.querySelectorAll(".collection-select-card").forEach(button => {
   button.addEventListener("click", () => {
     const archive = button.dataset.archive;
