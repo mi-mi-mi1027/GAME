@@ -5,10 +5,12 @@
   gap: 16px;
 }
 
-.collection-item {
+#treasureArchive .collection-item {
+  position: relative;
   min-width: 0;
   aspect-ratio: 1 / 1;
-  padding: 8px;
+  padding: 12px 8px;
+
   border: 1px solid rgba(120, 190, 255, 0.45);
   border-radius: 12px;
   background: rgba(15, 40, 75, 0.75);
@@ -17,20 +19,22 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
 
   text-align: center;
-  overflow: hidden;
+  overflow: visible;
 }
 
-.collection-item img {
-  width: 75%;
+/* アイテム画像 */
+#treasureArchive .collection-item img {
+  width: 72%;
   height: 58%;
   object-fit: contain;
   flex-shrink: 0;
 }
 
-.collection-item p {
+/* アイテム名 */
+#treasureArchive .collection-item p {
   width: 100%;
   margin: 0;
   font-size: 11px;
@@ -38,68 +42,92 @@
   overflow-wrap: anywhere;
 }
 
-.collection-item span {
-  font-size: 11px;
-  line-height: 1.2;
-  color: #b9dcff;
-  font-weight: bold;
-}
+/* レアリティの星 */
+#treasureArchive .treasure-rarity {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
 
-.collection-item .treasure-rarity {
   display: block;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: #0f284b;
+
   font-size: 11px;
   line-height: 1;
   font-weight: bold;
-  letter-spacing: 0.08em;
-  min-height: 12px;
+  white-space: nowrap;
+  z-index: 2;
 }
 
-.treasure-rarity.common {
+#treasureArchive .treasure-rarity.common {
   color: #b8c6d8;
 }
 
-.treasure-rarity.rare {
+#treasureArchive .treasure-rarity.rare {
   color: #54bdff;
 }
 
-.treasure-rarity.legendary {
+#treasureArchive .treasure-rarity.legendary {
   color: #d6a5ff;
 }
 
-.collection-item.locked img {
+/* 累計個数 */
+#treasureArchive .treasure-count {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transform: translate(-10%, 30%);
+
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #ff5b20;
+
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1.2;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+/* 未発見アイテム */
+#treasureArchive .collection-item.locked img {
   filter: brightness(0);
   opacity: 0.35;
 }
 
+/* スマートフォン */
 @media (max-width: 480px) {
   #treasureArchive {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
   }
 
   #treasureArchive .collection-item {
-    padding: 6px;
-    gap: 3px;
+    padding: 10px 6px;
+    gap: 4px;
   }
 
   #treasureArchive .collection-item img {
     width: 72%;
-    height: 55%;
+    height: 58%;
   }
 
   #treasureArchive .collection-item p {
     font-size: 9px;
   }
 
-  #treasureArchive .collection-item span {
+  #treasureArchive .treasure-rarity {
     font-size: 10px;
+    padding: 2px 7px;
   }
 
-  #treasureArchive .collection-item .treasure-rarity {
-  font-size: 10px;
-  min-height: 11px;
-}
-
+  #treasureArchive .treasure-count {
+    font-size: 11px;
+    padding: 4px 7px;
+  }
 }
 
 @media (max-width: 480px) {
