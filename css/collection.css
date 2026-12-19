@@ -47,16 +47,17 @@
   position: absolute;
   top: 0;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -65%);
 
   display: block;
-  padding: 2px 8px;
-  border-radius: 20px;
-  background: #0f284b;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
 
-  font-size: 11px;
+  font-size: 20px;
   line-height: 1;
   font-weight: bold;
+  letter-spacing: 2px;
   white-space: nowrap;
   z-index: 2;
 }
@@ -119,10 +120,9 @@
     font-size: 9px;
   }
 
-  #treasureArchive .treasure-rarity {
-    font-size: 10px;
-    padding: 2px 7px;
-  }
+#treasureArchive .treasure-rarity {
+  font-size: 18px;
+}
 
   #treasureArchive .treasure-count {
     font-size: 11px;
