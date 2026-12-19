@@ -107,7 +107,7 @@
   }
 
   #treasureArchive .collection-item {
-    padding: 10px 6px;
+    /* padding: 10px 6px; */
     gap: 4px;
   }
 
@@ -121,7 +121,7 @@
   }
 
 #treasureArchive .treasure-rarity {
-  font-size: 18px;
+  font-size: 25px;
 }
 
   #treasureArchive .treasure-count {
