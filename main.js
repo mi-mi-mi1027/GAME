@@ -1120,22 +1120,15 @@ function renderTreasureArchive() {
   } catch (error) {
     console.error("宝物コレクション読み込みエラー:", error);
   }
-  console.log(
-  "図鑑側の保存データ:",
-  localStorage.getItem("deepSeaTreasureCollection")
-);
 
-  archive.innerHTML = treasureArchiveFiles.map(filename => {
-    const count = collection[filename] || 0;
-    const imagePath = `items/deep-sea-assets/treasures/${filename}`;
-
-    console.log("宝物コレクション保存データ:", collection);
-    console.log("図鑑で確認中:", filename, "回収数:", count);
+  archive.innerHTML = treasureItems.map(item => {
+    const count = collection[item.filename] || 0;
+    const imagePath = `items/deep-sea-assets/treasures/${item.filename}`;
 
     return `
       <div class="collection-item ${count > 0 ? "collected" : "locked"}">
-        <img src="${imagePath}" alt="${filename}">
-        <p>${count > 0 ? filename.replace(".png", "") : "??????"}</p>
+        <img src="${imagePath}" alt="${item.name}">
+        <p>${count > 0 ? item.name : "??????"}</p>
         <span>${count > 0 ? `× ${count}` : "NOT DISCOVERED"}</span>
       </div>
     `;
