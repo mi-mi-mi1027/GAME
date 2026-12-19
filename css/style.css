@@ -1240,18 +1240,3 @@ body::after {
 .treasure-rarity.legendary {
   color: #C58AFF;
 }
-
-/* スマートフォン表示 */
-@media (max-width: 600px) {
-  #treasureArchive .collection-item p {
-    font-size: 0.75rem;
-  }
-
-  #treasureArchive .collection-item span {
-    font-size: 0.65rem;
-  }
-
-  #treasureArchive .treasure-rarity {
-    font-size: 0.58rem;
-  }
-}
