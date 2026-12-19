@@ -1044,19 +1044,67 @@ function showCollectionSelect() {
 // DEEP SEA TREASURE COLLECTION
 // ========================================
 
-const treasureArchiveFiles = [
-  "01_blue_crystal.png",
-  "02_amethyst_cluster.png",
-  "03_deep_sea_core.png",
-  "04_ancient_coin.png",
-  "05_seabed_gear.png",
-  "06_abyssal_relic.png",
-  "07_sakura_shell.png",
-  "08_blue_pearl.png",
-  "09_conch_shell.png",
-  "10_glowing_jellyfish.png",
-  "11_star_fragment_starfish.png",
-  "12_moonlight_scale.png"
+const treasureItems = [
+  {
+    filename: "01_blue_crystal.png",
+    name: "BLUE CRYSTAL",
+    rarity: "COMMON"
+  },
+  {
+    filename: "02_amethyst_cluster.png",
+    name: "AMETHYST",
+    rarity: "COMMON"
+  },
+  {
+    filename: "03_deep_sea_core.png",
+    name: "ABYSS CORE",
+    rarity: "LEGENDARY"
+  },
+  {
+    filename: "04_ancient_coin.png",
+    name: "LOST COIN",
+    rarity: "RARE"
+  },
+  {
+    filename: "05_seabed_gear.png",
+    name: "OLD GEAR",
+    rarity: "COMMON"
+  },
+  {
+    filename: "06_abyssal_relic.png",
+    name: "ABYSS RELIC",
+    rarity: "RARE"
+  },
+  {
+    filename: "07_sakura_shell.png",
+    name: "SAKURA SHELL",
+    rarity: "RARE"
+  },
+  {
+    filename: "08_blue_pearl.png",
+    name: "BLUE PEARL",
+    rarity: "RARE"
+  },
+  {
+    filename: "09_conch_shell.png",
+    name: "CONCH",
+    rarity: "COMMON"
+  },
+  {
+    filename: "10_glowing_jellyfish.png",
+    name: "GLOW JELLY",
+    rarity: "RARE"
+  },
+  {
+    filename: "11_star_fragment_starfish.png",
+    name: "STAR FRAGMENT",
+    rarity: "LEGENDARY"
+  },
+  {
+    filename: "12_moonlight_scale.png",
+    name: "MOON SCALE",
+    rarity: "LEGENDARY"
+  }
 ];
 
 function renderTreasureArchive() {
