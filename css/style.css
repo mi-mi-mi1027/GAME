@@ -1219,3 +1219,39 @@ body::after {
   position: relative;
   z-index: 1;
 }
+
+/* 宝物図鑑：レアリティ表示 */
+.treasure-rarity {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+}
+
+.treasure-rarity.common {
+  color: #A0A0A0;
+}
+
+.treasure-rarity.rare {
+  color: #42A5E8;
+}
+
+.treasure-rarity.legendary {
+  color: #C58AFF;
+}
+
+/* スマートフォン表示 */
+@media (max-width: 600px) {
+  #treasureArchive .collection-item p {
+    font-size: 0.75rem;
+  }
+
+  #treasureArchive .collection-item span {
+    font-size: 0.65rem;
+  }
+
+  #treasureArchive .treasure-rarity {
+    font-size: 0.58rem;
+  }
+}
