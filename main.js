@@ -1382,9 +1382,12 @@ function renderAnomalyDetail(filename) {
 document.querySelectorAll(".collection-select-card").forEach(button => {
   button.addEventListener("click", () => {
     const archive = button.dataset.archive;
+
     if (archive === "deepsea") {
-  renderTreasureArchive();
-}
+      renderTreasureArchive();
+      renderCreatureArchive();
+      renderAnomalyArchive();
+    }
 
     collectionSelect.hidden = true;
     tiaraCollection.hidden = archive !== "tiara";
