@@ -125,7 +125,7 @@
 
   #treasureArchive .collection-item img {
     width: 72%;
-    height: 58%;
+    height: 45%;
   }
 
   #treasureArchive .collection-item p {
@@ -133,7 +133,7 @@
   }
 
   #treasureArchive .treasure-rarity {
-  font-size: 18px;
+  font-size: 25px;
 }
 
   #treasureArchive .treasure-count {
