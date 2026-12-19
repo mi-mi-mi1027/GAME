@@ -1125,26 +1125,27 @@ function renderTreasureArchive() {
     const count = collection[item.filename] || 0;
     const imagePath = `items/deep-sea-assets/treasures/${item.filename}`;
 
-return `
-  <div class="collection-item ${count > 0 ? "collected" : "locked"}">
+    return `
+      <div class="collection-item ${count > 0 ? "collected" : "locked"}">
 
-    <small class="treasure-rarity ${count > 0 ? item.rarity.toLowerCase() : ""}">
+      <small class="treasure-rarity ${count > 0 ? item.rarity.toLowerCase() : ""}">
       ${count > 0 ? (
         item.rarity === "COMMON" ? "★" :
         item.rarity === "RARE" ? "★★" :
         item.rarity === "LEGENDARY" ? "★★★" : ""
       ) : "?"}
-    </small>
+      </small>
 
-    <img src="${imagePath}" alt="${item.name}">
+      <img src="${imagePath}" alt="${item.name}">
 
-    <p>${count > 0 ? item.name : "??????"}</p>
+      <p>${count > 0 ? item.name : "??????"}</p>
 
-    <span class="treasure-count">
+      <span class="treasure-count">
       ${count > 0 ? `× ${count}` : "NOT DISCOVERED"}
-    </span>
+      </span>
 
-  </div>`;
+      </div>
+    `;
      
   }).join("");
 }
