@@ -8,7 +8,7 @@
 .collection-item {
   min-width: 0;
   aspect-ratio: 1 / 1;
-  padding: 10px;
+  padding: 8px;
   border: 1px solid rgba(120, 190, 255, 0.45);
   border-radius: 12px;
   background: rgba(15, 40, 75, 0.75);
@@ -17,7 +17,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
 
   text-align: center;
   overflow: hidden;
@@ -25,23 +25,78 @@
 
 .collection-item img {
   width: 75%;
-  height: 65%;
+  height: 58%;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
 .collection-item p {
+  width: 100%;
   margin: 0;
   font-size: 11px;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
 .collection-item span {
-  font-size: 10px;
+  font-size: 11px;
+  line-height: 1.2;
+  color: #b9dcff;
+  font-weight: bold;
+}
+
+.collection-item .treasure-rarity {
+  display: block;
+  font-size: 9px;
+  line-height: 1.2;
+  font-weight: bold;
+  letter-spacing: 0.02em;
+}
+
+.treasure-rarity.common {
+  color: #b8c6d8;
+}
+
+.treasure-rarity.rare {
+  color: #54bdff;
+}
+
+.treasure-rarity.legendary {
+  color: #d6a5ff;
 }
 
 .collection-item.locked img {
   filter: brightness(0);
   opacity: 0.35;
+}
+
+@media (max-width: 480px) {
+  #treasureArchive {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #treasureArchive .collection-item {
+    padding: 6px;
+    gap: 3px;
+  }
+
+  #treasureArchive .collection-item img {
+    width: 72%;
+    height: 55%;
+  }
+
+  #treasureArchive .collection-item p {
+    font-size: 9px;
+  }
+
+  #treasureArchive .collection-item span {
+    font-size: 10px;
+  }
+
+  #treasureArchive .collection-item .treasure-rarity {
+    font-size: 8px;
+  }
 }
 
 @media (max-width: 480px) {
