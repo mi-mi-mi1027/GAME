@@ -96,8 +96,10 @@
   }
 
   #treasureArchive .collection-item .treasure-rarity {
-    font-size: 8px;
-  }
+  font-size: 10px;
+  min-height: 11px;
+}
+
 }
 
 @media (max-width: 480px) {
