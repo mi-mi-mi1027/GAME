@@ -3,6 +3,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
+  grid-auto-rows: 1fr;
 }
 
 #treasureArchive .collection-item {
@@ -23,12 +24,17 @@
 
   text-align: center;
   overflow: visible;
+
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  min-height: 0;
 }
 
 /* アイテム画像 */
-#treasureArchive .collection-item img {
-  width: 72%;
-  height: 58%;
+  #treasureArchive .collection-item img {
+  width: 70%;
+  height: 55%;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -36,9 +42,15 @@
 /* アイテム名 */
 #treasureArchive .collection-item p {
   width: 100%;
+  min-height: 2.4em;
   margin: 0;
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1.2;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   overflow-wrap: anywhere;
 }
 
@@ -107,7 +119,7 @@
   }
 
   #treasureArchive .collection-item {
-    padding: 10px 6px;
+    /* padding: 10px 6px; */
     gap: 4px;
   }
 
@@ -120,7 +132,7 @@
     font-size: 9px;
   }
 
-#treasureArchive .treasure-rarity {
+  #treasureArchive .treasure-rarity {
   font-size: 18px;
 }
 
