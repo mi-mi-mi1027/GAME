@@ -290,17 +290,10 @@ document.addEventListener("click", event => {
     return;
   }
 
-  console.log("カード取得:", card);
-  console.log("カードのクラス:", card.className);
-  console.log("ファイル名:", card.dataset.filename);
-
   // 未発見のカードには反応しない
   if (!card.classList.contains("collected")) {
-  console.log("未発見カードと判定されました");
   return;
 }
-
-  console.log("発見済みカードと判定されました");
 
   const filename = card.dataset.filename;
 
