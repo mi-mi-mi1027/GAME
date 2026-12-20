@@ -215,9 +215,6 @@ function renderAnomalyArchive() {
 
         <p>${isDiscovered ? name : "??????"}</p>
 
-        <span class="treasure-count">
-          ${isDiscovered ? `INVESTIGATED × ${count}` : "UNKNOWN"}
-        </span>
       </button>
     `;
   }).join("");
