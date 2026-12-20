@@ -135,6 +135,12 @@
   .agent-guide img {
     width: 72px;
   }
+
+  .agent-guide {
+    position: static;
+    width: min(360px, 100%);
+    margin: 0 auto 8px;
+  }
 }
 
 /* STRATUM TIMER */
@@ -1540,4 +1546,95 @@
   color: #c5dce9;
   font-size: 13px;
   line-height: 1.7;
+}
+
+/* ========================================
+   MOBILE - FULL SCREEN EXPLORATION
+======================================== */
+
+@media (max-width: 600px) {
+
+  /* 画面全体を使用 */
+  body {
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .deep-sea-container {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* タイトルを非表示 */
+  .deep-sea-header h1 {
+    display: none;
+  }
+
+  /* RETURNボタン */
+  .deep-sea-header {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 30;
+  }
+
+  /* 探索フィールドを画面いっぱいに */
+  #explorationArea {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100svh;
+    z-index: 0;
+  }
+
+  #explorationField {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+  }
+
+  /* ステータスを上部に重ねる */
+  .dive-status {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    right: 90px;
+    z-index: 20;
+    margin: 0;
+    padding: 0;
+    gap: 5px;
+  }
+
+  .status-card {
+    padding: 8px 4px;
+  }
+
+  /* トリエステを探索画面に重ねる */
+  .agent-guide {
+    position: fixed;
+    top: 105px;
+    left: 8px;
+    bottom: auto;
+    z-index: 20;
+    width: min(360px, 95%);
+    margin: 0;
+  }
+
+  .agent-guide img {
+    width: 65px;
+  }
+
+  /* 操作ボタンを画面下部に */
+  .deep-sea-controls {
+    position: fixed;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    left: 0;
+    right: 0;
+    z-index: 20;
+    margin: 0;
+    padding: 0;
+  }
 }
