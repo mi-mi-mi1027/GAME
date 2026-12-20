@@ -462,14 +462,6 @@ startButton.addEventListener("click", () => {
   }
 });
 
-headerReturnButton.addEventListener("click", () => {
-  clearInterval(timerInterval);
-  timerInterval = null;
-  isDiving = false;
-
-  window.location.href = "../index.html";
-});
-
 // ========================================
 // RESIZE
 // ========================================
