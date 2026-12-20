@@ -223,3 +223,112 @@ function renderAnomalyArchive() {
   }).join("");
 }
 
+// トリエステのコメント吹き出し
+let activeCommentCard = null;
+
+function closeTriesteComment() {
+  document.querySelector(".trieste-comment-bubble")?.remove();
+  activeCommentCard = null;
+}
+
+function showTriesteComment(card, comments) {
+  // 同じカードをもう一度押したら閉じる
+  if (activeCommentCard === card) {
+    closeTriesteComment();
+    return;
+  }
+
+  closeTriesteComment();
+
+  if (!comments || comments.length === 0) return;
+
+  // コメントをランダムに選ぶ
+  const comment = comments[
+    Math.floor(Math.random() * comments.length)
+  ];
+
+  const bubble = document.createElement("div");
+  bubble.className = "trieste-comment-bubble";
+  bubble.textContent = comment;
+
+  document.body.appendChild(bubble);
+
+  // カードの近くに吹き出しを配置
+  const rect = card.getBoundingClientRect();
+
+  const bubbleWidth = bubble.offsetWidth;
+  const bubbleHeight = bubble.offsetHeight;
+
+  let left = rect.left + rect.width / 2 - bubbleWidth / 2;
+  let top = rect.bottom + 8;
+
+  // 画面の外にはみ出さないように調整
+  left = Math.max(
+    8,
+    Math.min(left, window.innerWidth - bubbleWidth - 8)
+  );
+
+  if (top + bubbleHeight > window.innerHeight - 8) {
+    top = rect.top - bubbleHeight - 8;
+  }
+
+  bubble.style.left = `${left}px`;
+  bubble.style.top = `${Math.max(8, top)}px`;
+
+  activeCommentCard = card;
+}
+
+// 生物・異常現象の両方で共通のクリック処理
+document.addEventListener("click", event => {
+    console.log("図鑑クリック検出:", event.target);
+  const card = event.target.closest(
+    "#creatureArchive .creature-card, #anomalyArchive .anomaly-card"
+  );
+
+  if (!card) {
+    closeTriesteComment();
+    return;
+  }
+
+  console.log("カード取得:", card);
+  console.log("カードのクラス:", card.className);
+  console.log("ファイル名:", card.dataset.filename);
+
+  // 未発見のカードには反応しない
+  if (!card.classList.contains("collected")) {
+  console.log("未発見カードと判定されました");
+  return;
+}
+
+  console.log("発見済みカードと判定されました");
+
+  const filename = card.dataset.filename;
+
+  let comments = [];
+
+if (card.classList.contains("creature-card")) {
+  comments = creatureComments[filename] || [];
+} else {
+  const collection = JSON.parse(
+    localStorage.getItem("deepSeaAnomalyCollection")
+  ) || {};
+
+  const count = collection[filename] || 0;
+  const commentData = anomalyArchiveComments[filename];
+
+  if (commentData) {
+    // 調査回数以下で、最も大きい数字のコメントを選ぶ
+    const availableCounts = Object.keys(commentData)
+      .map(Number)
+      .filter(number => number <= count)
+      .sort((a, b) => b - a);
+
+    if (availableCounts.length > 0) {
+      comments = [commentData[availableCounts[0]]];
+    }
+  }
+}
+
+showTriesteComment(card, comments);
+ 
+});
