@@ -1734,3 +1734,31 @@
   }
 
 }
+@media (max-width: 600px) {
+
+  .depth-card {
+    justify-content: flex-start;
+    gap: 5px;
+  }
+
+  .depth-card #depth {
+    margin: 0;
+    font-size: 19px;
+  }
+
+  .depth-meter {
+    width: 100%;
+    max-width: 100px;
+    gap: 2px;
+    margin: 2px auto;
+  }
+
+  .depth-meter span {
+    height: 5px;
+  }
+
+  .depth-card .status-sub {
+    font-size: 7px;
+  }
+
+}
