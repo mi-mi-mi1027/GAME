@@ -1470,6 +1470,27 @@ body::after {
   }
 }
 
+.daily-reward-image {
+  display: block;
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  margin: 12px auto;
+  filter: drop-shadow(0 0 10px rgba(117, 232, 237, 0.35));
+}
+
+#dailyReward p {
+  margin: 8px 0;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+#dailyReward span {
+  color: #75c9d9;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
 /* スマートフォン */
 @media (max-width: 480px) {
   .collection-select {
