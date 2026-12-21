@@ -11,6 +11,28 @@ const puzzleScreen = document.getElementById("puzzleScreen");
 const collectionScreen = document.getElementById("collectionScreen");
 const dailyScreen = document.getElementById("dailyScreen");
 
+// DAILY EXPLORATION 報酬データ
+let dailySelectedReward = null;
+
+const dailyRewardElement = document.getElementById("dailyReward");
+const dailyResultElement = document.getElementById("dailyResult");
+
+// 報酬アイテムをランダム抽選
+function selectDailyReward() {
+  const index = Math.floor(Math.random() * treasureItems.length);
+  dailySelectedReward = treasureItems[index];
+
+  dailyRewardElement.innerHTML = `
+    <img
+      src="items/deep-sea-assets/treasures/${dailySelectedReward.filename}"
+      alt="${dailySelectedReward.name}"
+      class="daily-reward-image"
+    >
+    <p>${dailySelectedReward.name}</p>
+    <span>${dailySelectedReward.rarity}</span>
+  `;
+}
+
 function showScreen(screen) {
   [
     titleScreen,
