@@ -913,7 +913,7 @@
 
 .sonar-active .sonar-sweep {
   opacity: 1;
-  animation: sonarSweep 1.6s linear 0.3s 2;
+  animation: sonarSweep 1.6s linear 0.3s 2 forwards;
 }
 
 @keyframes sonarSweep {
@@ -988,7 +988,7 @@
 }
 
 .sonar-active .sonar-progress::after {
-  animation: sonarProgress 2.2s linear forwards;
+  animation: sonarProgress 3.5s linear forwards;
 }
 
 @keyframes sonarProgress {
@@ -1015,17 +1015,17 @@
 }
 
 .sonar-active .sonar-complete {
-  animation: sonarMessage 0.4s 2.15s forwards;
+  animation: sonarMessage 0.4s 3.5s forwards;
 }
 
 .sonar-active .sonar-start {
-  animation: sonarMessage 0.4s 2.45s forwards;
+  animation: sonarMessage 0.4s 3.8s forwards;
 }
 
 /* スキャン完了後は初期表示を隠す */
 .sonar-active .sonar-label,
 .sonar-active .sonar-status {
-  animation: sonarHide 0.3s 2.1s forwards;
+  animation: sonarHide 0.3s 3.5s forwards;
 }
 
 @keyframes sonarHide {

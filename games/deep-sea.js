@@ -392,7 +392,7 @@ if (stratumStatus) {
       }
     }, 1000);
 
-  }, 2800);
+  }, 4500);
 }
 
 function endDive(message) {
