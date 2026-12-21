@@ -1641,29 +1641,86 @@
 
 @media (max-width: 600px) {
 
+  /* 3枚のカードを横並びに統一 */
+  .dive-status {
+    position: fixed;
+    top: 12px;
+    left: 10px;
+    right: 10px;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+
+    margin: 0;
+    padding: 0;
+  }
+
+  .status-card {
+    min-width: 0;
+    height: 112px;
+    box-sizing: border-box;
+    padding: 10px 5px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  /* STRATUM */
   .stratum-card {
-    position: relative;
-    padding: 8px 5px;
+    display: flex;
+    padding: 10px 5px;
   }
 
   .stratum-info {
-    padding-right: 22px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
   }
 
-  .stratum-character {
-    position: absolute;
-    right: 3px;
-    bottom: 5px;
-    width: 22px;
-    height: 22px;
+  .stratum-label {
+    justify-content: center;
+    font-size: 11px;
+    letter-spacing: 1px;
   }
 
   .stratum-card #timer {
-    font-size: 18px;
+    margin: 0;
+    font-size: clamp(17px, 5vw, 23px);
     letter-spacing: 0;
+    text-align: center;
+  }
+
+  .stratum-bottom {
+    min-height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
   .stratum-sub {
-    font-size: 5px;
+    font-size: 8px;
   }
+
+  /* DEPTH・TREASURES */
+  .status-card p {
+    margin: 0;
+    font-size: 19px;
+  }
+
+  .status-card .status-label {
+    font-size: 10px;
+  }
+
+  .status-sub {
+    font-size: 8px;
+  }
+
 }
