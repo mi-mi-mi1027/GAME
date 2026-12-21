@@ -1024,7 +1024,6 @@
 
 /* スキャン完了後は初期表示を隠す */
 .sonar-active .sonar-label,
-.sonar-active .sonar-screen,
 .sonar-active .sonar-status {
   animation: sonarHide 0.3s 2.1s forwards;
 }
