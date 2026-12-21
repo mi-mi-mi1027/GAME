@@ -259,6 +259,50 @@
     <p class="footer">© PIXEL QUEST PROJECT</p>
   </main>
 
+<!-- DAILY EXPLORATION WINDOW -->
+<section id="dailyExpeditionWindow" class="daily-window" hidden>
+
+  <div class="daily-window-panel">
+
+    <button type="button" id="dailyCloseButton" class="daily-close">
+      ×
+    </button>
+
+    <h2>DAILY EXPLORATION</h2>
+    <p class="daily-subtitle">STRATUM'S EXPEDITION</p>
+
+    <div class="daily-exploration-scene">
+      <div class="daily-bubbles"></div>
+
+      <div id="dailyStratumMover" class="daily-stratum-mover">
+        <img
+          src="images/agents/stratum.png"
+          alt="Stratum"
+          id="dailyStratum"
+          class="daily-stratum"
+        >
+      </div>
+
+      <div id="dailyDiscoveryMark" class="daily-discovery-mark">!</div>
+    
+      <p id="dailyStatus">PREPARING EXPEDITION...</p>
+    </div>
+
+    <div class="daily-progress">
+      <div id="dailyProgressBar"></div>
+    </div>
+
+    <div id="dailyResult" hidden>
+      <p>MISSION COMPLETE</p>
+      <div id="dailyReward"></div>
+      <button type="button" id="claimDailyReward">
+        CLAIM REWARD
+      </button>
+    </div>
+
+  </div>
+</section>
+
   <script src="main.js"></script>
   <script src="js/deepsea-collection.js"></script>
   <script src="js/trieste-comments.js"></script>

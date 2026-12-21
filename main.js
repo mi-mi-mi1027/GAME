@@ -9,6 +9,7 @@ const titleScreen = document.getElementById("titleScreen");
 const stageScreen = document.getElementById("stageScreen");
 const puzzleScreen = document.getElementById("puzzleScreen");
 const collectionScreen = document.getElementById("collectionScreen");
+const dailyScreen = document.getElementById("dailyScreen");
 
 function showScreen(screen) {
   [
@@ -1010,9 +1011,48 @@ document.querySelectorAll(".menu-link").forEach(button => {
       return;
     }
 
+    if (page === "daily") {
+  message.hidden = true;
+
+  const dailyWindow = document.getElementById("dailyExpeditionWindow");
+  dailyWindow.hidden = false;
+
+  return;
+}
+
     message.textContent = "COMING SOON...";
     message.hidden = false;
   });
+});
+
+// ---------- DAILY EXPLORATION ウィンドウ ----------
+
+const dailyWindow = document.getElementById("dailyExpeditionWindow");
+const dailyCloseButton = document.getElementById("dailyCloseButton");
+const dailyStratumMover = document.getElementById("dailyStratumMover");
+
+dailyStratumMover.addEventListener("animationiteration", () => {
+  dailyStratumMover.classList.toggle("is-left");
+});
+
+dailyCloseButton.addEventListener("click", () => {
+  dailyWindow.hidden = true;
+});
+
+dailyStratumMover.addEventListener("animationend", () => {
+  const discoveryMark = document.getElementById("dailyDiscoveryMark");
+  const dailyStatus = document.getElementById("dailyStatus");
+  const dailyResult = document.getElementById("dailyResult");
+  const dailyProgressBar = document.getElementById("dailyProgressBar");
+
+  dailyStatus.textContent = "ITEM DETECTED!";
+  discoveryMark.classList.add("is-found");
+
+  setTimeout(() => {
+    dailyStatus.textContent = "EXPEDITION COMPLETE";
+    dailyProgressBar.style.width = "100%";
+    dailyResult.hidden = false;
+  }, 1200);
 });
 
 // COLLECTIONからタイトルに戻る
