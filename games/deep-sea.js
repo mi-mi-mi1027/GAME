@@ -361,6 +361,12 @@ function startDive() {
       sonarIntro.classList.remove("sonar-active");
     }
 
+    const stratumStatus = document.getElementById("stratumStatus");
+if (stratumStatus) {
+  stratumStatus.textContent = "ACTIVE";
+  stratumStatus.classList.add("is-active");
+}
+
     field.classList.add("is-diving");
     spawnTreasures();
     spawnCreatures();
@@ -412,6 +418,11 @@ function endDive(message) {
 
   field.classList.remove("is-diving");
   startButton.textContent = "START DIVE";
+  const stratumStatus = document.getElementById("stratumStatus");
+if (stratumStatus) {
+  stratumStatus.textContent = "STANDBY";
+  stratumStatus.classList.remove("is-active");
+}
   startButton.disabled = false;
 
   setSpeech(message);
