@@ -1071,10 +1071,12 @@ dailyStratumMover.addEventListener("animationend", () => {
   discoveryMark.classList.add("is-found");
 
   setTimeout(() => {
-    dailyStatus.textContent = "EXPEDITION COMPLETE";
-    dailyProgressBar.style.width = "100%";
-    dailyResult.hidden = false;
-  }, 1200);
+  dailyStatus.textContent = "EXPEDITION COMPLETE";
+  dailyProgressBar.style.width = "100%";
+
+  selectDailyReward();
+  dailyResultElement.hidden = false;
+}, 1200);
 });
 
 // COLLECTIONからタイトルに戻る
