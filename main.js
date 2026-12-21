@@ -1089,6 +1089,35 @@ document.getElementById("deepSeaButton")?.addEventListener("click", () => {
   window.location.href = "games/index.html";
 });
 
+// DAILY EXPLORATION 報酬受け取り
+const claimDailyRewardButton = document.getElementById("claimDailyReward");
+
+claimDailyRewardButton.addEventListener("click", () => {
+  if (!dailySelectedReward) return;
+
+  // 現在の所持アイテムを取得
+  const collection = JSON.parse(
+    localStorage.getItem("deepSeaTreasureCollection")
+  ) || {};
+
+  // 報酬アイテムの所持数を1増やす
+  const filename = dailySelectedReward.filename;
+  collection[filename] = (collection[filename] || 0) + 1;
+
+  // 保存
+  localStorage.setItem(
+    "deepSeaTreasureCollection",
+    JSON.stringify(collection)
+  );
+
+  // 二重受け取り防止
+  dailySelectedReward = null;
+
+  document.getElementById("dailyStatus").textContent = "REWARD CLAIMED!";
+  claimDailyRewardButton.textContent = "CLAIMED!";
+  claimDailyRewardButton.disabled = true;
+});
+
 // ---------- COLLECTION ARCHIVE SWITCH ----------
 
 const collectionSelect = document.getElementById("collectionSelect");
