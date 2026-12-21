@@ -453,6 +453,16 @@
   }
 }
 
+.stratum-sub {
+  color: #9ab5c0;
+  transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+
+.stratum-sub.is-active {
+  color: #70f5c4;
+  text-shadow: 0 0 8px rgba(112, 245, 196, 0.65);
+}
+
 
 /* ========================================
    DEEP SEA - ROV & TREASURES
