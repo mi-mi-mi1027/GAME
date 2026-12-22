@@ -1035,10 +1035,10 @@ document.querySelectorAll(".menu-link").forEach(button => {
 
     if (page === "daily") {
   message.hidden = true;
+  resetDailyExploration();
 
   const dailyWindow = document.getElementById("dailyExpeditionWindow");
   dailyWindow.hidden = false;
-
   return;
 }
 
@@ -1073,11 +1073,29 @@ dailyStratumMover.addEventListener("animationend", () => {
   setTimeout(() => {
   dailyStatus.textContent = "EXPEDITION COMPLETE";
   dailyProgressBar.style.width = "100%";
+  
+  dailyDiscoveryMark.classList.remove("is-found");
 
   selectDailyReward();
   dailyResultElement.hidden = false;
 }, 1200);
 });
+
+// DAILY EXPLORATION 画面を初期状態に戻す
+function resetDailyExploration() {
+  dailySelectedReward = null;
+
+  dailyStatus.textContent = "PREPARING EXPEDITION...";
+  dailyProgressBar.style.width = "0%";
+
+  dailyDiscoveryMark.classList.remove("is-found");
+
+  dailyResultElement.hidden = true;
+  dailyRewardElement.innerHTML = "";
+
+  claimDailyRewardButton.textContent = "CLAIM REWARD";
+  claimDailyRewardButton.disabled = false;
+}
 
 // COLLECTIONからタイトルに戻る
 document.getElementById("collectionBackButton")?.addEventListener("click", () => {
