@@ -13,7 +13,7 @@ const timerDisplay = document.getElementById("timer");
 const agentSpeech = document.getElementById("agentSpeech");
 
 const DIVE_TIME = 3 * 60;
-const ASSET_PATH = "../items/deep-sea-assets/";
+const ASSET_PATH = "../../items/deep-sea-assets/";
 const START_DEPTH = 120;
 const DESCENT_SPEED = 2; // 1秒あたりの下降メートル数
 

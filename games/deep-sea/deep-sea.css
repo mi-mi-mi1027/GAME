@@ -1637,7 +1637,7 @@
 
   /* トリエステを探索画面に重ねる */
   .agent-guide {
-    position: fixed;
+    position: absolute;
     top: 105px;
     left: 8px;
     bottom: auto;

@@ -1104,7 +1104,7 @@ document.getElementById("collectionBackButton")?.addEventListener("click", () =>
 });
 
 document.getElementById("deepSeaButton")?.addEventListener("click", () => {
-  window.location.href = "games/index.html";
+  window.location.href = "/games/deep-sea/index.html";
 });
 
 // DAILY EXPLORATION 報酬受け取り
