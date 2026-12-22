@@ -1112,6 +1112,9 @@ claimDailyRewardButton.addEventListener("click", () => {
 
   // 二重受け取り防止
   dailySelectedReward = null;
+  
+  claimDailyRewardButton.textContent = "CLAIM REWARD";
+claimDailyRewardButton.disabled = false;
 
   document.getElementById("dailyStatus").textContent = "REWARD CLAIMED!";
   claimDailyRewardButton.textContent = "CLAIMED!";
