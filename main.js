@@ -742,7 +742,7 @@ function move(direction) {
 
 
          // マージで生まれたアイテムをコレクションに登録
-CollectionItem(newLevel, "normal");
+registerCollectionItem(newLevel, "normal");
          
         const points = (newLevel + 1) * 10;
         const destination = line[merged.length];
