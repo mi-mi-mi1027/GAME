@@ -749,10 +749,10 @@ registerCollectionItem(newLevel, "normal");
 
         // マージ後の位置とスコアを記録
         mergeEffects.push({
-          index: registerdestination,
-          points: points,
-          level: newLevel
-        });
+  index: destination,
+  points: points,
+  level: newLevel
+});
 
         // 2つのアイテムが同じ場所へ合流する
         tileMoves.push({
