@@ -147,10 +147,17 @@
   }
 
   .agent-guide {
-    position: static;
-    width: min(360px, 100%);
-    margin: 0 auto 8px;
-  }
+  position: relative;
+  left: auto;
+  bottom: auto;
+
+  width: calc(100% - 24px);
+  margin: 12px auto 16px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 }
 
 /* STRATUM TIMER */
