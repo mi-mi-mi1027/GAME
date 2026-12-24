@@ -89,14 +89,24 @@
 
 .agent-speech {
   padding: 10px 14px;
-  border: 1px solid rgba(130, 205, 225, .6);
-  border-radius: 12px;
-  background: rgba(8, 28, 44, .9);
-  color: #d9f6ff;
-  font-size: 12px;
-  line-height: 1.6;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, .25);
+
+  font-family: "Press Start 2P", monospace;
+  font-size: 10px;
+  line-height: 1.8;
+
+  color: #b9f7ff;
+  background: rgba(18, 59, 89, .96);
+
+  border: 3px dotted #65dff5;
+  border-radius: 0;
+
+  box-shadow:
+    0 4px 0 #08283f,
+    0 0 12px rgba(75, 220, 255, .25),
+    inset 0 0 0 2px #245d7a;
+
   margin-bottom: 12px;
+
   transition: opacity 0.5s ease, transform 0.5s ease;
 }
 
