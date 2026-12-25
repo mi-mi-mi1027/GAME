@@ -1,0 +1,78 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #080d20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: auto;
+}
+
+.room-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+
+.room-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  aspect-ratio: 1648 / 1024;
+  overflow: hidden;
+  background: #10172e;
+}
+
+.room-background {
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/trieste/backimage-t.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.room-item {
+  position: absolute;
+  height: auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* 本棚 */
+.bookcase {
+  width: 29%;
+  left: 1%;
+  bottom: 17%;
+  z-index: 2;
+}
+
+/* ソファ */
+.sofa {
+  width: 40%;
+  right: 5%;
+  bottom: 17%;
+  z-index: 3;
+}
+
+/* ストラタムのぬいぐるみ */
+.stratum-plush {
+  width: 14%;
+  right: 22%;
+  bottom: 29%;
+  z-index: 4;
+}
+
+/* トリエステ */
+.trieste-character {
+  width: 23%;
+  left: 39%;
+  bottom: 15%;
+  z-index: 5;
+}
