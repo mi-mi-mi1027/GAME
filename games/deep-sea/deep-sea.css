@@ -1653,15 +1653,15 @@
   }
 
   /* トリエステを探索画面に重ねる */
-  .agent-guide {
-    position: absolute;
-    top: 105px;
-    left: 8px;
-    bottom: auto;
-    z-index: 20;
-    width: min(360px, 95%);
-    margin: 0;
-  }
+.agent-guide {
+  position: absolute;
+  top: 155px;
+  left: 8px;
+  bottom: auto;
+  z-index: 20;
+  width: min(360px, 95%);
+  margin: 0;
+}
 
   .agent-guide img {
     width: 65px;
