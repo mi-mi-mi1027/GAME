@@ -1177,3 +1177,29 @@ document.querySelectorAll(".collection-select-card").forEach(button => {
 document.querySelectorAll(".collection-return-button").forEach(button => {
   button.addEventListener("click", showCollectionSelect);
 });
+
+// AGENT ROOM POPUP
+const agentRoomButton = document.querySelector('[data-page="agent"]');
+const agentRoomPopup = document.getElementById("agentRoomPopup");
+const closeAgentRoomButton = document.getElementById("closeAgentRoomPopup");
+
+if (agentRoomButton && agentRoomPopup && closeAgentRoomButton) {
+
+  // ポップアップを開く
+  agentRoomButton.addEventListener("click", () => {
+    agentRoomPopup.classList.remove("hidden");
+  });
+
+  // ×ボタンで閉じる
+  closeAgentRoomButton.addEventListener("click", () => {
+    agentRoomPopup.classList.add("hidden");
+  });
+
+  // 背景部分をクリックして閉じる
+  agentRoomPopup.addEventListener("click", (event) => {
+    if (event.target === agentRoomPopup) {
+      agentRoomPopup.classList.add("hidden");
+    }
+  });
+
+}

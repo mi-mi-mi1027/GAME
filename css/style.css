@@ -1491,6 +1491,8 @@ body::after {
   letter-spacing: 2px;
 }
 
+
+
 /* スマートフォン */
 @media (max-width: 480px) {
   .collection-select {
@@ -1515,5 +1517,135 @@ body::after {
 
   .collection-select-card small {
     font-size: 8px;
+  }
+}
+
+/* AGENT ROOM POPUP */
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(5, 8, 25, 0.85);
+  padding: 20px;
+}
+
+.popup-overlay.hidden {
+  display: none;
+}
+
+.agent-room-popup {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  padding: 35px 25px;
+  text-align: center;
+  color: #e8edff;
+  background: #151e3d;
+  border: 2px solid #6578b8;
+  border-radius: 18px;
+  box-shadow: 0 0 30px rgba(91, 130, 255, 0.25);
+}
+
+.agent-room-popup h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  letter-spacing: 3px;
+}
+
+.agent-room-popup p {
+  color: #9eafd9;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.popup-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  border: none;
+  background: transparent;
+  color: #cbd5ff;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.agent-door-list {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.agent-door {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 30%;
+  max-width: 180px;
+  aspect-ratio: 3 / 5;
+  padding: 25px 10px 18px;
+  color: white;
+  text-decoration: none;
+  border: 4px solid #a58b65;
+  border-radius: 85px 85px 8px 8px;
+  box-shadow:
+    inset 0 0 0 5px rgba(255,255,255,0.08),
+    0 8px 15px rgba(0,0,0,0.4);
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.agent-door:hover {
+  transform: translateY(-8px);
+  filter: brightness(1.35);
+}
+
+.door-symbol {
+  font-size: 35px;
+  margin-top: 25px;
+}
+
+.door-name {
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.vince-door {
+  background: linear-gradient(145deg, #75543d, #30251f);
+}
+
+.montagna-door {
+  background: linear-gradient(145deg, #426d70, #1c303c);
+}
+
+.trieste-door {
+  background: linear-gradient(145deg, #394b80, #171c3c);
+}
+
+.popup-caption {
+  margin-bottom: 0;
+}
+
+@media (max-width: 500px) {
+  .agent-door-list {
+    gap: 8px;
+  }
+
+  .agent-door {
+    padding: 15px 5px;
+  }
+
+  .door-symbol {
+    font-size: 25px;
+  }
+
+  .door-name {
+    font-size: 10px;
   }
 }
