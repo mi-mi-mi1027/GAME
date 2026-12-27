@@ -16,6 +16,7 @@ body {
 .room-container {
   width: 100%;
   max-width: 1200px;
+  min-height: 100svh;
   margin: 0 auto;
   padding: 12px;
   display: flex;
@@ -87,10 +88,14 @@ body {
 
 .room-menu {
   width: 100%;
+  flex: 1;
+  min-height: 280px;
   background: #151f3c;
   border: 1px solid #526a9d;
   border-radius: 12px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 /* TAB BAR */
@@ -131,6 +136,7 @@ body {
 /* TAB CONTENT */
 
 .room-tab-content {
+  flex: 1;
   min-height: 190px;
   padding: 20px;
 }
