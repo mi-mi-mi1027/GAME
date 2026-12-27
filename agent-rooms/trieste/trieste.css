@@ -206,7 +206,15 @@ body {
     min-width: 105px;
     padding: 12px 10px;
     font-size: 11px;
+    scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* 旧Edge・IE */
   }
+
+  .room-tabs::-webkit-scrollbar {
+
+  display: none; /* Chrome・Safari */
+
+}
 
   .room-tab-content {
     min-height: 180px;
