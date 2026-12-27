@@ -10,12 +10,12 @@
 </head>
 <body>
   <main class="room-container">
+
+    <!-- ROOM VIEW -->
     <div class="room-stage">
 
-      <!-- 基本背景 -->
       <div class="room-background"></div>
 
-      <!-- 家具レイヤー -->
       <img
         class="room-item bookcase"
         src="../assets/trieste/bookcase.png"
@@ -28,14 +28,12 @@
         alt="ソファ"
       >
 
-      <!-- トリエステ -->
       <img
         class="room-item trieste-character"
         src="../../images/agents/trieste.png"
         alt="Trieste"
->
+      >
 
-      <!-- 小物レイヤー -->
       <img
         class="room-item stratum-plush"
         src="../assets/trieste/stratum_plush.png"
@@ -43,7 +41,98 @@
       >
 
     </div>
+
+    <!-- ROOM MENU -->
+    <section class="room-menu">
+
+      <!-- TAB LIST -->
+      <nav class="room-tabs" aria-label="ルームメニュー">
+
+        <button class="room-tab active" data-tab="inventory">
+          📦 アイテム倉庫
+        </button>
+
+        <button class="room-tab" data-tab="talk">
+          💬 おしゃべり
+        </button>
+
+        <button class="room-tab" data-tab="present">
+          🎁 プレゼント
+        </button>
+
+        <button class="room-tab" data-tab="decorate">
+          🪑 模様替え
+        </button>
+
+        <button class="room-tab" data-tab="profile">
+          📖 プロフィール
+        </button>
+
+        <button class="room-tab" data-tab="select">
+          🚪 ROOM SELECT
+        </button>
+
+      </nav>
+
+      <!-- TAB CONTENT -->
+
+      <div class="room-tab-content">
+
+        <div class="tab-panel active" id="inventory">
+          <h2>ITEM STORAGE</h2>
+          <p>手に入れた家具やアイテムを確認できます。</p>
+          <div class="empty-storage">
+            <span>📦</span>
+            <p>アイテムを集めて、お部屋を飾ろう！</p>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="talk">
+          <h2>LET'S TALK</h2>
+          <p>トリエステとおしゃべりしよう。</p>
+          <div class="menu-placeholder">
+            会話機能は準備中です。
+          </div>
+        </div>
+
+        <div class="tab-panel" id="present">
+          <h2>PRESENT</h2>
+          <p>トリエステにプレゼントを贈ろう。</p>
+          <div class="menu-placeholder">
+            プレゼント機能は準備中です。
+          </div>
+        </div>
+
+        <div class="tab-panel" id="decorate">
+          <h2>ROOM CUSTOMIZE</h2>
+          <p>家具を配置して、自分だけのお部屋を作ろう。</p>
+          <div class="menu-placeholder">
+            模様替え機能は準備中です。
+          </div>
+        </div>
+
+        <div class="tab-panel" id="profile">
+          <h2>AGENT PROFILE</h2>
+          <p>トリエステのプロフィール。</p>
+          <div class="menu-placeholder">
+            プロフィール情報は準備中です。
+          </div>
+        </div>
+
+        <div class="tab-panel" id="select">
+          <h2>ROOM SELECT</h2>
+          <p>別のエージェントの部屋へ移動します。</p>
+          <div class="menu-placeholder">
+            <a href="../vince/index.html">VINCE</a>
+            <a href="../montagna/index.html">MONTAGNA</a>
+            <a href="./index.html">TRIESTE</a>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
   </main>
 </body>
 </html>
-
