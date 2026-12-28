@@ -77,66 +77,104 @@
 
       <!-- TAB CONTENT -->
 
-      <div class="room-tab-content">
+<div class="room-tab-content">
 
-        <div class="tab-panel active" id="inventory">
-          <h2>ITEM STORAGE</h2>
-          <p>手に入れた家具やアイテムを確認できます。</p>
-          <div class="empty-storage">
-            <span>📦</span>
-            <p>アイテムを集めて、お部屋を飾ろう！</p>
-          </div>
-        </div>
+  <!-- ITEM STORAGE -->
+  <div class="tab-panel active" id="inventory">
+    <h2>ITEM STORAGE</h2>
+    <p>手に入れたアイテムを確認できます。</p>
 
-        <div class="tab-panel" id="talk">
-          <h2>LET'S TALK</h2>
-          <p>トリエステとおしゃべりしよう。</p>
-          <div class="menu-placeholder">
-            会話機能は準備中です。
-          </div>
-        </div>
+    <div class="item-grid">
+      <button class="storage-item" type="button"
+        data-item="stratum" title="ストラタムのぬいぐるみ">
+        <img src="../assets/trieste/stratum_plush.png"
+          alt="ストラタムのぬいぐるみ">
+      </button>
+    </div>
 
-        <div class="tab-panel" id="present">
-          <h2>PRESENT</h2>
-          <p>トリエステにプレゼントを贈ろう。</p>
-          <div class="menu-placeholder">
-            プレゼント機能は準備中です。
-          </div>
-        </div>
-
-        <div class="tab-panel" id="decorate">
-  <h2>ROOM CUSTOMIZE</h2>
-  <p>家具を配置して、自分だけのお部屋を作ろう。</p>
-
-  <div class="decoration-item">
-    <span>🧸 ストラタムのぬいぐるみ</span>
-    <button id="stratum-toggle" type="button">
-      しまう
-    </button>
+    <div id="inventory-description" class="inventory-description">
+      <p>アイテムを選択すると説明が表示されます。</p>
+    </div>
   </div>
+
+  <!-- ROOM CUSTOMIZE -->
+  <div class="tab-panel" id="decorate">
+    <h2>ROOM DECORATION</h2>
+    <p>好きなアイテムを選んで、お部屋を飾ろう。</p>
+
+    <div class="item-grid">
+      <button class="decorate-item" type="button"
+        data-item="stratum" title="ストラタムのぬいぐるみ">
+        <img src="../assets/trieste/stratum_plush.png"
+          alt="ストラタムのぬいぐるみ">
+      </button>
+    </div>
+  </div>
+
+  <!-- TALK -->
+  <div class="tab-panel" id="talk">
+    <h2>LET'S TALK</h2>
+    <p>トリエステとおしゃべりしよう。</p>
+    <div class="menu-placeholder">
+      会話機能は準備中です。
+    </div>
+  </div>
+
+  <!-- PRESENT -->
+  <div class="tab-panel" id="present">
+    <h2>PRESENT</h2>
+    <p>トリエステにプレゼントを贈ろう。</p>
+    <div class="menu-placeholder">
+      プレゼント機能は準備中です。
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="tab-panel" id="profile">
+    <h2>AGENT PROFILE</h2>
+    <p>トリエステのプロフィール。</p>
+    <div class="menu-placeholder">
+      プロフィール情報は準備中です。
+    </div>
+  </div>
+
+  <!-- ROOM SELECT -->
+  <div class="tab-panel" id="select">
+    <h2>ROOM SELECT</h2>
+    <p>別のエージェントの部屋へ移動します。</p>
+    <div class="menu-placeholder">
+      <a href="../vince/index.html">VINCE</a>
+      <a href="../montagna/index.html">MONTAGNA</a>
+      <a href="./index.html">TRIESTE</a>
+    </div>
+  </div>
+
 </div>
+     
+    </section>
 
-        <div class="tab-panel" id="profile">
-          <h2>AGENT PROFILE</h2>
-          <p>トリエステのプロフィール。</p>
-          <div class="menu-placeholder">
-            プロフィール情報は準備中です。
-          </div>
-        </div>
+      <!-- ITEM PLACEMENT POPUP -->
+  <div id="item-popup" class="item-popup hidden">
+    <div class="item-popup-window">
+      <div class="placement-options">
+        <button class="placement-option" data-place="sofa-right">
+          ソファ右
+        </button>
 
-        <div class="tab-panel" id="select">
-          <h2>ROOM SELECT</h2>
-          <p>別のエージェントの部屋へ移動します。</p>
-          <div class="menu-placeholder">
-            <a href="../vince/index.html">VINCE</a>
-            <a href="../montagna/index.html">MONTAGNA</a>
-            <a href="./index.html">TRIESTE</a>
-          </div>
-        </div>
+        <button class="placement-option" data-place="sofa-left">
+          ソファ左
+        </button>
 
+        <button class="placement-option" data-place="floor">
+          床
+        </button>
       </div>
 
-    </section>
+      <button id="item-store" class="item-store" type="button">
+      しまう
+      </button>
+    </div>
+  </div>
 
   </main>
 </body>
