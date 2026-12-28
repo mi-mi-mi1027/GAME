@@ -11,7 +11,6 @@ const tabPanels = document.querySelectorAll(".tab-panel");
 
 roomTabs.forEach((tab) => {
   tab.addEventListener("click", () => {
-
     const target = tab.dataset.tab;
 
     roomTabs.forEach((item) => {
