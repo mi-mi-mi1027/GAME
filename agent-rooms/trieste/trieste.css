@@ -400,3 +400,47 @@ body {
   object-fit: contain;
   display: block;
 }
+
+/* SKIN SELECT */
+
+.skin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.skin-option {
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid #526a9d;
+  border-radius: 9px;
+  background: #1c2a4c;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.skin-option img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.skin-option span {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+}
+
+.skin-option:hover {
+  background: #304a78;
+  border-color: #9bc5ff;
+}
+
+.skin-option.selected {
+  border: 2px solid #9bc5ff;
+  background: #304a78;
+  box-shadow: 0 0 8px #8bbaff;
+}
