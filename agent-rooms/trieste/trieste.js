@@ -223,3 +223,47 @@ decorateItems.forEach((item) => {
     }
   });
 });
+
+// TRIESTE SKIN SELECT
+
+const skinOptions = document.querySelectorAll(".skin-option");
+
+const triesteSkins = {
+  normal: "../../images/agents/trieste.png",
+  swim: "../../images/agents/trieste_swim.png",
+  china: "../../images/agents/trieste_china.png"
+};
+
+const triesteCharacter =
+  document.querySelector(".trieste-character");
+
+function applyTriesteSkin(skin) {
+  if (!triesteSkins[skin]) {
+    skin = "normal";
+  }
+
+  if (triesteCharacter) {
+    triesteCharacter.src = triesteSkins[skin];
+  }
+
+  skinOptions.forEach((option) => {
+    option.classList.toggle(
+      "selected",
+      option.dataset.skin === skin
+    );
+  });
+
+  localStorage.setItem("triesteSkin", skin);
+}
+
+skinOptions.forEach((option) => {
+  option.addEventListener("click", () => {
+    applyTriesteSkin(option.dataset.skin);
+  });
+});
+
+// 保存済みスキンを読み込む
+const savedSkin =
+  localStorage.getItem("triesteSkin") || "normal";
+
+applyTriesteSkin(savedSkin);
