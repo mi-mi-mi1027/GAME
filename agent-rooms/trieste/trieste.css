@@ -98,29 +98,24 @@ body {
   flex-direction: column;
 }
 
-/* TAB BAR */
-
+/* ROOM TABS */
 .room-tabs {
   display: flex;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 8px;
+  width: 100%;
   overflow-x: auto;
-  background: #0d1630;
-  border-bottom: 1px solid #526a9d;
-  scrollbar-width: thin;
-  scrollbar-color: #627bb4 #0d1630;
 }
 
+/* TAB BUTTON */
 .room-tab {
-  flex: 1 0 auto;
-  min-width: 110px;
-  padding: 13px 12px;
-  border: none;
-  border-right: 1px solid #35466e;
-  background: transparent;
-  color: #9eafd9;
-  font-size: 12px;
-  font-weight: bold;
-  white-space: nowrap;
-  cursor: pointer;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 38px;
+  padding: 4px;
+  font-size: 17px;
+  border-radius: 8px;
 }
 
 .room-tab:hover {
@@ -445,23 +440,13 @@ body {
   box-shadow: 0 0 8px #8bbaff;
 }
 
-/* RETURN TO TITLE */
+/* RETURN TO TITLE TAB */
 
-.return-title {
-  display: block;
-  width: fit-content;
-  margin: 12px auto;
-  padding: 8px 20px;
-  border: 1px solid #526a9d;
-  border-radius: 8px;
-  background: #1c2a4c;
-  color: #c7dcff;
-  font-size: 12px;
+.room-tab.return-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   text-decoration: none;
-  transition: 0.2s;
-}
-
-.return-title:hover {
-  background: #304a78;
-  border-color: #9bc5ff;
+  color: inherit;
 }
