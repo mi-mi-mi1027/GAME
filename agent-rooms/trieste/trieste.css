@@ -444,3 +444,24 @@ body {
   background: #304a78;
   box-shadow: 0 0 8px #8bbaff;
 }
+
+/* RETURN TO TITLE */
+
+.return-title {
+  display: block;
+  width: fit-content;
+  margin: 12px auto;
+  padding: 8px 20px;
+  border: 1px solid #526a9d;
+  border-radius: 8px;
+  background: #1c2a4c;
+  color: #c7dcff;
+  font-size: 12px;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.return-title:hover {
+  background: #304a78;
+  border-color: #9bc5ff;
+}
