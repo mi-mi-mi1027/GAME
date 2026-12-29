@@ -1203,3 +1203,26 @@ if (agentRoomButton && agentRoomPopup && closeAgentRoomButton) {
   });
 
 }
+
+// TRIESTE SKIN SYNC
+
+const stageAgent = document.querySelector(".agent-character");
+
+const stageTriesteSkins = {
+  normal: "images/agents/trieste.png",
+  swim: "images/agents/trieste_swim.png",
+  china: "images/agents/trieste_china.png"
+};
+
+function updateStageTriesteSkin() {
+  if (!stageAgent) return;
+
+  const savedSkin =
+    localStorage.getItem("triesteSkin") || "normal";
+
+  stageAgent.src =
+    stageTriesteSkins[savedSkin] ||
+    stageTriesteSkins.normal;
+}
+
+updateStageTriesteSkin();
