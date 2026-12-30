@@ -229,7 +229,6 @@ body {
   }
 
   .room-tab {
-    min-width: 105px;
     padding: 12px 10px;
     font-size: 11px;
     scrollbar-width: none; /* Firefox */
