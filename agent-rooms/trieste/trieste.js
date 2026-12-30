@@ -267,3 +267,68 @@ const savedSkin =
   localStorage.getItem("triesteSkin") || "normal";
 
 applyTriesteSkin(savedSkin);
+
+// TRIESTE TALK BUBBLE
+
+const triesteTalkBubble =
+  document.getElementById("trieste-talk-bubble");
+
+const triesteTalkMessage =
+  document.getElementById("trieste-talk-message");
+
+const triesteTalkLines = [
+  "こんにちは。今日はどんなお話をしましょうか？",
+  "深海には、まだ人類が知らない生き物がたくさんいるんですよ。",
+  "ストラタムですか？ ああ、彼ならいつも私のそばにいます。",
+  "水圧の変化は興味深いですね。地上ではなかなか体験できませんから。",
+  "今日は少し海流が穏やかですね。こういう日は落ち着きます。",
+  "ふふ。何かお聞きになりたいことでも？"
+];
+
+let triesteTalkIndex = 0;
+let talkTimer = null;
+
+const TALK_DISPLAY_TIME = 3600;
+
+if (triesteCharacter && triesteTalkBubble) {
+
+  triesteCharacter.addEventListener("click", () => {
+
+    // 以前の自動消去タイマーを解除
+    clearTimeout(talkTimer);
+
+    // 吹き出しが閉じていたら表示
+    if (triesteTalkBubble.classList.contains("hidden")) {
+
+      triesteTalkBubble.classList.remove("hidden");
+
+    } else {
+
+      // すでに表示中なら次のセリフへ
+      let nextIndex;
+
+      do {
+        nextIndex = Math.floor(
+          Math.random() * triesteTalkLines.length
+        );
+      } while (
+        triesteTalkLines.length > 1 &&
+        nextIndex === triesteTalkIndex
+      );
+
+      triesteTalkIndex = nextIndex;
+    }
+
+    // セリフを表示
+    triesteTalkMessage.textContent =
+      triesteTalkLines[triesteTalkIndex];
+
+    // 5秒後に自動で閉じる
+    talkTimer = setTimeout(() => {
+      triesteTalkBubble.classList.add("hidden");
+    }, TALK_DISPLAY_TIME);
+
+  });
+}
+
+

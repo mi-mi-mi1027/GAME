@@ -33,6 +33,13 @@
         src="../../images/agents/trieste.png"
         alt="Trieste"
       >
+      <div id="trieste-talk-bubble" class="talk-bubble hidden">
+        <div id="trieste-talk-message">
+          こんにちは。今日はどんなお話をしましょうか？
+        </div>
+        <div class="talk-bubble-hint"></div>
+      </div>
+
 
       <img
         id="stratum-plush"
@@ -120,13 +127,24 @@
   </div>
 
   <!-- TALK -->
+  
   <div class="tab-panel" id="talk">
     <h2>LET'S TALK</h2>
     <p>トリエステとおしゃべりしよう。</p>
-    <div class="menu-placeholder">
-      会話機能は準備中です。
+
+    <div class="talk-window">
+      <div class="talk-name">トリエステ</div>
+
+      <div id="talk-message" class="talk-message">
+        こんにちは。今日はどんなお話をしましょうか？
+      </div>
+
+      <button id="talk-next" class="talk-next" type="button">
+        別の話をする 💬
+      </button>
     </div>
   </div>
+
 
   <!-- PRESENT -->
   <div class="tab-panel" id="present">
