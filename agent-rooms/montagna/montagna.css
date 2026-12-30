@@ -451,3 +451,41 @@ body {
   text-decoration: none;
   color: inherit;
 }
+
+/* CHARACTER TALK BUBBLE */
+
+.talk-bubble {
+  position: absolute;
+  z-index: 50;
+  left: 50%;
+  top: 12%;
+  transform: translateX(-50%);
+  width: min(280px, 75%);
+  padding: 14px 16px;
+  border: 2px solid #8bbaff;
+  border-radius: 14px;
+  background: #f4f8ff;
+  color: #263b68;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  cursor: pointer;
+}
+
+.talk-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  background: #f4f8ff;
+  border-right: 2px solid #8bbaff;
+  border-bottom: 2px solid #8bbaff;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.talk-bubble.hidden {
+  display: none;
+}

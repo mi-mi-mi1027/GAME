@@ -267,3 +267,66 @@ const savedSkin =
   localStorage.getItem("montagnaSkin") || "normal";
 
 applymontagnaSkin(savedSkin);
+
+// MONTAGNA TALK BUBBLE
+
+const montagnaTalkBubble =
+  document.getElementById("montagna-talk-bubble");
+
+const montagnaTalkMessage =
+  document.getElementById("montagna-talk-message");
+
+const montagnaTalkLines = [
+  "ダーリン、ごきげんよう♡",
+  "植物には不思議な力がありますわね～",
+  "ダーリンが取ってきてくれた宝物で研究が捗りますわ～♡",
+  "今日は何をしましょうか？",
+  "モンターニャは猫派ですの♡ダーリンはいかが？",
+  "ん～～～～まっ♡ダーリン、いつでもいらしてくださいね♡"
+];
+
+let montagnaTalkIndex = 0;
+let talkTimer = null;
+
+const TALK_DISPLAY_TIME = 3600;
+
+if (montagnaCharacter && montagnaTalkBubble) {
+
+  montagnaCharacter.addEventListener("click", () => {
+
+    // 以前の自動消去タイマーを解除
+    clearTimeout(talkTimer);
+
+    // 吹き出しが閉じていたら表示
+    if (montagnaTalkBubble.classList.contains("hidden")) {
+
+      montagnaTalkBubble.classList.remove("hidden");
+
+    } else {
+
+      // すでに表示中なら次のセリフへ
+      let nextIndex;
+
+        do {
+        nextIndex = Math.floor(
+            Math.random() * montagnaTalkLines.length
+        );
+        } while (
+        montagnaTalkLines.length > 1 &&
+        nextIndex === montagnaTalkIndex
+        );
+
+        montagnaTalkIndex = nextIndex;
+    }
+
+    // セリフを表示
+    montagnaTalkMessage.textContent =
+      montagnaTalkLines[montagnaTalkIndex];
+
+    // 5秒後に自動で閉じる
+    talkTimer = setTimeout(() => {
+      montagnaTalkBubble.classList.add("hidden");
+    }, TALK_DISPLAY_TIME);
+
+  });
+}
