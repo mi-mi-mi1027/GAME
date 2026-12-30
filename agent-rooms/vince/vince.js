@@ -267,3 +267,64 @@ const savedSkin =
   localStorage.getItem("vinceSkin") || "normal";
 
 applyvinceSkin(savedSkin);
+
+// VINCE TALK BUBBLE
+
+const vinceTalkBubble =
+  document.getElementById("vince-talk-bubble");
+
+const vinceTalkMessage =
+  document.getElementById("vince-talk-message");
+
+const vinceTalkLines = [
+  "Hey,Darling.今日はどんなお話をしようか？",
+  "もっと話したいな",
+  "コーヒーを淹れようか？それとも、紅茶派？",
+  "お疲れ様、Darling",
+];
+
+let vinceTalkIndex = 0;
+let talkTimer = null;
+
+const TALK_DISPLAY_TIME = 3600;
+
+if (vinceCharacter && vinceTalkBubble) {
+
+  vinceCharacter.addEventListener("click", () => {
+
+    // 以前の自動消去タイマーを解除
+    clearTimeout(talkTimer);
+
+    // 吹き出しが閉じていたら表示
+    if (vinceTalkBubble.classList.contains("hidden")) {
+
+      vinceTalkBubble.classList.remove("hidden");
+
+    } else {
+
+      // すでに表示中なら次のセリフへ
+      let nextIndex;
+
+        do {
+        nextIndex = Math.floor(
+            Math.random() * vinceTalkLines.length
+        );
+        } while (
+        vinceTalkLines.length > 1 &&
+        nextIndex === vinceTalkIndex
+        );
+
+        vinceTalkIndex = nextIndex;
+    }
+
+    // セリフを表示
+    vinceTalkMessage.textContent =
+      vinceTalkLines[vinceTalkIndex];
+
+    // 5秒後に自動で閉じる
+    talkTimer = setTimeout(() => {
+      vinceTalkBubble.classList.add("hidden");
+    }, TALK_DISPLAY_TIME);
+
+  });
+}
