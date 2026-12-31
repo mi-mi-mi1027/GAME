@@ -49,6 +49,21 @@ const creatureFiles = [
   "08_spined_angler.png"
 ];
 
+// 背景を泳ぐ海洋生物
+const ambientCreatureFiles = [
+  "100_fish.png",
+  "101_kumanomi.png",
+  "102_angelfish.png",
+  "103_harisenbon.png",
+  "104_unagi.png",
+  "105_manta.png"
+];
+
+const AMBIENT_CREATURE_SPAWN_INTERVAL = 9000;
+let ambientCreatureLayer = null;
+let ambientCreatureSpawnInterval = null;
+let ambientCreatures = [];
+
 const ANOMALY_SPAWN_INTERVAL = 26000;
 const ANOMALY_OBSERVE_TIME = 1500;
 
@@ -160,10 +175,15 @@ function initializeGame() {
   creatureLayer.className = "creature-layer";
   field.appendChild(creatureLayer);
 
-  // 異常現象配置用レイヤー
-anomalyLayer = document.createElement("div");
-anomalyLayer.className = "anomaly-layer";
-field.appendChild(anomalyLayer);
+  // 背景海洋生物用レイヤー
+  ambientCreatureLayer = document.createElement("div");
+  ambientCreatureLayer.className = "ambient-creature-layer";
+  field.appendChild(ambientCreatureLayer);
+
+    // 異常現象配置用レイヤー
+  anomalyLayer = document.createElement("div");
+  anomalyLayer.className = "anomaly-layer";
+  field.appendChild(anomalyLayer);
 
 createMarineSnow();
 
@@ -371,6 +391,8 @@ if (stratumStatus) {
     spawnTreasures();
     spawnCreatures();
     spawnAnomalies();
+    spawnAmbientCreatures();
+
     
     startButton.textContent = "RETURN TO BASE";
     startButton.disabled = false;
@@ -405,6 +427,16 @@ timerInterval = null;
 
 clearInterval(treasureSpawnInterval);
 treasureSpawnInterval = null;
+
+// 観察対象の生物
+clearInterval(creatureSpawnInterval);
+creatureSpawnInterval = null;
+clearInterval(creatureObservationInterval);
+creatureObservationInterval = null;
+
+// 背景生物
+clearInterval(ambientCreatureSpawnInterval);
+ambientCreatureSpawnInterval = null;
 
 // 異常現象
 clearInterval(anomalySpawnInterval);
@@ -1243,3 +1275,87 @@ missionReportOverlay
     window.location.href = "../../";
   });
 }
+
+// ========================================
+// AMBIENT CREATURES
+// 背景を泳ぐ海洋生物
+// ========================================
+
+function spawnAmbientCreatures() {
+  if (!ambientCreatureLayer) return;
+
+  clearInterval(ambientCreatureSpawnInterval);
+
+  ambientCreatureLayer.innerHTML = "";
+  ambientCreatures = [];
+
+  // 最初の1匹
+  createAmbientCreature();
+
+  // 9秒ごとに新しい生物を追加
+  ambientCreatureSpawnInterval = setInterval(() => {
+    if (!isDiving) return;
+
+    createAmbientCreature();
+  }, AMBIENT_CREATURE_SPAWN_INTERVAL);
+}
+
+function createAmbientCreature() {
+  if (!ambientCreatureLayer || !isDiving) return;
+
+  const width = field.clientWidth;
+  const height = field.clientHeight;
+
+  const filename =
+    ambientCreatureFiles[
+      Math.floor(Math.random() * ambientCreatureFiles.length)
+    ];
+
+  const creature = document.createElement("img");
+
+  creature.src = ASSET_PATH + "creatures/" + filename;
+  creature.alt = "";
+  creature.className = "ambient-creature";
+
+  // 右端から左端へ移動
+  const startX = width + 100;
+  const endX = -100;
+
+  // 泳ぐ高さをランダムに設定
+  const startY = 50 + Math.random() * Math.max(1, height - 100);
+
+  // 少し斜めに泳ぐ
+  const endY = Math.max(
+    30,
+    Math.min(height - 30, startY + (Math.random() * 120 - 60))
+  );
+
+  creature.style.left = `${startX}px`;
+  creature.style.top = `${startY}px`;
+
+  creature.style.setProperty("--ambient-start-x", `${startX}px`);
+  creature.style.setProperty("--ambient-end-x", `${endX}px`);
+  creature.style.setProperty("--ambient-start-y", `${startY}px`);
+  creature.style.setProperty("--ambient-end-y", `${endY}px`);
+
+  // サイズと速度をランダムにする
+  const size = 30 + Math.random() * 40;
+  const duration = 18000 + Math.random() * 12000;
+
+  creature.style.width = `${size}px`;
+  creature.style.animationDuration = `${duration}ms`;
+
+  // 画面外へ出たら削除
+  creature.addEventListener("animationend", event => {
+    if (event.animationName !== "ambientCreatureSwim") return;
+
+    creature.remove();
+    ambientCreatures = ambientCreatures.filter(
+      item => item !== creature
+    );
+  });
+
+  ambientCreatureLayer.appendChild(creature);
+  ambientCreatures.push(creature);
+}
+

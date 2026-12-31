@@ -1840,3 +1840,42 @@
     0 1px 0 #08283f,
     inset 0 0 0 2px #245d7a;
 }
+
+/* =========================
+   背景生物
+========================= */
+
+/* 背景海洋生物レイヤー */
+.ambient-creature-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 背景を泳ぐ海洋生物 */
+.ambient-creature {
+  position: absolute;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0.8;
+
+  animation-name: ambientCreatureSwim;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes ambientCreatureSwim {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(
+      calc(var(--ambient-end-x) - var(--ambient-start-x)),
+      calc(var(--ambient-end-y) - var(--ambient-start-y))
+    );
+  }
+}
