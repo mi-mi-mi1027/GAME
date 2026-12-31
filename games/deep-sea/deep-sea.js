@@ -82,6 +82,28 @@ const anomalyFiles = [
   "11_spiral_phenomenon.png"
 ];
 
+// 生物大量出現イベント
+const CREATURE_FEVER_DURATION = 25000; // 25秒
+const CREATURE_FEVER_SPAWN_INTERVAL = 500; // 0.5秒ごと
+const CREATURE_FEVER_MAX_COUNT = 45;
+const CREATURE_FEVER_CHANCE = 0.03; // 3%
+
+let creatureFeverInterval = null;
+let creatureFeverTimeout = null;
+let isCreatureFever = false;
+
+const CREATURE_FEVER_CHECK_INTERVAL = 10000;
+let creatureFeverCheckInterval = null;
+
+// フィーバータイム：トリエステのコメント
+const creatureFeverComments = [
+  "わあ……！すごい数ですね！こんな光景は初めて見ました。",
+  "周囲の生物密度が急上昇しています！記録が追いつきませんね。",
+  "ふふ、今日はずいぶん賑やかな海ですね。",
+  "あちらにも、こちらにも……！目移りしてしまいます。",
+  "これは絶好の観察機会ですね！ボクも頑張って記録します！"
+];
+
 let creatureSpawnInterval = null;
 let creatureObservationInterval = null;
 
@@ -393,6 +415,17 @@ if (stratumStatus) {
     spawnAnomalies();
     spawnAmbientCreatures();
 
+    // フィーバー発生抽選
+    clearInterval(creatureFeverCheckInterval);
+
+    // 通常のフィーバー発生抽選
+    creatureFeverCheckInterval = setInterval(() => {
+      if (!isDiving || isCreatureFever) return;
+
+      if (Math.random() < CREATURE_FEVER_CHANCE) {
+        startCreatureFever();
+      }
+    }, CREATURE_FEVER_CHECK_INTERVAL);
     
     startButton.textContent = "RETURN TO BASE";
     startButton.disabled = false;
@@ -437,6 +470,17 @@ creatureObservationInterval = null;
 // 背景生物
 clearInterval(ambientCreatureSpawnInterval);
 ambientCreatureSpawnInterval = null;
+
+// フィーバー
+clearInterval(creatureFeverInterval);
+creatureFeverInterval = null;
+clearTimeout(creatureFeverTimeout);
+creatureFeverTimeout = null;
+isCreatureFever = false;
+
+// フィーバー発生抽選
+clearInterval(creatureFeverCheckInterval);
+creatureFeverCheckInterval = null;
 
 // 異常現象
 clearInterval(anomalySpawnInterval);
@@ -1359,3 +1403,61 @@ function createAmbientCreature() {
   ambientCreatures.push(creature);
 }
 
+// ========================================
+// CREATURE FEVER
+// 生物大量出現イベント
+// ========================================
+
+function startCreatureFever() {
+  if (!isDiving || isCreatureFever) return;
+
+  isCreatureFever = true;
+
+  // トリエステのフィーバー専用コメント
+ // 3秒後にトリエステが反応
+  setTimeout(() => {
+    if (!isDiving || !isCreatureFever) return;
+
+    const comment =
+    creatureFeverComments[
+      Math.floor(Math.random() * creatureFeverComments.length)
+    ];
+
+    setSpeech(comment);
+  }, 10000);
+
+  // 通常の背景生物出現を一時停止
+  clearInterval(ambientCreatureSpawnInterval);
+
+  // 背景生物を大量出現
+  creatureFeverInterval = setInterval(() => {
+    if (!isDiving) return;
+
+    if (ambientCreatures.length < CREATURE_FEVER_MAX_COUNT) {
+      createAmbientCreature();
+    }
+  }, CREATURE_FEVER_SPAWN_INTERVAL);
+
+  // 25秒後に終了
+  creatureFeverTimeout = setTimeout(() => {
+    endCreatureFever();
+  }, CREATURE_FEVER_DURATION);
+}
+
+function endCreatureFever() {
+  clearInterval(creatureFeverInterval);
+  clearTimeout(creatureFeverTimeout);
+
+  creatureFeverInterval = null;
+  creatureFeverTimeout = null;
+  isCreatureFever = false;
+
+  // 通常の背景生物出現に戻す
+  if (isDiving) {
+    ambientCreatureSpawnInterval = setInterval(() => {
+      if (!isDiving) return;
+
+      createAmbientCreature();
+    }, AMBIENT_CREATURE_SPAWN_INTERVAL);
+  }
+}
