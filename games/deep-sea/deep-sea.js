@@ -401,21 +401,20 @@ function endDive(message) {
   isDiving = false;
 
   clearInterval(timerInterval);
-  timerInterval = null;
-  clearInterval(treasureSpawnInterval);
-  treasureSpawnInterval = null;
-  clearInterval(creatureSpawnInterval);
-  creatureSpawnInterval = null;
-  clearInterval(creatureObservationInterval);
-  creatureObservationInterval = null;
-  clearInterval(anomalySpawnInterval);
-  anomalySpawnInterval = null;
-  clearInterval(anomalyObservationInterval);
-  anomalyObservationInterval = null;
-  anomalySpawnTimeouts.forEach(timeout => clearTimeout(timeout));
-  anomalySpawnTimeouts = [];
-  
+timerInterval = null;
 
+clearInterval(treasureSpawnInterval);
+treasureSpawnInterval = null;
+
+// 異常現象
+clearInterval(anomalySpawnInterval);
+anomalySpawnInterval = null;
+clearInterval(anomalyObservationInterval);
+anomalyObservationInterval = null;
+
+anomalySpawnTimeouts.forEach(timeout => clearTimeout(timeout));
+anomalySpawnTimeouts = [];
+  
   field.classList.remove("is-diving");
   startButton.textContent = "START DIVE";
   const stratumStatus = document.getElementById("stratumStatus");
