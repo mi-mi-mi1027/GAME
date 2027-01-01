@@ -145,6 +145,27 @@ const giantCreatureComments = [
   "待ってください、記録を……！ああっ、速すぎて追いつきません！",
   "こんな遭遇があるなんて……深海は本当に不思議な場所ですね！"
 ];
+
+// 巨大ダイオウイカのレア遭遇イベント
+const GIANT_SQUID_SPAWN_INTERVAL = 10000;
+const GIANT_SQUID_CHANCE = 0.005; // 0.5%
+const GIANT_SQUID_DURATION = 45000;
+
+let giantSquidCheckInterval = null;
+let isGiantSquidEncounter = false;
+
+// 巨大ダイオウイカ遭遇時：トリエステのコメント
+const giantSquidComments = [
+  "あっ……！あれは巨大な頭足類……！まさか、こんな大きさの個体が……！",
+  "す、すごい……！触腕の長さを測定できますか！？",
+  "待ってください……あの吸盤の数は……！記録するだけでも大変そうです。",
+  "深海には、まだこんな生物が潜んでいるんですね……！",
+  "あの大きな目……こちらを見ているのでしょうか……？",
+  "うわあ……！想像以上の迫力ですね。少し圧倒されてしまいました。",
+  "これは貴重な観察機会です！できるだけ長く記録しておきましょう！",
+  "あの触腕の動き……とても興味深いです。生態を詳しく調べてみたいですね！"
+];
+
 let creatureSpawnInterval = null;
 let creatureObservationInterval = null;
 
@@ -498,6 +519,18 @@ if (stratumStatus) {
       }
     }, GIANT_CREATURE_SPAWN_INTERVAL);
 
+    // 巨大ダイオウイカのレア遭遇抽選
+    giantSquidCheckInterval = setInterval(() => {
+      if (
+        !isDiving ||
+        isGiantCreatureEncounter ||
+        isGiantSquidEncounter
+      ) return;
+
+      if (Math.random() < GIANT_SQUID_CHANCE) {
+        startGiantSquidEncounter();
+      }
+    }, GIANT_SQUID_SPAWN_INTERVAL);
     
     startButton.textContent = "RETURN TO BASE";
     startButton.disabled = false;
@@ -582,6 +615,17 @@ ambientCreatureLayer
   .forEach(whale => whale.remove());
 
 isGiantCreatureEncounter = false;
+
+// 巨大ダイオウイカの遭遇抽選
+clearInterval(giantSquidCheckInterval);
+giantSquidCheckInterval = null;
+
+// 巨大ダイオウイカの表示を削除
+ambientCreatureLayer
+  ?.querySelectorAll(".giant-squid")
+  .forEach(squid => squid.remove());
+
+isGiantSquidEncounter = false;
 
 anomalySpawnTimeouts.forEach(timeout => clearTimeout(timeout));
 anomalySpawnTimeouts = [];
@@ -1571,6 +1615,50 @@ function startGiantCreatureEncounter() {
 
     whale.remove();
     isGiantCreatureEncounter = false;
+  });
+}
+
+  // 巨大ダイオウイカのレア遭遇
+function startGiantSquidEncounter() {
+  if (
+    !isDiving ||
+    isGiantCreatureEncounter ||
+    isGiantSquidEncounter
+  ) return;
+
+  if (!ambientCreatureLayer) return;
+
+  isGiantSquidEncounter = true;
+  // ダイオウイカが中央付近で停止してからトリエステが反応
+  setTimeout(() => {
+  if (!isDiving || !isGiantSquidEncounter) return;
+
+  const comment =
+    giantSquidComments[
+      Math.floor(Math.random() * giantSquidComments.length)
+    ];
+
+  setSpeech(comment);
+}, 25000);
+
+  const squid = document.createElement("img");
+
+  squid.src = ASSET_PATH + "creatures/201_giant_squid.png";
+  squid.alt = "";
+  squid.className = "giant-squid";
+
+  // 画面下から登場
+  squid.style.left = "50%";
+  squid.style.top = "100%";
+
+  ambientCreatureLayer.appendChild(squid);
+
+  // アニメーション終了後に削除
+  squid.addEventListener("animationend", event => {
+    if (event.animationName !== "giantSquidRise") return;
+
+    squid.remove();
+    isGiantSquidEncounter = false;
   });
 }
 
