@@ -107,6 +107,26 @@ const creatureFeverComments = [
   "これは絶好の観察機会ですね！ボクも頑張って記録します！"
 ];
 
+// お宝大量出現イベント
+const TREASURE_FEVER_DURATION = 25000;
+const TREASURE_FEVER_SPAWN_INTERVAL = 500;
+const TREASURE_FEVER_MAX_COUNT = 45;
+const TREASURE_FEVER_CHANCE = 0.03;
+
+let treasureFeverInterval = null;
+let treasureFeverTimeout = null;
+let treasureFeverCheckInterval = null;
+let isTreasureFever = false;
+
+// お宝フィーバー：トリエステのコメント
+const treasureFeverComments = [
+  "わあっ！お宝がこんなにたくさん……！",
+  "すごいですね！これは記録するだけでも大変そうです！",
+  "ふふ、まるで海底に宝物庫が出現したみたいですね。",
+  "あちらにもありますよ！見逃さないでくださいね！",
+  "これは大発見です！ボクも回収をお手伝いします！"
+];
+
 let creatureSpawnInterval = null;
 let creatureObservationInterval = null;
 
@@ -440,6 +460,17 @@ if (stratumStatus) {
         startCreatureFever();
       }
     }, CREATURE_FEVER_CHECK_INTERVAL);
+
+    // お宝フィーバー発生抽選
+    // 通常のお宝フィーバー発生抽選
+    treasureFeverCheckInterval = setInterval(() => {
+      if (!isDiving || isTreasureFever) return;
+
+      if (Math.random() < TREASURE_FEVER_CHANCE) {
+        startTreasureFever();
+      }
+    }, 10000);
+
     
     startButton.textContent = "RETURN TO BASE";
     startButton.disabled = false;
@@ -495,6 +526,19 @@ isCreatureFever = false;
 // 背景生物フィーバー発生抽選
 clearInterval(creatureFeverCheckInterval);
 creatureFeverCheckInterval = null;
+
+// お宝フィーバー
+clearInterval(treasureFeverInterval);
+treasureFeverInterval = null;
+
+clearInterval(treasureFeverCheckInterval);
+treasureFeverCheckInterval = null;
+
+isTreasureFever = false;
+
+// お宝フィーバー発生抽選
+clearInterval(treasureFeverCheckInterval);
+treasureFeverCheckInterval = null;
 
 // 異常現象
 clearInterval(anomalySpawnInterval);
@@ -1507,5 +1551,66 @@ function endCreatureFever() {
 
       createAmbientCreature();
     }, AMBIENT_CREATURE_SPAWN_INTERVAL);
+  }
+}
+
+// ========================================
+// TREASURE FEVER
+// お宝大量出現イベント
+// ========================================
+
+function startTreasureFever() {
+  if (!isDiving || isTreasureFever) return;
+
+  isTreasureFever = true;
+
+  // フィーバー演出
+  showFeverAnnouncement("💎 TREASURE FEVER!!");
+
+  // 通常のお宝出現を一時停止
+  clearInterval(treasureSpawnInterval);
+
+  // お宝を大量出現
+  treasureFeverInterval = setInterval(() => {
+    if (!isDiving) return;
+
+    if (treasures.length < TREASURE_FEVER_MAX_COUNT) {
+      createTreasure();
+    }
+  }, TREASURE_FEVER_SPAWN_INTERVAL);
+
+  // 25秒後に終了
+  treasureFeverTimeout = setTimeout(() => {
+    endTreasureFever();
+  }, TREASURE_FEVER_DURATION);
+
+  // フィーバー開始から6秒後にトリエステがコメント
+  setTimeout(() => {
+    if (!isDiving || !isTreasureFever) return;
+
+    const comment =
+      treasureFeverComments[
+        Math.floor(Math.random() * treasureFeverComments.length)
+      ];
+
+    setSpeech(comment);
+  }, 6000);
+}
+
+function endTreasureFever() {
+  clearInterval(treasureFeverInterval);
+  clearTimeout(treasureFeverTimeout);
+
+  treasureFeverInterval = null;
+  treasureFeverTimeout = null;
+  isTreasureFever = false;
+
+  // 通常のお宝出現に戻す
+  if (isDiving) {
+    treasureSpawnInterval = setInterval(() => {
+      if (!isDiving) return;
+
+      createTreasure();
+    }, TREASURE_SPAWN_INTERVAL);
   }
 }
