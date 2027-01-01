@@ -127,6 +127,24 @@ const treasureFeverComments = [
   "これは大発見です！ボクも回収をお手伝いします！"
 ];
 
+// 巨大生物レア遭遇イベント
+const GIANT_CREATURE_SPAWN_INTERVAL = 10000; // 10秒ごとに抽選
+const GIANT_CREATURE_CHANCE = 0.005; // 0.5%
+const GIANT_CREATURE_DURATION = 45000; // 移動時間45秒
+
+let giantCreatureCheckInterval = null;
+let isGiantCreatureEncounter = false;
+
+// 巨大生物遭遇時：トリエステのコメント
+const giantCreatureComments = [
+  "あっ……！あれは……！こんなに大きな生物がいるなんて……！",
+  "すごい……！記録でしか見たことがありませんでした！",
+  "まさか、こんな近くで観察できるなんて……！",
+  "あの巨体……！いったい全長はどれほどあるのでしょう……。",
+  "わあ……！圧巻ですね。ボク、少し見とれてしまいました。",
+  "待ってください、記録を……！ああっ、速すぎて追いつきません！",
+  "こんな遭遇があるなんて……深海は本当に不思議な場所ですね！"
+];
 let creatureSpawnInterval = null;
 let creatureObservationInterval = null;
 
@@ -471,6 +489,15 @@ if (stratumStatus) {
       }
     }, 10000);
 
+    // 巨大生物のレア遭遇抽選
+    giantCreatureCheckInterval = setInterval(() => {
+      if (!isDiving || isGiantCreatureEncounter) return;
+
+      if (Math.random() < GIANT_CREATURE_CHANCE) {
+        startGiantCreatureEncounter();
+      }
+    }, GIANT_CREATURE_SPAWN_INTERVAL);
+
     
     startButton.textContent = "RETURN TO BASE";
     startButton.disabled = false;
@@ -545,6 +572,16 @@ clearInterval(anomalySpawnInterval);
 anomalySpawnInterval = null;
 clearInterval(anomalyObservationInterval);
 anomalyObservationInterval = null;
+
+// 巨大生物の遭遇抽選
+clearInterval(giantCreatureCheckInterval);
+giantCreatureCheckInterval = null;
+// 巨大生物の表示を削除
+ambientCreatureLayer
+  ?.querySelectorAll(".giant-creature")
+  .forEach(whale => whale.remove());
+
+isGiantCreatureEncounter = false;
 
 anomalySpawnTimeouts.forEach(timeout => clearTimeout(timeout));
 anomalySpawnTimeouts = [];
@@ -1490,6 +1527,51 @@ function createAmbientCreature() {
 
   ambientCreatureLayer.appendChild(creature);
   ambientCreatures.push(creature);
+}
+
+// ========================================
+// 大型生物出現イベント
+// ========================================
+// 巨大クジラのレア遭遇
+function startGiantCreatureEncounter() {
+  if (
+  !isDiving ||
+  isGiantCreatureEncounter ||
+  isGiantSquidEncounter
+  ) return;
+
+  isGiantCreatureEncounter = true;
+  // クジラが少し画面に入ってからトリエステが反応
+  setTimeout(() => {
+  if (!isDiving || !isGiantCreatureEncounter) return;
+
+  const comment =
+    giantCreatureComments[
+      Math.floor(Math.random() * giantCreatureComments.length)
+    ];
+
+  setSpeech(comment);
+  }, 14000);
+
+  const whale = document.createElement("img");
+
+  whale.src = ASSET_PATH + "creatures/200_whale.png";
+  whale.alt = "";
+  whale.className = "giant-creature";
+
+  // 画面右側から登場
+  whale.style.left = "100%";
+  whale.style.top = "50%";
+
+  ambientCreatureLayer.appendChild(whale);
+
+  // アニメーション終了後に削除
+  whale.addEventListener("animationend", event => {
+    if (event.animationName !== "giantCreatureSwim") return;
+
+    whale.remove();
+    isGiantCreatureEncounter = false;
+  });
 }
 
 // ========================================
