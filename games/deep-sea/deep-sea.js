@@ -280,7 +280,7 @@ function initializeGame() {
   anomalyLayer.className = "anomaly-layer";
   field.appendChild(anomalyLayer);
 
-createMarineSnow();
+  createMarineSnow();
 
   // 暗闇とサーチライト
   darkness = document.createElement("div");
@@ -436,6 +436,7 @@ function startDive() {
   if (isDiving) return;
 
   isDiving = true;
+
   remainingTime = DIVE_TIME;
   currentDepth = START_DEPTH;
   diveStartTime = Date.now();
