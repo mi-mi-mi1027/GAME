@@ -177,6 +177,17 @@ let recoveredItems = [];
 function initializeGame() {
   field.innerHTML = "";
 
+  // フィーバー演出用レイヤー
+  const feverAnnouncement = document.createElement("div");
+  feverAnnouncement.id = "feverAnnouncement";
+  feverAnnouncement.className = "fever-announcement is-hidden";
+
+  const feverAnnouncementText = document.createElement("span");
+  feverAnnouncementText.id = "feverAnnouncementText";
+
+  feverAnnouncement.appendChild(feverAnnouncementText);
+  field.appendChild(feverAnnouncement);
+
   // 海中の背景レイヤー
   currentLayer = document.createElement("div");
   currentLayer.className = "deep-sea-current";
@@ -534,6 +545,37 @@ function setSpeech(message) {
   speechTimeout = setTimeout(() => {
     agentSpeech.classList.add("is-hidden");
   }, 3000);
+}
+
+// フィーバー告知を表示
+function showFeverAnnouncement(message) {
+  const announcement = document.getElementById("feverAnnouncement");
+  const announcementText = document.getElementById("feverAnnouncementText");
+
+  console.log("フィーバー関数呼び出し！");
+  console.log("告知エリア:", announcement);
+  console.log("文字エリア:", announcementText);
+
+  if (!announcement || !announcementText) {
+    console.log("フィーバー表示エリアが見つかりません！");
+    return;
+  }
+  // 表示する文字を設定
+  announcementText.textContent = message;
+
+  // アニメーションをリセット
+  announcement.classList.remove("is-hidden", "is-active");
+
+  // アニメーションを再スタート
+  void announcement.offsetWidth;
+
+  announcement.classList.add("is-active");
+
+  // アニメーション終了後に非表示
+  announcement.onanimationend = () => {
+    announcement.classList.remove("is-active");
+    announcement.classList.add("is-hidden");
+  };
 }
 
 // ========================================
