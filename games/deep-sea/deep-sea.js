@@ -482,14 +482,14 @@ creatureObservationInterval = null;
 clearInterval(ambientCreatureSpawnInterval);
 ambientCreatureSpawnInterval = null;
 
-// フィーバー
+// 背景生物フィーバー
 clearInterval(creatureFeverInterval);
 creatureFeverInterval = null;
 clearTimeout(creatureFeverTimeout);
 creatureFeverTimeout = null;
 isCreatureFever = false;
 
-// フィーバー発生抽選
+// 背景生物フィーバー発生抽選
 clearInterval(creatureFeverCheckInterval);
 creatureFeverCheckInterval = null;
 
@@ -1455,8 +1455,11 @@ function startCreatureFever() {
 
   isCreatureFever = true;
 
+  // フィーバー演出
+showFeverAnnouncement("🐟 FISH FEVER!!");
+
   // トリエステのフィーバー専用コメント
- // 3秒後にトリエステが反応
+  // 3秒後にトリエステが反応
   setTimeout(() => {
     if (!isDiving || !isCreatureFever) return;
 
