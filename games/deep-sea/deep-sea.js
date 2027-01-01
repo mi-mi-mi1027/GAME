@@ -56,7 +56,10 @@ const ambientCreatureFiles = [
   "102_angelfish.png",
   "103_harisenbon.png",
   "104_unagi.png",
-  "105_manta.png"
+  "105_manta.png",
+  "106_jellyfish.png",
+  "107_daiougusokumusi.png",
+  "107_hitotumeika.png"
 ];
 
 const AMBIENT_CREATURE_SPAWN_INTERVAL = 9000;
