@@ -68,12 +68,18 @@ body {
   z-index: 3;
 }
 
+/* 長テーブル */
+.long-table {
+  width: 40%;
+  right: 2%;
+  bottom: 2%;
+}
+
 /* ストラタム */
 .stratum-plush {
   width: 14%;
   right: 22%;
   bottom: 29%;
-  z-index: 4;
 }
 
 /* トリエステ */

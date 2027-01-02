@@ -1,6 +1,3 @@
-// 関数宣言
-let selectedDecorateItem = null;
-
 document.addEventListener("DOMContentLoaded", () => {
   console.log("Trieste's Room loaded!");
 });
@@ -32,145 +29,359 @@ roomTabs.forEach((tab) => {
   });
 });
 
-// STRATUM PLUSH CUSTOMIZE
+// ROOM ITEM SYSTEM
 
-const stratum = document.getElementById("stratum-plush");
+const roomStage = document.querySelector(".room-stage");
 const storageItems = document.querySelectorAll(".storage-item");
+const decorateItems = document.querySelectorAll(".decorate-item");
 
-const itemPopup = document.getElementById("item-popup");
-const popupClose = document.getElementById("popup-close");
-const itemStore = document.getElementById("item-store");
-const placementOptions = document.querySelectorAll(".placement-option");
+let selectedDecorateItem = null;
+const roomItemElements = {};
 
-// 配置場所の保存・読み込み
-let stratumLocation = localStorage.getItem("stratumLocation");
-
-// 以前の保存データを引き継ぐ
-if (stratumLocation === null) {
-  const oldPlaced = localStorage.getItem("stratumPlaced");
-
-  if (oldPlaced === "false") {
-    stratumLocation = "stored";
-  } else {
-    stratumLocation = "sofa-right";
-  }
-}
-
-// 配置場所の座標
-const placementPositions = {
-  "sofa-right": {
-    right: "13%",
-    bottom: "29%"
+// アイテム設定
+const roomItemSettings = {
+  stratum: {
+    src: "../assets/trieste/stratum_plush.png",
+    width: 14,
+    zIndex: 6,
+    defaultX: 64,
+    defaultY: 57
   },
-
-  "sofa-left": {
-    right: "25%",
-    bottom: "29%"
+  chair: {
+    src: "../assets/trieste/chair.png",
+    width: 16,
+    zIndex: 5,
+    defaultX: 12,
+    defaultY: 65
   },
-
-  "floor": {
-    right: "20%",
-    bottom: "7%"
+  minitable: {
+    src: "../assets/trieste/minitable.png",
+    width: 16,
+    zIndex: 5,
+    defaultX: 72,
+    defaultY: 65
+  },
+  hyohon_sango: {
+    src: "../assets/trieste/hyohon_sango.png",
+    width: 10,
+    zIndex: 7,
+    defaultX: 72,
+    defaultY: 55
+  },
+  flower: {
+    src: "../assets/trieste/flower.png",
+    width: 10,
+    zIndex: 7,
+    defaultX: 78,
+    defaultY: 55
+  },
+  book_tatekake: {
+    src: "../assets/trieste/book_tatekake.png",
+    width: 10,
+    zIndex: 7,
+    defaultX: 68,
+    defaultY: 55
+  },
+  hyohon_jellyfish: {
+    src: "../assets/trieste/hyohon_jellyfish.png",
+    width: 10,
+    zIndex: 7,
+    defaultX: 75,
+    defaultY: 55
+  },
+  watch: {
+    src: "../assets/trieste/watch.png",
+    width: 12,
+    zIndex: 4,
+    defaultX: 35,
+    defaultY: 20
+  },
+  tapestry: {
+    src: "../assets/trieste/tapestry.png",
+    width: 20,
+    zIndex: 1,
+    defaultX: 45,
+    defaultY: 15
+  },
+  lamp: {
+    src: "../assets/trieste/lamp.png",
+    width: 12,
+    zIndex: 7,
+    defaultX: 80,
+    defaultY: 55
+  },
+  goldcircle: {
+    src: "../assets/trieste/goldcircle.png",
+    width: 20,
+    zIndex: 4,
+    defaultX: 20,
+    defaultY: 20
+  },
+  plant: {
+    src: "../assets/trieste/plant.png",
+    width: 14,
+    zIndex: 5,
+    defaultX: 8,
+    defaultY: 58
+  },
+  long_table: {
+    src: "../assets/trieste/long_table.png",
+    width: 43,
+    zIndex: 6,
+    defaultX: 55,
+    defaultY: 65
   }
 };
 
-// 部屋への配置を更新
-function updateStratum() {
-  if (!stratum) return;
+// 保存データ
+let savedRoomItems = {};
 
-  if (stratumLocation === "stored") {
-    stratum.style.display = "none";
-  } else {
-    const position = placementPositions[stratumLocation];
-
-    if (position) {
-      stratum.style.display = "block";
-      stratum.style.right = position.right;
-      stratum.style.bottom = position.bottom;
-      stratum.style.left = "auto";
-    }
-  }
-
-  localStorage.setItem("stratumLocation", stratumLocation);
+try {
+  savedRoomItems = JSON.parse(
+    localStorage.getItem("triesteRoomItems") || "{}"
+  );
+} catch (error) {
+  savedRoomItems = {};
 }
 
-// ポップアップの表示
-function openItemPopup() {
-  if (!itemPopup || !selectedDecorateItem) return;
+// 以前のストラタム配置データを引き継ぐ
+if (!savedRoomItems.stratum) {
+  const oldLocation = localStorage.getItem("stratumLocation");
+  const oldPlaced = localStorage.getItem("stratumPlaced");
 
-  itemPopup.classList.remove("hidden");
+  savedRoomItems.stratum = {
+    stored: oldLocation === "stored" || oldPlaced === "false",
+    x: 64,
+    y: 57
+  };
+}
 
-  const popupWindow =
-    itemPopup.querySelector(".item-popup-window");
 
-  const itemRect = selectedDecorateItem.getBoundingClientRect();
+// 家具タップ時の収納パネル
 
-  // サムネイルの中央を基準にする
-  const centerX = itemRect.left + itemRect.width / 2;
-  const topY = itemRect.top - 105;
+const furniturePanel = document.createElement("div");
 
-  // 画面からはみ出さないように調整
-  const popupWidth = 300;
-  const safeX = Math.max(
-    popupWidth / 2 + 8,
-    Math.min(centerX, window.innerWidth - popupWidth / 2 - 8)
+furniturePanel.style.position = "fixed";
+furniturePanel.style.left = "50%";
+furniturePanel.style.bottom = "20px";
+furniturePanel.style.transform = "translateX(-50%)";
+furniturePanel.style.zIndex = "1000";
+furniturePanel.style.display = "none";
+furniturePanel.style.padding = "12px 20px";
+furniturePanel.style.background = "#182b50";
+furniturePanel.style.border = "2px solid #8bbcff";
+furniturePanel.style.borderRadius = "14px";
+furniturePanel.style.boxShadow = "0 4px 15px #0008";
+
+const storeButton = document.createElement("button");
+storeButton.textContent = "📦 収納する";
+
+storeButton.style.padding = "10px 22px";
+storeButton.style.border = "none";
+storeButton.style.borderRadius = "10px";
+storeButton.style.background = "#8bbcff";
+storeButton.style.color = "#182b50";
+storeButton.style.fontWeight = "bold";
+storeButton.style.fontSize = "15px";
+
+furniturePanel.appendChild(storeButton);
+document.body.appendChild(furniturePanel);
+
+let selectedRoomItemId = null;
+
+// 家具をタップしたらパネルを表示
+roomStage.addEventListener("click", (event) => {
+  const target = event.target.closest("[data-room-item]");
+
+  if (target && roomStage.contains(target)) {
+    selectedRoomItemId = target.dataset.roomItem;
+    furniturePanel.style.display = "block";
+  } else {
+    selectedRoomItemId = null;
+    furniturePanel.style.display = "none";
+  }
+});
+
+// 収納ボタン
+storeButton.addEventListener("click", (event) => {
+  event.stopPropagation();
+
+  if (!selectedRoomItemId) return;
+
+  storeRoomItem(selectedRoomItemId);
+
+  selectedRoomItemId = null;
+  furniturePanel.style.display = "none";
+});
+
+// 配置データ保存
+function saveRoomItems() {
+  localStorage.setItem(
+    "triesteRoomItems",
+    JSON.stringify(savedRoomItems)
+  );
+}
+
+// アイテムの画像を用意
+Object.entries(roomItemSettings).forEach(([id, settings]) => {
+  let element = document.querySelector(
+    `.room-stage [data-room-item="${id}"]`
   );
 
-  popupWindow.style.left = `${safeX}px`;
-  popupWindow.style.top = `${Math.max(8, topY)}px`;
-  popupWindow.style.transform = "translateX(-50%)";
-
-  if (itemStore) {
-    itemStore.style.display =
-      stratumLocation === "stored" ? "none" : "block";
+  // 既存のストラタム・テーブル画像も再利用
+  if (!element && id === "stratum") {
+    element = document.getElementById("stratum-plush");
   }
 
-  // 配置場所を選択
-  placementOptions.forEach((option) => {
-  option.addEventListener("click", () => {
-    const place = option.dataset.place;
-
-    if (!placementPositions[place]) return;
-
-    stratumLocation = place;
-
-    // しまう
-    if (itemStore) {
-    itemStore.addEventListener("click", () => {
-    stratumLocation = "stored";
-
-    // 部屋から非表示にする
-    updateStratum();
-
-    // 配置メニューを閉じる
-    closeItemPopup();
-
-    // 模様替え側の選択状態を解除
-    decorateItems.forEach((item) => {
-      item.classList.remove("selected");
-    });
-
-    selectedDecorateItem = null;
-  });
-}
-
-    // 部屋のぬいぐるみを移動
-    updateStratum();
-
-    // 吹き出しのチェック表示を更新
-    openItemPopup();
-    });
-  });
-}
-
-// ポップアップを閉じる
-function closeItemPopup() {
-  if (itemPopup) {
-    itemPopup.classList.add("hidden");
+  if (!element && id === "long_table") {
+    element = document.querySelector(".long-table");
   }
+
+  // まだ画像がなければ生成
+  if (!element) {
+    element = document.createElement("img");
+    element.src = settings.src;
+    element.alt = id;
+    element.classList.add("room-item");
+    roomStage.appendChild(element);
+  }
+
+  element.dataset.roomItem = id;
+
+  element.style.width = settings.width + "%";
+  element.style.zIndex = settings.zIndex;
+  element.style.left = "0";
+  element.style.top = "0";
+  element.style.right = "auto";
+  element.style.bottom = "auto";
+  element.style.cursor = "grab";
+  element.style.touchAction = "none";
+
+  roomItemElements[id] = element;
+
+  const saved = savedRoomItems[id];
+
+  if (!saved) {
+    savedRoomItems[id] = {
+      stored: true,
+      x: settings.defaultX,
+      y: settings.defaultY
+    };
+  }
+
+  updateRoomItem(id);
+});
+
+// 部屋への配置・収納
+function updateRoomItem(id) {
+  const element = roomItemElements[id];
+  const saved = savedRoomItems[id];
+
+  if (!element || !saved) return;
+
+  element.style.display = saved.stored ? "none" : "block";
+  element.style.left = saved.x + "%";
+  element.style.top = saved.y + "%";
 }
 
-// 倉庫：アイテムの説明だけ表示
+// 配置する
+function placeRoomItem(id) {
+  const saved = savedRoomItems[id];
+
+  if (!saved) return;
+
+  saved.stored = false;
+  updateRoomItem(id);
+  saveRoomItems();
+}
+
+// 収納する
+function storeRoomItem(id) {
+  const saved = savedRoomItems[id];
+
+  if (!saved) return;
+
+  saved.stored = true;
+  updateRoomItem(id);
+  saveRoomItems();
+}
+
+// ドラッグ操作
+Object.entries(roomItemElements).forEach(([id, element]) => {
+  let dragging = false;
+  let startX = 0;
+  let startY = 0;
+  let initialX = 0;
+  let initialY = 0;
+
+  element.addEventListener("pointerdown", (event) => {
+  // 左クリック以外ではドラッグを開始しない
+  if (event.button !== 0) return;
+
+  const saved = savedRoomItems[id];
+
+  if (!saved || saved.stored) return;
+
+    dragging = true;
+    element.setPointerCapture(event.pointerId);
+
+    startX = event.clientX;
+    startY = event.clientY;
+    initialX = saved.x;
+    initialY = saved.y;
+
+    element.style.cursor = "grabbing";
+    element.style.zIndex = 20;
+
+    event.preventDefault();
+  });
+
+  element.addEventListener("pointermove", (event) => {
+    if (!dragging) return;
+
+    const rect = roomStage.getBoundingClientRect();
+
+    const moveX =
+      ((event.clientX - startX) / rect.width) * 100;
+
+    const moveY =
+      ((event.clientY - startY) / rect.height) * 100;
+
+    const maxX =
+      100 - (element.offsetWidth / rect.width) * 100;
+
+    const maxY =
+    100 - (element.getBoundingClientRect().height / rect.height) * 100;
+
+    savedRoomItems[id].x = Math.max(
+      0,
+      Math.min(maxX, initialX + moveX)
+    );
+
+    savedRoomItems[id].y = Math.max(
+      0,
+      Math.min(maxY, initialY + moveY)
+    );
+
+    element.style.left = savedRoomItems[id].x + "%";
+    element.style.top = savedRoomItems[id].y + "%";
+  });
+
+  function finishDrag() {
+    if (!dragging) return;
+
+    dragging = false;
+    element.style.cursor = "grab";
+    element.style.zIndex = roomItemSettings[id].zIndex;
+
+    saveRoomItems();
+  }
+
+  element.addEventListener("pointerup", finishDrag);
+  element.addEventListener("pointercancel", finishDrag);
+});
+
+// 倉庫：アイテムの選択
 const inventoryDescription =
   document.getElementById("inventory-description");
 
@@ -190,27 +401,26 @@ storageItems.forEach((item) => {
   });
 });
 
-// 模様替え：アイテム選択で配置メニューを開く
-const decorateItems = document.querySelectorAll(".decorate-item");
 
-// 模様替え：アイテム選択で配置メニューを開閉
+
+// 模様替え：メニューから部屋へドラッグ＆ドロップ
+
 decorateItems.forEach((item) => {
+  const id = item.dataset.item;
+
+  let dragging = false;
+  let startX = 0;
+  let startY = 0;
+  let dragImage = null;
+  let suppressClick = false;
+
+  item.style.touchAction = "none";
+
+  // 通常クリック：部屋に配置
   item.addEventListener("click", () => {
+    if (suppressClick) return;
+    if (!roomItemSettings[id]) return;
 
-    // すでに選択中のアイテムを再クリックした場合
-    if (
-      selectedDecorateItem === item &&
-      !itemPopup.classList.contains("hidden")
-    ) {
-      closeItemPopup();
-
-      item.classList.remove("selected");
-      selectedDecorateItem = null;
-
-      return;
-    }
-
-    // ほかのアイテムを選択した場合
     decorateItems.forEach((other) => {
       other.classList.remove("selected");
     });
@@ -218,11 +428,149 @@ decorateItems.forEach((item) => {
     item.classList.add("selected");
     selectedDecorateItem = item;
 
-    if (item.dataset.item === "stratum") {
-      openItemPopup();
+    placeRoomItem(id);
+  });
+
+  // ドラッグ開始
+  item.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    if (!roomItemSettings[id]) return;
+
+    startX = event.clientX;
+    startY = event.clientY;
+    dragging = false;
+
+    item.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  });
+
+  // ドラッグ中
+  item.addEventListener("pointermove", (event) => {
+    if (!item.hasPointerCapture(event.pointerId)) return;
+
+    const distance = Math.hypot(
+      event.clientX - startX,
+      event.clientY - startY
+    );
+
+    // 少し動いただけではドラッグ開始しない
+    if (!dragging && distance < 8) return;
+
+    if (!dragging) {
+      dragging = true;
+      suppressClick = true;
+
+      // メニュー画像のコピーを作成
+      dragImage = item.cloneNode(true);
+
+      const rect = item.getBoundingClientRect();
+
+      dragImage.style.position = "fixed";
+      dragImage.style.left = "0";
+      dragImage.style.top = "0";
+      dragImage.style.width = rect.width + "px";
+      dragImage.style.height = rect.height + "px";
+      dragImage.style.zIndex = "9999";
+      dragImage.style.pointerEvents = "none";
+      dragImage.style.margin = "0";
+      dragImage.style.transform = "translate(-50%, -50%)";
+
+      document.body.appendChild(dragImage);
+    }
+
+    // コピー画像をカーソルに追従させる
+    dragImage.style.left = event.clientX + "px";
+    dragImage.style.top = event.clientY + "px";
+  });
+
+  // ドロップ
+  item.addEventListener("pointerup", (event) => {
+    if (dragging) {
+      const rect = roomStage.getBoundingClientRect();
+
+      const insideRoom =
+        event.clientX >= rect.left &&
+        event.clientX <= rect.right &&
+        event.clientY >= rect.top &&
+        event.clientY <= rect.bottom;
+
+      if (insideRoom) {
+        const element = roomItemElements[id];
+        const saved = savedRoomItems[id];
+
+        saved.stored = false;
+        element.style.display = "block";
+
+        const widthRatio =
+          (element.getBoundingClientRect().width / rect.width) * 100;
+
+        const heightRatio =
+          (element.getBoundingClientRect().height / rect.height) * 100;
+
+        saved.x = Math.max(
+          0,
+          Math.min(
+            100 - widthRatio,
+            ((event.clientX - rect.left) / rect.width) * 100 -
+              widthRatio / 2
+          )
+        );
+
+        saved.y = Math.max(
+          0,
+          Math.min(
+            100 - heightRatio,
+            ((event.clientY - rect.top) / rect.height) * 100 -
+              heightRatio / 2
+          )
+        );
+
+        updateRoomItem(id);
+        saveRoomItems();
+
+        decorateItems.forEach((other) => {
+          other.classList.remove("selected");
+        });
+
+        item.classList.add("selected");
+        selectedDecorateItem = item;
+      }
+
+      // コピー画像を削除
+      if (dragImage) {
+        dragImage.remove();
+        dragImage = null;
+      }
+
+      dragging = false;
+
+      // ドラッグ後のクリック誤作動を防止
+      setTimeout(() => {
+        suppressClick = false;
+      }, 100);
     }
   });
+
+  // ドラッグ中断
+  item.addEventListener("pointercancel", () => {
+    if (dragImage) {
+      dragImage.remove();
+      dragImage = null;
+    }
+
+    dragging = false;
+    suppressClick = false;
+  });
 });
+
+// PC用：部屋のアイテムを右クリックで収納
+Object.entries(roomItemElements).forEach(([id, element]) => {
+  element.addEventListener("contextmenu", (event) => {
+    event.preventDefault();
+    storeRoomItem(id);
+  });
+});
+
 
 // TRIESTE SKIN SELECT
 
